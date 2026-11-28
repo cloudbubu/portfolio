@@ -43,14 +43,14 @@ function caseVisual(key, zh){
     ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Mismatch','不匹配')+'</span>'+node(t('Hold confirmation','暂停确认'),t('Clarify object; invalidate old draft','澄清对象；旧草稿失效'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Correct object + independent check','正确对象与独立核验')+'</span>'+node(t('Record receipt','记录接收'),t('Local receipt → approved return → SAP acknowledgment','本地接收 → 经批准回传 → SAP 确认'),'chosen')+'</div></div>';
     caption=t('Voice expresses intent; pointing anchors the object; scanning verifies identity. Raw audio and images stay on site in the proposed edge design.','语音表达意图，指认锁定对象，扫码核验身份。边缘设计提案将原始音频与图像保留在现场。');
   }else if(key==='datareel'){
-    title=t('A signal → evidence → action → result','信号 → 证据 → 行动 → 结果');
+    title=t('One investigation, across real and imagined environments','同一条调查线索，穿过真实与想象环境');
     body=flow([
-      node(t('Select the scene','选择分镜'),t('Question + task + time','问题、任务与时间'),'chosen'),
-      node(t('Review evidence','复核证据'),t('Business + Fleet + field','业务、Fleet 与现场')),
-      node(t('Confirm a request','确认请求'),t('Owner + stable task ID','负责人、稳定任务 ID')),
-      node(t('Verify the result','核验结果'),t('Receipt updates the story','到站事件更新故事'))
-    ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Expired evidence','证据过期')+'</span>'+node(t('Pause and refresh','暂停并刷新'),t('Do not act on old observations','不依据旧观察行动'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Unknown execution state','执行状态未知')+'</span>'+node(t('Query the existing request','查询已有请求'),t('Recover without duplicate dispatch','恢复时不重复派单'))+'</div></div>';
-    caption=t('Original two-person data-short concept + warehouse review exploration. Fieldframe coordinates a task; DataReel explains the exception and reviews its outcome.','两人团队数据短视频原始概念 + 仓库复核探索。Fieldframe 协调任务，DataReel 解释异常并复核结果。');
+      node(t('Desktop question','桌面问题'),t('Case delays → diagnosis hypothesis','工单时长 → 诊断假设')),
+      node(t('Customer-site observation','客户现场观察'),t('Intake friction → competing explanation','接待摩擦 → 另一种解释'),'chosen'),
+      node(t('Rehearse alternatives','推演不同方案'),t('Self-service / guided intake','自助接待／人工引导')),
+      node(t('Review what to test','复核下一步验证'),t('A field study, not a predicted outcome','现场研究，而非预测结果'))
+    ])+'<div class="diagram-edge"><strong>'+t('Personal agent: keep the question, evidence and uncertainty connected','个人 agent：让问题、证据与不确定性持续关联')+'</strong><span>'+t('Laptop ↔ phone ↔ review space · permission-aware memory · text / chart / voice / short video','电脑 ↔ 手机 ↔ 复核空间 · 带权限的记忆 · 文字／图表／语音／短视频')+'</span></div><div class="diagram-fork"><div class="diagram-branch"><span>'+t('Recorded world','真实记录')+'</span>'+node(t('Approved observations','经批准的观察'),t('Source + time + process step','来源、时间与流程步骤'),'chosen')+'</div><div class="diagram-branch"><span>'+t('Imagined world · research branch','想象世界 · 研究分支')+'</span>'+node(t('Explorable service journey','可探索的服务旅程'),t('World model + constrained simulation + human review','世界模型、受约束仿真与人工复核'))+'</div></div>';
+    caption=t('Existing prototype: two-person data-short concept. Future vision: personal discovery continuity and world-model-assisted rehearsal. Fieldframe handles business-task execution; DataReel explores what to understand and test.','现有原型：两人团队数据短视频概念。未来愿景：个人发现连续性与世界模型辅助推演。Fieldframe 处理业务任务执行，DataReel 探索需要理解和验证什么。');
   }
   return '<figure class="case-diagram diagram-'+key+'"><h3>'+title+'</h3>'+body+'<figcaption>'+caption+'</figcaption></figure>';
 }

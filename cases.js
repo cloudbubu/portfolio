@@ -65,7 +65,7 @@ const CASES = {
     "links": [
       {
         "label": "Open InsightLoop prototype",
-        "href": "https://pages.github.tools.sap/I546103/EngagementLayer/generated/comment-tools-full/conversations.html"
+        "href": "insightloop/conversations.html"
       }
     ]
   },
@@ -128,36 +128,40 @@ const CASES = {
   "datareel": {
     "title": "DataReel",
     "category": "Innovation Lab",
-    "status": "Concept + interaction prototype",
-    "lead": "Turn operational signals into short, inspectable stories—from a business question to a reviewed outcome.",
+    "status": "Interaction prototype + research vision",
+    "lead": "From a data story to a personal discovery agent: carry a question from the desktop to the customer site, then explore what could change.",
     "role": "Scenario & interaction design · team collaboration",
     "scope": "Original 2-person concept · standalone DataReel interaction extension",
     "stage": "Concept demonstration",
     "sections": [
       [
-        "Start with a sales review",
-        "<p>A business owner sees revenue growth with an April dip before a review. She chooses the Turning points story, watches a 12-second animation, then inspects the monthly and regional data. The goal is to arrive at the meeting with a better question.</p>"
+        "What exists today: an inspectable data story",
+        "<p>The two-person original concept turns a sales question into four editable data-story types. The prototype retains 12/16-second animation, region and date filters, chart drill-down, title and ending edits, fullscreen playback and standalone sharing. Each generated story keeps its data snapshot. This is the interaction foundation for a broader discovery experience.</p>"
       ],
       [
-        "Keep the strongest original interactions",
-        "<p>The original two-person concept supports four story types, generation from filtered data, 12/16-second pacing, color and chart order, title and closing-line edits, expanded preview and sharing. This extension keeps that animation and editing engine within the RGM Joule Work framework, removing unrelated spaces and old conversations.</p>"
+        "Research vision: follow the question into the field",
+        "<p>A service-operations lead sees long case-handling times and considers an AI diagnosis assistant. At a customer service center, an opt-in walkthrough reveals a competing hypothesis: identity checks and repeated intake may be creating the delay before diagnosis starts. Her personal agent should retain the original question, link approved observations to it, and help her decide what to investigate next.</p>"
       ],
       [
-        "Let the story travel with its evidence",
-        "<p>A generated video keeps its data snapshot. People can inspect regions, months, sorting and filters before regenerating, download a standalone playable story, and save what must be checked before acting. Trends and contributions provide leads; they do not establish causes.</p>"
+        "A personal agent with continuity, not just a memory",
+        "<p>The working memory carries the question, metric scope, observation time, unresolved assumptions and permissions across laptop, phone and a shared review space. A photo or spoken note attaches to a specific step. On returning to the desk, the agent distinguishes observed evidence from interpretation and asks before sharing customer material. Text, charts, audio and short video become different views of the same investigation.</p>"
       ],
       [
-        "Explore a warehouse exception",
-        "<p>A supervisor selects a delayed-delivery scene and asks what to check. The proposed multimodal interaction binds the spoken question to the scene, business task and field evidence. The clickable exploration demonstrates evidence expiry, a reviewed clearance request, timeout recovery through the existing request ID, and a receipt-backed result recap. Fieldframe focuses on task coordination; DataReel makes the exception and its outcome understandable.</p>"
+        "A world-model branch: rehearse a service journey",
+        "<p>The longer-term vision is an explorable service environment built from approved site context. Walk through self-service and guided intake; test what happens when connectivity drops, a visitor needs another language, or arrivals surge. A generative world model could make spatial and temporal consequences tangible. Process rules and a calibrated simulation would constrain the rehearsal; imagined scenes would remain visibly distinct from recorded evidence.</p><p>VLA research links perception and language to embodied action. Robot-control policies belong to a different problem. Here, the agent proposes investigation and rehearsal actions; people review them. The research focus is world-state continuity, uncertainty and human evaluation.</p>"
       ],
       [
-        "A staged integration vision",
-        "<p>Scene-bound voice questions → read-only SAP and Fleet events → on-site field evidence → authorized task interfaces. VLA can support upstream robot action; world-action models can offer conditional predictions. Neither replaces verified field conditions. Evaluate time to verified resolution against sensing, integration, inference, review, maintenance and recovery costs.</p>"
+        "A research roadmap with decisions to earn",
+        "<p><strong>Explore:</strong> test whether a persistent question and evidence map improve customer-site discovery. <strong>Rehearse:</strong> compare a process storyboard with a navigable spatial environment. <strong>Investigate:</strong> evaluate long-horizon world consistency, counterfactual grounding and transfer to a controlled field study before using simulations for business decisions.</p><p>Potential SAP connections: Service Cloud case context, Signavio process knowledge, governed analytics and a BTP-backed permission layer, presented through Joule Work. These are integration hypotheses. Evaluate missed context, correction effort, retention of uncertainty, inference cost and whether the study changes a product decision.</p>"
+      ],
+      [
+        "What grounds the vision",
+        "<p>NVIDIA Cosmos describes controllable world simulation, multimodal reasoning and synthetic data. These capabilities motivate an experimental direction; they do not establish that a generated service journey can predict queues, customer behavior or ROI. The nearer-term update-aware briefing remains useful, while the innovation-lab question is how a personal agent can preserve an investigation across real and imagined environments.</p><p><a href=\"https://www.nvidia.com/en-us/ai/cosmos/\" target=\"_blank\" rel=\"noopener\">NVIDIA Cosmos</a></p>"
       ]
     ],
     "links": [
       {
-        "label": "Open DataReel · stories & warehouse review",
+        "label": "Open DataReel · editable data stories",
         "href": "datareel/index.html"
       }
     ]

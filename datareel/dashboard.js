@@ -153,29 +153,21 @@ function lineChart(d) {
 }
 
 function dashboard() {
-  const d = data(),
-    top = [...d.rows].sort((a, b) => b.value - a.value)[0],
-    growth = [...d.rows].sort((a, b) => b.growth - a.growth)[0],
-    peak = d.series.find((p) => p.value === d.max),
-    low = d.series.find((p) => p.value === d.min);
-  let sorted = [...d.rows].sort((a, b) =>
-    state.tableSort === "name"
-      ? state.sortDirection * a.name.localeCompare(b.name)
-      : state.sortDirection *
-        ((state.tableSort === "growth" ? a.growth : a.value) -
-          (state.tableSort === "growth" ? b.growth : b.value)),
-  );
-  return `<div class="dashboard"><div class="left-column"><section class="card kpi-card"><div class="cardhead">${icon("money")}<div><h3>${d.year} Revenue KPIs</h3><p>${d.period} · ${d.series.length}-month sales summary (USD)</p></div></div><div class="kpi-grid"><div>${metric(fmt(d.total) + " M", "Total Revenue (USD)", "green", "metric", "revenue")}<div class="footnote"><span class="tag"># ${d.series.length} months</span><span>${d.period.replace("–", " — ")}</span></div></div><div>${metric(fmt(d.growth) + " %", "Avg Growth Rate", "green", "metric", "growth")}<div class="footnote"><span class="tag success">${icon("info")}+${fmt(d.growth)}%</span><span>across all months</span></div></div><div class="top-region"><span>Top Growth Region</span><button data-action="region" data-id="${growth.id}">${growth.name}</button><div class="footnote"><span class="tag success">${icon("info")}+${growth.growth}%</span><span>growth in June</span></div></div></div></section><section class="card region-card"><div class="cardhead">${icon("bars")}<div><h3>Revenue by Region — ${d.year}</h3><p>Revenue in the selected period (USD) across ${d.rows.length} regions, sorted by ${state.tableSort === "revenue" ? "revenue" : state.tableSort} ${state.sortDirection === -1 ? "descending" : "ascending"}</p></div></div><div class="region-summary">${metric(fmt(d.total) + " M", "Total Revenue (USD)", "blue", "metric", "revenue")}${metric('<span class="triangle">▴</span>' + fmt(top.value) + "M USD", "Top Revenue Region", "", "region", top.id)}${metric('<span class="triangle">▴</span>' + growth.growth + "%", "Highest Growth Rate", "", "region", growth.id)}</div><p class="region-description">${top.name} leads ${d.year} revenue at $${fmt(top.value)}M${
-    d.rows.length > 1
-      ? `, ahead of ${[...d.rows]
-          .sort((a, b) => b.value - a.value)
-          .slice(1, 3)
-          .map((r) => r.name + " ($" + Number(fmt(r.value)) + "M)")
-          .join(" and ")}`
-      : ""
-  }. ${growth.name} posts the highest growth rate at ${growth.growth}%, signalling strong momentum ${growth.id !== top.id ? "despite its smaller revenue base of $" + fmt(growth.value) + "M." : "across the selected period."}</p>${barChart(d)}<div class="table-wrap"><table aria-label="区域销售数据"><thead><tr><th><button data-action="table-sort" data-value="name">Region ${icon("down")}</button></th><th><button data-action="table-sort" data-value="revenue">Revenue (USD M) ${icon("down")}</button></th><th><button data-action="table-sort" data-value="growth">Growth Rate (%) ${icon("down")}</button></th></tr></thead><tbody>${sorted.map((r) => `<tr data-action="region" data-id="${r.id}" tabindex="0" role="button" class="${state.selectedRegion === r.id ? "selected" : ""}" aria-label="查看 ${r.name} 详情"><td>${r.name}</td><td>${Number(fmt(r.value))}</td><td>${r.growth}</td></tr>`).join("")}</tbody></table></div></section></div><div class="right-column"><section class="card monthly-card"><div class="cardhead">${icon("chart")}<div><h3>Monthly Revenue Trend — ${d.year}</h3><p>${d.period} · ${d.rows.length === 5 ? "All Regions" : d.rows.map((r) => r.name).join(", ")} · USD</p></div></div><div class="monthly-kpis">${metric(fmt(d.total) + " M", "Total Revenue (USD)", "green", "metric", "revenue")}${metric(fmt(d.avg) + " M", "Avg Monthly (USD)", "", "metric", "monthly")}${metric(fmt(d.min) + " M", "Lowest Month (USD)", "amber", "month", String(low.i))}${metric(fmt(d.max) + " M", "Peak Month (USD)", "green", "month", String(peak.i))}</div>${lineChart(d)}<div class="trajectory"><h4>Growth Trajectory</h4><p>Revenue ${d.series.at(-1).value >= d.series[0].value ? "rose" : "changed"} from $${fmt(d.series[0].value)}M in ${d.series[0].name} to $${fmt(d.series.at(-1).value)}M in ${d.series.at(-1).name}${d.series.length > 1 ? " — a " + fmt((d.series.at(-1).value / d.series[0].value - 1) * 100, 0) + "% gain over " + d.series.length + " months" : ""}, reaching a peak of $${fmt(d.max)}M in ${peak.name}. ${d.series.length > 4 ? "After a brief dip in April, revenue resumed its upward trajectory through Q2 and Q3." : "Click a month to explore its regional breakdown."}</p></div></section>${sacVideo.render(d)}</div></div>`;
+  const d=data(),tr=DataReelI18n.text,label=DataReelI18n.display;
+  const top=[...d.rows].sort((a,b)=>b.value-a.value)[0];
+  const growth=[...d.rows].sort((a,b)=>b.growth-a.growth)[0];
+  const peak=d.series.find(p=>p.value===d.max),low=d.series.find(p=>p.value===d.min);
+  const sorted=[...d.rows].sort((a,b)=>state.tableSort==='name'?state.sortDirection*a.name.localeCompare(b.name):state.sortDirection*((state.tableSort==='growth'?a.growth:a.value)-(state.tableSort==='growth'?b.growth:b.value)));
+  const name=r=>label(r.name),period=label(d.period);
+  return `<div class="dashboard"><div class="left-column">
+    <section class="card kpi-card"><div class="cardhead">${icon('money')}<div><h3>${d.year} ${label('Revenue KPIs')}</h3><p>${period} · ${tr(d.series.length+'-month sales summary (USD)',d.series.length+' 个月销售概览（美元）')}</p></div></div>
+    <div class="kpi-grid"><div>${metric(fmt(d.total)+' M',label('Total Revenue (USD)'),'green','metric','revenue')}<div class="footnote">${period}</div></div><div>${metric(fmt(d.growth)+' %',label('Avg Growth Rate'),'green','metric','growth')}<div class="footnote">${tr('Illustrative growth metric','示例增长指标')}</div></div><div class="top-region"><span>${label('Top Growth Region')}</span><button data-action="region" data-id="${growth.id}">${name(growth)}</button><div class="footnote">+${growth.growth}%</div></div></div></section>
+    <section class="card region-card"><div class="cardhead">${icon('bars')}<div><h3>${label('Revenue by Region')} — ${d.year}</h3><p>${tr('Selected period · '+d.rows.length+' regions · USD',period+' · '+d.rows.length+' 个区域 · 美元')}</p></div></div>
+    <div class="region-summary">${metric(fmt(d.total)+' M',label('Total Revenue (USD)'),'blue','metric','revenue')}${metric(fmt(top.value)+' M',label('Top Revenue Region'),'','region',top.id)}${metric(growth.growth+'%',label('Highest Growth Rate'),'','region',growth.id)}</div>
+    <p class="region-description">${tr(name(top)+' leads revenue at $'+fmt(top.value)+'M. '+name(growth)+' has the highest illustrative growth rate at '+growth.growth+'%.',name(top)+'的营收最高，为 '+fmt(top.value)+' 百万美元。'+name(growth)+'的示例增长率最高，为 '+growth.growth+'%。')}</p>
+    ${barChart(d)}<div class="table-wrap"><table aria-label="${tr('Regional sales data','区域销售数据')}"><thead><tr><th><button data-action="table-sort" data-value="name">${label('Region')} ${icon('down')}</button></th><th><button data-action="table-sort" data-value="revenue">${label('Revenue (USD M)')} ${icon('down')}</button></th><th><button data-action="table-sort" data-value="growth">${label('Growth Rate (%)')} ${icon('down')}</button></th></tr></thead><tbody>${sorted.map(r=>`<tr data-action="region" data-id="${r.id}" tabindex="0" role="button" aria-label="${name(r)}"><td>${name(r)}</td><td>${fmt(r.value)}</td><td>${r.growth}</td></tr>`).join('')}</tbody></table></div></section></div>
+    <div class="right-column"><section class="card monthly-card"><div class="cardhead">${icon('chart')}<div><h3>${label('Monthly Revenue Trend')} — ${d.year}</h3><p>${period} · ${d.rows.length===5?label('All Regions'):d.rows.map(name).join('、')}</p></div></div><div class="monthly-kpis">${metric(fmt(d.total)+' M',label('Total Revenue (USD)'),'green','metric','revenue')}${metric(fmt(d.avg)+' M',label('Avg Monthly (USD)'),'','metric','monthly')}${metric(fmt(d.min)+' M',label('Lowest Month (USD)'),'amber','month',String(low.i))}${metric(fmt(d.max)+' M',label('Peak Month (USD)'),'green','month',String(peak.i))}</div>${lineChart(d)}<div class="trajectory"><h4>${label('Growth Trajectory')}</h4><p>${tr('Revenue moves from $'+fmt(d.series[0].value)+'M in '+label(d.series[0].name)+' to $'+fmt(d.series.at(-1).value)+'M in '+label(d.series.at(-1).name)+'. '+label(peak.name)+' is the peak at $'+fmt(d.max)+'M. Inspect a month to review its regional breakdown.','营收从'+label(d.series[0].name)+'的 '+fmt(d.series[0].value)+' 百万美元变为'+label(d.series.at(-1).name)+'的 '+fmt(d.series.at(-1).value)+' 百万美元。'+label(peak.name)+'达到峰值 '+fmt(d.max)+' 百万美元。点击月份可核对区域构成。')}</p></div></section>${sacVideo.render(d)}</div></div>`;
 }
-
 function regionDetail(id) {
   const d = data(),
     r = d.rows.find((r) => r.id === id);
@@ -183,7 +175,7 @@ function regionDetail(id) {
   state.selectedRegion = id;
   render();
   dataModal(
-    r.name + " · 区域详情",
+    DataReelI18n.display(r.name) + DataReelI18n.text(" · Region details"," · 区域详情"),
     `<div class="detail-metric">$${fmt(r.value)} M</div><div class="detail-label">${d.period} · Revenue (USD)</div><div class="detail-grid"><div><strong>${fmt((r.value / d.total) * 100)}%</strong><span class="detail-label">占当前总营收</span></div><div><strong class="green">+${r.growth}%</strong><span class="detail-label">区域增长率</span></div></div><table><thead><tr><th>Month</th><th>Revenue (USD M)</th></tr></thead><tbody>${d.series.map((p) => `<tr><td>${p.name}</td><td>${fmt((p.value * r.value) / d.total)}</td></tr>`).join("")}</tbody></table><p class="note">演示明细：区域月度数据按总营收占比分配。点击下方按钮可联动筛选整个 Dashboard。</p>`,
     () => {
       state.filters.regions = [id];
@@ -201,7 +193,7 @@ function monthDetail(index) {
   if (!p) return;
   state.selectedMonth = p.i;
   dataModal(
-    p.name + " " + d.year + " · 月度详情",
+    DataReelI18n.display(p.name) + " " + d.year + DataReelI18n.text(" · Month details"," · 月度详情"),
     `<div class="detail-metric">$${fmt(p.value)} M</div><div class="detail-label">Monthly Revenue (USD)</div><table style="margin-top:22px"><thead><tr><th>Region</th><th>Revenue (USD M)</th><th>Share</th></tr></thead><tbody>${d.rows.map((r) => `<tr><td>${r.name}</td><td>${fmt((p.value * r.value) / d.total)}</td><td>${fmt((r.value / d.total) * 100, 1)}%</td></tr>`).join("")}</tbody></table><p class="note">区域拆分为基于占比的模拟数据，并非真实 SAC 查询结果。</p>`,
     () => {
       state.filters.from = p.i;

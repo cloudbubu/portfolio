@@ -96,12 +96,14 @@ function menu(anchor, items, options = {}) {
 }
 function modal(title, body, onSave, saveLabel = "Save") {
   closeOverlay();
+  const tr=DataReelI18n.display;
   $("#overlay").innerHTML =
-    `<div class="modal-backdrop"><form class="modal" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">${esc(title)}${ib("close", "close-overlay", "Close dialog", 'type="button"')}</h2>${body}<div class="modal-actions"><button type="button" class="outline" data-action="close-overlay">Cancel</button>${onSave ? `<button type="submit" class="primary">${saveLabel}</button>` : '<button type="button" class="primary" data-action="close-overlay">Done</button>'}</div></form></div>`;
+    `<div class="modal-backdrop"><form class="modal" id="dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title">${esc(tr(title))}${ib("close", "close-overlay", tr("Close dialog"), 'type="button"')}</h2>${body}<div class="modal-actions"><button type="button" class="outline" data-action="close-overlay">${tr('Cancel')}</button>${onSave ? `<button type="submit" class="primary">${tr(saveLabel)}</button>` : `<button type="button" class="primary" data-action="close-overlay">${tr('Done')}</button>`}</div></form></div>`;
   $("#dialog").onsubmit = (e) => {
     e.preventDefault();
     onSave?.(new FormData(e.target));
   };
+  if (typeof translateText === 'function') translateText();
   setTimeout(
     () =>
       $(".modal input,.modal textarea,.modal select,.modal .primary")?.focus(),

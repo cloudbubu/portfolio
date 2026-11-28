@@ -1,0 +1,1733 @@
+/* =========================================================================
+   Joule conversation components — shared design system
+   Single source of truth for every component that appears inside a Joule
+   conversation: message bubbles, suggestion chips, artifact action buttons,
+   sources buttons, space-card button states, and the loader animations.
+
+   Loaded by BOTH conversations.html and spaces.html so the live conversation
+   and the read-only right rail render identically — no drift, no duplication.
+
+   Structural / layout styles are emitted inline by the Python builders in
+   generate.py (build_chip / build_icon_button / build_sources_button /
+   render_message). Everything below — colour, border, typography, and all
+   interaction states (hover / active / focus / disabled) — lives here.
+   Change once, applies everywhere.
+
+   FX UI Kit tokens:
+     --joule/foreground        #5d36ff
+     --joule/hover-background   #470ced
+     --neutral/hover-background rgba(11,12,15,0.05)
+     --neutral/background-white #ffffff
+     --opacity/disabled-opacity 0.4
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   Message bubbles
+   ------------------------------------------------------------------------- */
+/* Message spacing — gap-only system, no per-element margins. Each turn is a
+   flex column: 24px between its own pieces (message text, card row, action
+   container, chips). Matches Figma nodes 520:23459 / 520:25751. */
+._assistantMessage_udxbf_89 { margin-bottom: 0; padding: 0; gap: 0; max-width: 600px; }
+._textBlock_udxbf_259 { padding: 0; }
+._textBlock_udxbf_259 p + p { margin-top: 24px; }
+._textBlock_udxbf_259 p + ul,
+._textBlock_udxbf_259 ul + p { margin-top: 24px; }
+._textBlock_udxbf_259 p {
+  margin: 0;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.875rem;
+  color: #0b0c0f;
+  line-height: 1.6;
+}
+
+/* User message — right-aligned "User Chat Bubble" (Figma 837:28758 /
+   MessageContent 1:7181). Was previously styled inline in both the Python
+   renderer and the conversations playback JS; now a real component so the
+   live conversation and the read-only right rail render 1-1.
+
+   Tokens:
+     --brand/toggled-background #d6e1f0
+     --text/text-primary        #0b0c0f
+     Body-Strong: 72 Semibold, 14px / 20px line-height, weight 600 */
+._userMessage_udxbf_71 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 100%;
+}
+._userBubble_udxbf_78 {
+  max-width: 600px;
+  padding: 8px 16px;
+  border-radius: 16px 16px 2px 16px; /* tl tr br bl — tail on bottom-right */
+  background: #d6e1f0;               /* --brand/toggled-background */
+  color: #0b0c0f;                    /* --text/text-primary */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.875rem;               /* 14px */
+  font-weight: 600;                  /* Body-Strong / Semibold */
+  line-height: 20px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------------------------
+   Avatar — FX UI Kit "Avatar" (Figma FX UI Kit 3737:4247), Square /
+   Placeholder colorScheme: light neutral square holding a tertiary-toned
+   glyph. Square variant uses a 6px corner radius (--radius/radius-m).
+   ------------------------------------------------------------------------- */
+._avatar_ {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eff1f2;              /* placeholder neutral fill */
+}
+._avatarSquare_ { border-radius: 6px; }
+
+/* -------------------------------------------------------------------------
+   AI Insight Marker — FX UI Kit "AI Insight Marker" (Figma 842:32088)
+   A 30x30 teardrop pill (sharp bottom-left point, rounded elsewhere) that
+   anchors a Joule insight to a spot on a chart. Rendered as an SVG <g> inside
+   the chart (class .cc-aimark); the body path + icon are drawn by generate.py,
+   this block owns the four interaction states so they never drift between the
+   live conversation and the read-only right rail.
+
+   States (Figma variants):
+     Default        body #5d36ff  (--joule/background),      white glyph
+     Hover          body #470ced  (--joule/hover-background), white glyph
+     Selected       body #e2d8ff  (--joule/background-light), #5d36ff glyph
+     Selected Hover body #d3c4ff  (selected tint + hover),    #5d36ff glyph
+   Stroke is always #f1ecff (--joule/background-area-2), 2px, with a 1px drop
+   shadow. "Selected" maps to the .is-open class (the insight box is expanded).
+   ------------------------------------------------------------------------- */
+.cc-aimark .cc-aimark-body { transition: fill 0.12s ease; }
+.cc-aimark:hover .cc-aimark-body { fill: #470ced; }
+.cc-aimark.is-open .cc-aimark-body { fill: #e2d8ff; stroke: #f1ecff; }
+.cc-aimark.is-open .cc-aimark-icon { fill: #5d36ff; }
+.cc-aimark.is-open:hover .cc-aimark-body { fill: #d3c4ff; }
+/* Inline variant: the marker TRANSFORMS into the overlay container, so it hides
+   entirely while expanded (unlike the detached variant, which stays visible and
+   only tints). Reverts on collapse. */
+.cc-aimark-inline.is-open { display: none; }
+
+/* -------------------------------------------------------------------------
+   Loader (explainability progress) — Figma 541:24646
+   ------------------------------------------------------------------------- */
+@keyframes jouleLoaderSweep {
+  0%   { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+/* Busy indicator dots for the current loader step (StepStatusIndicator=Loading).
+   Dots scale up in a wave — same feel as the message typing indicator. */
+._ldrBusy span {
+  width: 3px; height: 3px; border-radius: 50%;
+  display: inline-block;
+  animation: jouleLdrBusy 1.4s ease-in-out infinite both;
+}
+._ldrBusy span:nth-child(1) { background: #ECCCF3; animation-delay: -0.32s; }
+._ldrBusy span:nth-child(2) { background: #D999E7; animation-delay: -0.16s; }
+._ldrBusy span:nth-child(3) { background: #B772E7; animation-delay: 0s; }
+@keyframes jouleLdrBusy {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+._ldrToggle:hover { background: #f2f3f5 !important; }
+
+/* -------------------------------------------------------------------------
+   Icon Buttons — FX UI Kit "Icon Button" (Figma 554:2676). A square button
+   whose only content is a centered glyph. One shell, two colour variants:
+
+     .is-neutral-secondary  transparent fill, neutral glyph — the default
+                            "quiet" icon button (header overflow menus, the
+                            right-pane + button). Hover = Neutral/hover-bg.
+     .is-joule-primary      filled Joule foreground (#5d36ff), white glyph —
+                            the emphasised action (the composer Send button).
+                            Hover = Joule/hover-background.
+
+   Only the shell identity (radius, border, transitions) + the two colour
+   variants live here. The box size and internal padding stay inline on the
+   caller so the same component can render at 24 / 28 / 32 / 40px — generate.py
+   / the templates set width/height/padding to match the Figma size variant.
+
+   Tokens:
+     --joule/foreground         #5d36ff   --joule/hover-background   #470ced
+     --neutral/hover-background rgba(11,12,15,0.05)
+     --text/text-secondary      #353c4a   --radius/radius-s          4px
+     --radius/radius-m          8px       (Large size — .is-large)
+   ------------------------------------------------------------------------- */
+._iconBtn_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;              /* --radius/radius-s */
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease, box-shadow 0.12s ease;
+}
+/* Large (40×40) — radius steps up to radius-m per FX size scale. */
+._iconBtn_.is-large { border-radius: 8px; } /* --radius/radius-m */
+._iconBtn_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5d36ff;
+}
+._iconBtn_:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
+
+/* Neutral / Secondary — transparent, neutral glyph. */
+._iconBtn_.is-neutral-secondary {
+  background: transparent;
+  color: #353c4a;                  /* --text/text-secondary */
+}
+._iconBtn_.is-neutral-secondary:not(:disabled):hover { background: rgba(11,12,15,0.05); }
+._iconBtn_.is-neutral-secondary:not(:disabled):active { background: rgba(11,12,15,0.08); }
+
+/* Joule / Primary — filled Joule foreground, white glyph. */
+._iconBtn_.is-joule-primary {
+  background: #5d36ff;             /* --joule/foreground */
+  color: #fff;
+}
+._iconBtn_.is-joule-primary:not(:disabled):hover { background: #470ced; } /* --joule/hover-background */
+._iconBtn_.is-joule-primary:not(:disabled):active { background: #470ced; }
+._iconBtn_.is-joule-primary:disabled { background: #5d36ff; opacity: 0.4; }
+
+/* -------------------------------------------------------------------------
+   Toggle Icon Button — FX UI Kit "Toggle Icon Button" (Figma 1218:3368).
+   A DIFFERENT component from Icon Buttons: it holds an on/off state. Two
+   consumers so far:
+     1. The Spaces "Joule conversation" toggle that shows/hides the right rail.
+     2. The Gross Margin chart-card Forecast eye toggle (conversations.html):
+        eye-slash = off (forecast hidden), eye = on (forecast line + KPI shown).
+        The glyph SVG uses fill="currentColor" so it inherits the neutral↔brand
+        color swap below automatically.
+
+   Two states:
+
+     Regular (off)   Secondary Neutral — transparent fill, NO border, neutral
+                     glyph (#353c4a). Matches the untoggled state when the
+                     right pane is collapsed.
+     .is-toggled     Brand/selected-background (#e5ecf5), brand glyph
+                     (#0057d2) — the active/pressed state (rail visible).
+
+   Same square shell as Icon Buttons; size stays inline on the caller.
+
+   Tokens:
+     --text/text-secondary       #353c4a
+     --brand/foreground          #0057d2
+     --brand/selected-background #e5ecf5
+     --radius/radius-s           4px
+     --radius/radius-m           8px     (Large size — .is-large)
+
+   Size variants (FX size scale):
+     .is-small   24×24, radius-s (4px)
+     (default)   size stays inline on the caller when no variant is set
+     .is-large   40×40, radius-m (8px)
+   ------------------------------------------------------------------------- */
+._toggleIconBtn_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 4px;              /* --radius/radius-s */
+  background: transparent;
+  color: #353c4a;                  /* --text/text-secondary */
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+/* Small (24×24) — radius-s. */
+._toggleIconBtn_.is-small { width: 24px; height: 24px; border-radius: 4px; } /* --radius/radius-s */
+/* Large (40×40) — radius steps up to radius-m per FX size scale. */
+._toggleIconBtn_.is-large { border-radius: 8px; } /* --radius/radius-m */
+._toggleIconBtn_:not(:disabled):hover { background: rgba(11,12,15,0.05); }
+._toggleIconBtn_:not(:disabled):active { background: rgba(11,12,15,0.08); }
+._toggleIconBtn_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0057d2;
+}
+._toggleIconBtn_.is-toggled {
+  background: #e5ecf5;             /* --brand/selected-background */
+  color: #0057d2;                  /* --brand/foreground */
+}
+._toggleIconBtn_.is-toggled:not(:disabled):hover { background: #d8e2ef; }
+
+/* -------------------------------------------------------------------------
+   Legend — chart legend for series identification (Figma 1304:21640
+   "Legend Container"). Three nested parts:
+
+     ._legendContainer_   centered flex-wrap row of legend items. Sits on top
+                          of a line graph (or wherever a chart needs a key).
+     ._legendItem_        one swatch + label pair. Add the `hidden` attribute
+                          to any item whose series isn't currently drawn — it
+                          collapses out and the row re-centers (e.g. the
+                          Forecast item, revealed only when the forecast line
+                          is shown).
+     ._legendItemLabel_   the series name — Caption 12/16, primary label.
+     ._legendSwatch_      the 16×7 mark. Its inner SVG geometry is bespoke per
+                          series type (solid line+dot for Actual, hollow
+                          striped dot for Forecast) and colour is applied by
+                          the renderer — the class only fixes the box size so
+                          swatches align.
+
+   Layout/typography live here as component identity; series colours and the
+   swatch mark shape are supplied inline by the renderer (they're data, not
+   style). Mirrors the chart marks so the key is truthful to the plot.
+
+   Tokens:
+     --spacing/spacing-2xs        8px   (row gap)
+     --spacing/spacing-s          16px  (item gap)
+     --spacing/spacing-3xs        4px   (swatch↔label gap)
+     --label/primary-label        #223548
+     Caption — "72" Regular 12/16
+   ------------------------------------------------------------------------- */
+._legendContainer_ {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;                   /* --spacing/spacing-2xs / spacing-s */
+  width: 100%;
+}
+._legendItem_ {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;                        /* --spacing/spacing-3xs */
+  padding: 2px 4px;
+}
+._legendItem_[hidden] { display: none; }
+._legendSwatch_ {
+  width: 16px;
+  height: 7px;
+  flex-shrink: 0;
+}
+._legendItemLabel_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;                 /* Caption */
+  line-height: 16px;
+  color: #223548;                  /* --label/primary-label */
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   Card — generic surface container. Named "space_card" in the scenario data
+   because its first use is the Spaces facet, but the component itself is
+   content-agnostic: a white surface with a hairline border, rounded corners,
+   and an internal 24px pad / 16px stacking gap. Reuse it for any boxed
+   content (insight cards, summary panels, etc.), not just spaces.
+
+   Structural width (width:100%, box-sizing) stays inline in generate.py so a
+   caller can constrain the card in its own layout; the surface identity —
+   fill, border, radius, padding, gap — lives here.
+
+   Tokens:
+     --neutral/background-white (tinted) #fdfeff
+     --border/border-primary            #e6e7ea
+     --radius/radius-m                  8px
+     --spacing/spacing-m                16px (stack gap)
+     --spacing/spacing-l                24px (padding)
+   ------------------------------------------------------------------------- */
+._card_ {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                       /* --spacing/spacing-m */
+  padding: 24px;                   /* --spacing/spacing-l */
+  background: #fdfeff;             /* --neutral/background-white (tinted) */
+  border: 1px solid #e6e7ea;       /* --border/border-primary */
+  border-radius: 8px;              /* --radius/radius-m */
+}
+
+/* -------------------------------------------------------------------------
+   Space card button — FX UI Kit "Button" (Brand / Secondary), node 1178:3340.
+   Transparent fill, brand-foreground border + text (#0057d2), Neutral/
+   hover-background (#0b0c0f0d) on hover. All colour/border/typography lives
+   here; generate.py emits only the layout box (height/padding/flex).
+   The disabled state (user already inside the space) is non-interactive —
+   same brand border/text at --opacity/disabled-opacity (0.4), no hover.
+   Matches Figma disabled variant 837:28875.
+   ------------------------------------------------------------------------- */
+._spaceCardBtn {
+  border: 1px solid #0057d2;       /* --brand/foreground */
+  border-radius: 4px;              /* --radius/radius-s */
+  background: transparent;
+  color: #0057d2;                  /* --brand/foreground */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.875rem;             /* 14px */
+  font-weight: 600;                /* Body-Strong / Semibold */
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+._spaceCardBtn:not(:disabled):hover { background: #0b0c0f0d; }
+._spaceCardBtn:not(:disabled):active { background: #0b0c0f14; }
+._spaceCardBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0057d2;
+}
+._spaceCardBtn:disabled { cursor: default; pointer-events: none; opacity: 0.4; }
+
+/* -------------------------------------------------------------------------
+   Status Minimal — FX UI Kit "Status Minimal" (Small, type=None), node
+   8462:9241. A compact bordered chip: 12px leading icon + 12px/18px label.
+   Used for the tag chips in the space-card footer. Only the icon glyph +
+   label text are set inline in generate.py; the chip shell lives here.
+
+   Tokens:
+     --border/border-primary  #e6e7ea
+     --radius/radius-s        4px
+     --text/text-secondary    #353c4a  (label)
+   ------------------------------------------------------------------------- */
+._statusMinimal_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 3px 8px;                /* py 3, px --spacing/spacing-2xs 8 */
+  border: 1px solid #e6e7ea;       /* --border/border-primary */
+  border-radius: 4px;              /* --radius/radius-s */
+  background: transparent;
+}
+._statusMinimalLabel_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.75rem;              /* 12px */
+  line-height: 18px;
+  color: #353c4a;                  /* --text/text-secondary */
+  white-space: nowrap;
+}
+
+/* -------------------------------------------------------------------------
+   Suggestion chips — FX UI Kit "Button" (Tertiary)
+   ------------------------------------------------------------------------- */
+._chip_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #5d36ff;      /* --joule/foreground */
+  border-radius: 4px;             /* --radius/radius-s */
+  padding: 6px 12px;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 20px;
+  color: #5d36ff;                 /* --joule/foreground */
+  background: #fff;               /* --neutral/background-white */
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+._chip_:not(:disabled):hover {
+  background: rgba(11,12,15,0.05); /* --neutral/hover-background */
+  border-color: #470ced;           /* --joule/hover-background */
+  color: #470ced;
+}
+._chip_:not(:disabled):active {
+  background: rgba(11,12,15,0.05);
+  border-color: #470ced;
+  color: #470ced;
+}
+._chip_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5d36ff;
+}
+._chip_:disabled {
+  cursor: default;
+  background: #fff;                /* --neutral/background-white */
+  border-color: #5d36ff;           /* --joule/foreground */
+  color: #5d36ff;                  /* --joule/foreground */
+  opacity: 0.4;                    /* --opacity/disabled-opacity */
+}
+
+/* -------------------------------------------------------------------------
+   Joule Input — the message composer. One component used in three places: the
+   conversations hero, the conversations playback bottom bar, and the Spaces
+   right-rail. Previously the full markup was inline-duplicated in both
+   templates; the shared identity now lives here so all three render 1-1.
+
+   The shell is a white surface with a 2px gradient border (blue→violet) drawn
+   via the layered background-image trick, an 8px radius, and a 12px/16px pad.
+   The drop shadow is placement-specific (the hero has an extra ambient layer)
+   so it stays inline in the template; everything stable lives here.
+
+   Tokens:
+     --neutral/background-white (tinted) #fdfeff
+     gradient stops  #4295ff → #5d36ff  (--joule gradient)
+     --radius/radius-m                   8px
+     field text  #0b0c0f (--text/text-primary), 16px / 1.375
+     add/mention chip  #f0f2f4 bg, #354a5f glyph
+   ------------------------------------------------------------------------- */
+._jouleInput_ {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;              /* --radius/radius-m */
+  background:
+    linear-gradient(#fdfeff, #fdfeff),
+    linear-gradient(135deg, #4295ff 0%, #5d36ff 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+._jouleInputField_ {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 1rem;                 /* 16px */
+  line-height: 1.375;
+  color: #0b0c0f;                  /* --text/text-primary */
+  box-sizing: border-box;
+}
+._jouleInputAddBtn_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;              /* --radius/radius-s */
+  background: #f0f2f4;
+  color: #354a5f;
+  cursor: pointer;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 0.8125rem;            /* 13px — for the @ mention glyph */
+  font-weight: 600;
+  transition: background-color 0.12s ease;
+}
+._jouleInputAddBtn_:hover { background: #e2e5e9; }
+
+/* -------------------------------------------------------------------------
+   Send button — FX UI Kit "Icon Button" (Primary), Joule tokens
+   ------------------------------------------------------------------------- */
+.joule-send-btn {
+  background: #5d36ff;              /* --joule/foreground */
+  transition: background-color 0.12s ease, opacity 0.12s ease;
+}
+.joule-send-btn:not(:disabled):hover { background: #470ced; } /* --joule/hover-background */
+.joule-send-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5d36ff;
+}
+.joule-send-btn:disabled { cursor: default; background: #5d36ff; opacity: 0.4; }
+
+/* -------------------------------------------------------------------------
+   Response — composed action row appended after every artifact turn.
+   Contains: duplicate, thumb-up, thumb-down, refresh, folder, lightbulb
+   icon buttons (._action_btn_), an optional Sources button (._sources_btn_),
+   and an overflow icon button. Buttons are display-only in the prototype.
+
+   Structure:
+     ._response_    outer flex row — gap and alignment only
+     ._action_btn_  individual tertiary icon buttons (see section above)
+     ._sources_btn_ sources counter button (see section above)
+
+   Figma: FX UI Kit "Icon Button" (Tertiary) cluster, node 520:23459 /
+   520:25751. The 2px gap between buttons matches the Figma spec.
+   ------------------------------------------------------------------------- */
+._response_ {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+/* -------------------------------------------------------------------------
+   Artifact action container — FX UI Kit "Icon Button" (Tertiary), SAP-icons
+   ------------------------------------------------------------------------- */
+._action_btn_ {
+  border-radius: 4px;             /* --radius/radius-s */
+  border: none;
+  background: transparent;
+  color: #636d83;                 /* --text/text-tertiary */
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+._action_btn_:not(:disabled):hover {
+  background: transparent;
+  color: #0b0c0f;                 /* --text/text-primary */
+}
+._action_btn_:not(:disabled):active {
+  background: transparent;
+  color: #0b0c0f;
+}
+._action_btn_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5d36ff;
+}
+._action_btn_:disabled {
+  cursor: default;
+  background: transparent;
+  color: #5d36ff;                 /* --joule/foreground */
+  opacity: 0.4;                    /* --opacity/disabled-opacity */
+}
+
+/* -------------------------------------------------------------------------
+   Sources button — FX UI Kit "Button" (Tertiary) with counter badge
+   ------------------------------------------------------------------------- */
+._sources_btn_ {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  min-height: 26px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+._sources_label_ {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #636d83;                 /* --text/text-tertiary */
+  white-space: nowrap;
+}
+._sources_badge_ {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 100px;
+  background: #ded3ff;            /* --accent/accent-bg-5 */
+}
+._sources_badge_ span {
+  font-size: 0.875rem;
+  color: #552cff;                 /* --accent/accent-5 */
+  line-height: 20px;
+  letter-spacing: 0.25px;
+}
+/* Hover: no fill — only the label darkens to Text/text-primary.
+   The counter badge (bg + number) is intentionally left unchanged. */
+._sources_btn_:not(:disabled):hover ._sources_label_,
+._sources_btn_:not(:disabled):active ._sources_label_ {
+  color: #0b0c0f;                 /* --text/text-primary */
+}
+._sources_btn_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #5d36ff;
+}
+._sources_btn_:disabled {
+  cursor: default;
+  background: transparent;
+  opacity: 0.4;                    /* --opacity/disabled-opacity */
+}
+
+/* -------------------------------------------------------------------------
+   Right Pane — the docked Joule conversation panel that sits on the right
+   edge of the Spaces shell. It's a full-height column with three regions:
+   a header bar (title + actions), a scrolling message body, and a pinned
+   composer at the bottom.
+
+   Structural placement — width, flex sizing, and full height — stays inline
+   in the template so the shell can size the pane in its own layout. The
+   surface identity (left hairline, panel fill) and every sub-part's
+   colour / typography / border live here.
+
+   Tokens:
+     --border/border-primary          #e6e7ea (left divider, bar divider)
+     --shell/bg-primary               #f8f9fa (pane fill)
+     --neutral/background-white tint  #fdfeff (composer fade)
+     --text/text-primary              #0b0c0f (title)
+     --text/text-secondary            #353c4a (AI notice)
+     --spacing/spacing-l              24px (bar padding)
+   ------------------------------------------------------------------------- */
+._rightPane_ {
+  border-left: 1px solid #e6e7ea;  /* --border/border-primary */
+  background: #f8f9fa;             /* --shell/bg-primary */
+}
+._rightPaneBar_ {
+  border-bottom: 1px solid #e6e7ea; /* --border/border-primary */
+}
+._rightPaneTitle_ {
+  flex: 1;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0b0c0f;                 /* --text/text-primary */
+}
+/* Composer fade — the gradient scrim above the pinned input. Colour stops
+   are the tinted white pane background fading to transparent. */
+._rightPaneFade_ {
+  background: linear-gradient(to bottom, rgba(253,254,255,0), rgba(253,254,255,0.9));
+}
+._rightPaneNotice_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  color: #353c4a;                 /* --text/text-secondary */
+}
+
+/* -------------------------------------------------------------------------
+   Button — FX UI Kit "Button" (Figma 1178:3340). The text button (distinct
+   from Icon Buttons, which are glyph-only). Full component matrix in Figma
+   spans Size × Color × Type × Interaction State; this stylesheet implements
+   the variants used in the prototype and is structured so more can be added
+   as modifiers without touching callers.
+
+   Structure:
+     ._button_                base shell — layout, radius, font, transitions
+     .is-large / .is-medium   Size (40px / 32px tall)
+     .is-neutral-secondary    Color=Neutral, Type=Secondary
+     (add .is-brand-primary, .is-joule-secondary, etc. as needed)
+
+   A leading/trailing icon is any inline SVG child; the 8px gap
+   (--spacing/spacing-2xs) handles spacing. Icon glyph inherits currentColor.
+
+   Neutral / Secondary (539:1125 + states):
+     Regular   transparent fill, no border, neutral text/glyph (#0b0c0f).
+     Hover     Neutral/hover-background   #0b0c0f0d (rgba 11,12,15,0.05).
+     Pressed   Neutral/pressed-background-2 #e6e7ea.
+     Focus     2px Border/border-focus (#0040b0) + 2px white inner ring.
+     Disabled  --opacity/disabled-opacity 0.4, non-interactive.
+
+   Geometry (Large): height 40, radius 8 (--radius/radius-m), 16px horizontal
+   padding (--spacing/spacing-s), 8px gap (--spacing/spacing-2xs), font "72"
+   Semibold 16/22 (Title-Strong). Medium: height 32.
+
+   Structural sizing (height/padding) stays here because it is part of the
+   Size variant identity, not the caller's layout.
+
+   Tokens:
+     --text/text-primary          #0b0c0f
+     --neutral/hover-background    #0b0c0f0d
+     --neutral/pressed-background-2 #e6e7ea
+     --border/border-focus         #0040b0
+     --radius/radius-m             8px
+     --spacing/spacing-s           16px
+     --spacing/spacing-2xs         8px
+   ------------------------------------------------------------------------- */
+._button_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+  border: none;
+  border-radius: 8px;              /* --radius/radius-m */
+  background: transparent;
+  cursor: pointer;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 16px;                 /* Title-Strong */
+  font-weight: 600;
+  line-height: 22px;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+._button_.is-large  { height: 40px; padding: 0 16px; } /* --spacing/spacing-s */
+._button_.is-medium { height: 32px; padding: 0 12px; }
+._button_ > svg { flex-shrink: 0; }
+._button_:disabled { cursor: default; opacity: 0.4; pointer-events: none; }
+._button_:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #0040b0; /* white inner ring + Border/border-focus */
+}
+
+/* Neutral / Secondary — transparent, no border, neutral text/glyph. */
+._button_.is-neutral-secondary {
+  background: transparent;
+  color: #0b0c0f;                  /* --text/text-primary */
+}
+._button_.is-neutral-secondary:not(:disabled):hover  { background: rgba(11,12,15,0.05); } /* --neutral/hover-background */
+._button_.is-neutral-secondary:not(:disabled):active { background: #e6e7ea; }             /* --neutral/pressed-background-2 */
+
+/* Brand / Secondary — transparent fill, brand blue text/glyph, brand blue border. */
+/* Figma: Button design="Secondary", node 993:32926 */
+._button_.is-brand-secondary {
+  background: transparent;
+  color: #0057d2;                  /* --brand/text-primary */
+  border: 1px solid #0057d2;       /* --brand/border-primary */
+}
+._button_.is-brand-secondary:not(:disabled):hover  { background: rgba(0,87,210,0.05); }
+._button_.is-brand-secondary:not(:disabled):active { background: rgba(0,87,210,0.10); }
+
+/* -------------------------------------------------------------------------
+   Page Header — FX UI Kit "Page Header" (Figma 1002:29191 / 993:35307).
+   The large page title that sits at the top of a Spaces content pane. Just
+   the title text on its own baseline — no actions, no metadata.
+
+   Geometry stays inline where used (full width, pt 40 / pb 16). Only the
+   typography + colour live here.
+
+   Tokens:
+     Heading2 — font "72" Regular 40px / lineHeight 48
+     --text/text-primary  #0b0c0f
+   ------------------------------------------------------------------------- */
+._pageHeader_ {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 40px 0 16px;
+  margin: 0;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 48px;
+  color: #0b0c0f;                  /* --text/text-primary */
+  word-break: break-word;
+}
+
+/* -------------------------------------------------------------------------
+   Tab Bar — FX UI Kit "Tabbar" (Figma 1002:29192 / 993:35308).
+   A horizontal row of text tabs with a bottom divider. The selected tab
+   carries an accent underline and accent text; the rest are neutral.
+
+   Tokens:
+     Body-Strong — font "72" Semibold 14px / lineHeight 20
+     --text/text-accent    #0057d2   --text/text-primary   #0b0c0f
+     --border/border-primary #e6e7ea
+   ------------------------------------------------------------------------- */
+._tabBar_ {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 48px;
+  border-bottom: 1px solid #e6e7ea; /* --border/border-primary */
+}
+._tabBar_ ._tab_ {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+  padding: 14px 8px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: #0b0c0f;                  /* --text/text-primary */
+  white-space: nowrap;
+  transition: color 0.12s ease, border-color 0.12s ease;
+}
+._tabBar_ ._tab_:not(.is-selected):hover { color: #0057d2; } /* --text/text-accent */
+._tabBar_ ._tab_.is-selected {
+  color: #0057d2;                  /* --text/text-accent */
+  border-bottom-color: #0057d2;    /* --text/text-accent */
+}
+._tabBar_ ._tab_ > svg { flex-shrink: 0; }
+
+/* -------------------------------------------------------------------------
+   Section Header — FX UI Kit "Section Header" (Figma 1002:29193 / 993:35309).
+   A section title with a trailing icon-button cluster (overflow + collapse
+   chevron). 40px tall, 12px gap between the label and the icon cluster.
+
+   The icon buttons reuse the ._iconBtn_ shell (Small — 4px radius, 8px pad,
+   16px glyph). Only the section-header layout + label typography live here.
+
+   Tokens:
+     Title-Strong — font "72" Semibold 16px / lineHeight 22
+     --text/text-primary  #0b0c0f
+   ------------------------------------------------------------------------- */
+._sectionHeader_ {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 0;
+}
+._sectionHeader_ ._sectionHeaderTitle_ {
+  padding: 7px 0;
+  margin: 0;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #0b0c0f;                  /* --text/text-primary */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+._sectionHeader_ ._sectionHeaderActions_ {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* -------------------------------------------------------------------------
+   Metric Card — FX UI Kit "Card" in KPI/numeric-point configuration
+   (Figma 1035:31561, base SAP Card 722:31606). A titled card with an
+   overflow menu, a large KPI value + trailing unit, a variance badge with
+   an optional trend arrow, a "vs …" comparison label, and a compact inline
+   sparkline. This is the SAME component the Conversations KPI cards use
+   (generate.py render_kpi_cards) — promoted here so Spaces and Conversations
+   share one source of truth. render_kpi_cards emits this markup; the Spaces
+   template references the same classes.
+
+   Sub-components sourced from Figma:
+     ._cardKpiStatus_  — Card KPI & Status (Figma 1260:24206) — the left
+                         block: large KPI value + variance pill + comparison
+                         label ("YoY"). gap-[32px] between this and the chart.
+     ._chartMicro_     — Chart Micro (Figma 1236:21575) — the right sparkline:
+                         65×65 container, flex-shrink:0, aligns to flex-end.
+
+   Structure:
+     ._metricCard_                 card shell — default/hover/selected states
+     :hover                        border + Shadow/sapContent_Shadow2
+     .is-selected                  sapList_Selection bg + border
+     ._metricCardHeader_           title row (title + overflow icon)
+     ._metricCardTitle_            title text
+     ._metricCardSubtitle_         subtitle below title (e.g. "in % | Q2 2026")
+     ._metricCardOverflow_         overflow (⋯) glyph colour
+     ._metricCardBody_             value+sparkline row
+     ._metricCardValue_            big KPI figure
+     ._metricCardUnit_             trailing unit ("M", "%")
+     ._metricCardVariance_         variance badge + comparison row
+     ._badge_                       the pill (tone set inline: positive/negative)
+     ._metricCardCompare_          "vs …" label (colour set inline to match tone)
+
+   Layout/size (padding, gaps, value size) is structural and lives here as
+   part of the component identity. Semantic tone colours (positive green /
+   negative red) are applied per-instance by the renderer because a single
+   card can be either — those stay inline with their token comments.
+
+   Tokens:
+     --surface/canvas-primary        #fdfeff  (card fill — Regular)
+     --brand/selected-background     #e5ecf5  (.is-selected fill)
+     --border-accent / border-focus  #0057d2  (.is-selected border)
+     --radius/radius-m               8px
+     --spacing/spacing-s             16px  (padding + body gap)
+     --shadow/sapContent_Shadow0     0 0 2px #22354833, 0 2px 4px #22354833
+     Card title  — "72" Bold 14/20 (H6/Bold)  colour #1d2d3e (FX chart text)
+     KPI value   — "72" Regular 36  colour --text/text-primary #0b0c0f
+     Unit        — "72" Regular 14  colour --text/text-primary #0b0c0f
+     --text/text-tertiary            #636d83  (overflow glyph)
+   ------------------------------------------------------------------------- */
+._metricCard_ {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;                       /* --spacing/spacing-s */
+  padding: 16px;                   /* --spacing/spacing-s */
+  background: #ffffff;             /* --sapList_Background */
+  border: 1px solid #e5e5e5;       /* --sapList_BorderColor */
+  border-radius: 8px;              /* --radius/radius-m */
+  cursor: pointer;                 /* reads as interactive on all pages */
+  transition: box-shadow 0.1s ease, border-color 0.1s ease, background 0.1s ease;
+}
+/* Hover — border-secondary #b5bcca + sapContent_Shadow2 (Figma 1138:40270)
+   box-shadow: 1px ring rgba(34,53,72,0.48) + soft ambient rgba(34,53,72,0.25) */
+._metricCard_:hover {
+  border-color: #b5bcca;
+  box-shadow: 0 0 0 0.0625rem rgba(34,53,72,0.48), 0 0.0625rem 1.875rem rgba(34,53,72,0.25);
+}
+/* Selected — selection background + selection border, overrides hover */
+._metricCard_.is-selected,
+._metricCard_.is-selected:hover {
+  background: #ebf8ff;             /* --sapList_SelectionBackgroundColor */
+  border-color: #0064d9;           /* --sapList_SelectionBorderColor */
+  box-shadow: none;
+}
+._metricCardHeader_ {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+}
+._metricCardTitle_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;                 /* H6/Bold */
+  font-weight: 700;
+  line-height: 20px;
+  color: #1d2d3e;                  /* --text/FX_Chart_Text_Color */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._metricCardSubtitle_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;                 /* Caption/Regular */
+  font-weight: 400;
+  line-height: 16px;
+  color: #636d83;                  /* --text/text-tertiary */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+._metricCardOverflow_ {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: #636d83;                  /* --text/text-tertiary */
+}
+._metricCardBody_ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;                       /* Figma 1260:24206 gap — Card KPI & Status ↔ Chart Micro */
+}
+._metricCardValue_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 36px;                 /* Display/36/Regular */
+  font-weight: 400;
+  line-height: 1;
+  color: #0b0c0f;                  /* --text/text-primary */
+}
+._metricCardUnit_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;                 /* MediumText/Regular */
+  color: #0b0c0f;                  /* --text/text-primary */
+  padding-bottom: 4px;
+}
+._metricCardVariance_ {
+  display: flex;
+  align-items: center;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+  white-space: nowrap;
+  overflow: visible;
+}
+._badge_ {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;                        /* --spacing/spacing-4xs */
+  border-radius: 16px;
+  padding: 1px 8px;
+  height: 18px;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+/* Tag — Figma yu15z2URESeq9XxpZG7jWo. A distinct component from ._badge_.
+   4px corner radius on ALL tags. '72' Semibold 12/16. Tone/accent colours are
+   applied inline by the renderer (data-driven) so new accent colours need no
+   CSS edits. Icon optional, leading or trailing. */
+._tag_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+._tag_.is-wrap {
+  white-space: normal;
+  text-align: left;
+  justify-content: flex-start;
+}
+._tagLabel_ {
+  display: inline-block;
+  align-items: center;
+}
+._tagIcon_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+/* Options Grid — holds the resolution cards. 1 column when narrow, 2×2 at
+   medium widths and above (capped at 2 columns — never 3 or 4, since the
+   recommended card carries an extra highlight box and looks unbalanced 4-across). */
+/* The options container is a container-query context so the grid inside wraps
+   based on the container's OWN available width, not the viewport. This keeps a
+   2×2 layout when there's room and collapses to a single column when the card
+   can't fit two resolution cards side by side (e.g. narrow Spaces column). */
+._optionsContainer_ {
+  container-type: inline-size;
+}
+._optionsGrid_ {
+  display: grid;
+  gap: 24px;                             /* --spacing/spacing-l */
+  grid-template-columns: 1fr;            /* 1 column (narrow) */
+}
+@container (min-width: 640px) {
+  ._optionsGrid_ { grid-template-columns: repeat(2, 1fr); }   /* 2×2 */
+}
+
+/* Metric-card + L3-chart row (Spaces section). The row is a container-query
+   context. When the container is wide enough to hold the cards (ideal 320px) and
+   the chart (min 360px) side by side, the card column keeps its 320px cap and the
+   chart fills the rest. When it's too narrow, the chart wraps to the row below —
+   at that point the card column's max-width cap is released so the cards fill the
+   full width instead of leaving a gap on the right. Breakpoint ~704px = 320 + 24
+   gap + 360; use 700 to release the cap exactly as the chart drops below. */
+._metricChartRow_ { container-type: inline-size; }
+._metricCardCol_ { flex: 1 1 320px; max-width: none; min-width: 240px; }
+@container (min-width: 700px) {
+  ._metricCardCol_ { max-width: 320px; }
+}
+
+/* Options Card — Figma yu15z2URESeq9XxpZG7jWo / 1700-29340. Resolution card with
+   four states: Default (no border/shadow), Hover (accent border + soft shadow),
+   Selected (accent border + tight glow), Selected Hover (accent border + soft
+   shadow). Selection is multi-select and toggled via .is-selected by JS. */
+._optionsCard_ {
+  background: #fdfeff;                 /* --surface/card-bg-primary */
+  border: 1px solid #e6e7ea;           /* --border/border-primary */
+  border-radius: 8px;                  /* --radius/radius-m */
+  padding: 24px;                       /* --spacing/spacing-l */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;                           /* --spacing/spacing-m */
+  cursor: pointer;
+  transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+._optionsCard_:hover {
+  border-color: #0057d2;               /* --border/border-accent */
+  box-shadow:
+    0 0 4px 0 rgba(0,112,242,0.2),
+    0 8px 24px 0 rgba(0,112,242,0.16),
+    0 24px 16px 0 rgba(0,0,0,0.05),
+    0 8px 8px 0 rgba(0,0,0,0.05),
+    0 4px 3px 0 rgba(10,10,10,0.04),
+    0 4px 3px 0 rgba(10,10,10,0.03);
+}
+._optionsCard_.is-selected {
+  border-color: #0057d2;               /* --border/border-accent */
+  box-shadow:
+    0 0 4px 0 rgba(0,112,242,0.5),
+    0 2px 20px 0 rgba(0,112,242,0.2);
+}
+._optionsCard_.is-selected:hover {
+  box-shadow:
+    0 0 4px 0 rgba(0,112,242,0.2),
+    0 8px 24px 0 rgba(0,112,242,0.16),
+    0 24px 16px 0 rgba(0,0,0,0.05),
+    0 8px 8px 0 rgba(0,0,0,0.05),
+    0 4px 3px 0 rgba(10,10,10,0.04),
+    0 4px 3px 0 rgba(10,10,10,0.03);
+}
+/* Footer toggle button — Simulate (default) vs Selected (.is-selected). The card
+   swaps which of the two spans shows via .is-selected on the card root. */
+._optionsCardToggle_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 4px;                  /* --radius/radius-s */
+  padding: 6px 12px;
+  cursor: pointer;
+  background: transparent;
+  color: #0057d2;                      /* --brand/foreground */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+._optionsCard_.is-selected ._optionsCardToggle_ {
+  background: #e5ecf5;                  /* --brand/selected-background */
+}
+._optionsCardToggle_ ._optsToggleSelected_ { display: none; }
+._optionsCard_.is-selected ._optionsCardToggle_ ._optsToggleSimulate_ { display: none; }
+._optionsCard_.is-selected ._optionsCardToggle_ ._optsToggleSelected_ { display: inline-flex; }
+._optsToggleSimulate_,
+._optsToggleSelected_,
+._optsToggleStart_ {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Start Process — the post-load footer state. After the container flips to
+   .is-done, every card footer shows "Start Process" (as a Secondary button:
+   transparent fill, brand-blue border + text) regardless of its prior
+   Simulate/Selected state, and every card drops back to its default resting
+   appearance (neutral border, no selection glow). */
+._optsToggleStart_ { display: none; }
+._optionsContainer_.is-done ._optionsCardToggle_ ._optsToggleSimulate_,
+._optionsContainer_.is-done ._optionsCardToggle_ ._optsToggleSelected_ { display: none; }
+._optionsContainer_.is-done ._optionsCardToggle_ ._optsToggleStart_ { display: inline-flex; }
+._optionsContainer_.is-done ._optionsCard_ ._optionsCardToggle_ {
+  background: transparent;             /* Secondary — transparent fill */
+  color: #0057d2;                      /* --brand/text-primary */
+  box-shadow: inset 0 0 0 1px #0057d2; /* --brand/border-primary (inset so no 1px reflow vs the borderless base) */
+}
+._optionsContainer_.is-done ._optionsCard_ ._optionsCardToggle_:hover {
+  background: rgba(0,87,210,0.05);
+}
+._optionsContainer_.is-done ._optionsCard_ ._optionsCardToggle_:active {
+  background: rgba(0,87,210,0.10);
+}
+/* Cards revert to default state post-load: neutral border, no selection glow. */
+._optionsContainer_.is-done ._optionsCard_,
+._optionsContainer_.is-done ._optionsCard_.is-selected {
+  border-color: #e6e7ea;               /* --border/border-primary */
+  box-shadow: none;
+  cursor: default;
+}
+/* Post-load container gets a 1px inset border. Inset box-shadow (not border) so
+   the padding box / layout doesn't shift when it appears. */
+._optionsContainer_.is-done {
+  box-shadow: inset 0 0 0 1px #e5e5e5; /* --sapList_BorderColor */
+}
+
+/* ---- Result-view action cards ------------------------------------------
+   The simulation result (#options-result) lists each selected resolution as
+   a card with a leading checkbox. Deselecting a card removes its uplift from
+   the projected chart on the right (see JS). These are a SEPARATE, always-
+   interactive card from the grid _optionsCard_ (which goes inert post-load). */
+/* Action Card — Figma 1119:38752 (Default / Hover / Selected / Selected+Hover).
+   Two independent axes:
+     hover     -> purple border (#5d36ff) + purple glow on the WHOLE card
+     selection -> blue checkmark in the box (.is-checked)
+   The checkbox itself does NOT react to card hover. */
+._resultCard_ {
+  background: #fdfeff;                  /* --surface/card-bg-primary */
+  border: 1px solid #e6e7ea;            /* --border/border-primary */
+  border-radius: 8px;
+  padding: 24px;                        /* --spacing/spacing-l */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+  transition: border-color 0.1s ease, box-shadow 0.1s ease;
+}
+._resultCard_:hover,
+._resultCard_:focus-visible {
+  outline: none;
+  border-color: #5d36ff;                /* --colors/specific/brand-purple */
+  box-shadow:
+    0 0 4px 0 rgba(120,88,255,.2),
+    0 8px 24px 0 rgba(120,88,255,.16),
+    0 24px 16px 0 rgba(0,0,0,.05),
+    0 8px 8px 0 rgba(0,0,0,.05),
+    0 4px 3px 0 rgba(10,10,10,.04),
+    0 4px 3px 0 rgba(10,10,10,.03);
+}
+
+/* Checkbox — Figma CheckBox size=Small.
+   Unchecked: canvas bg, secondary border, no checkmark.
+   Checked  : canvas bg, accent border, accent checkmark.
+   Hover (checkbox ONLY, not the card): selected-blue fill + accent border. */
+._resultCheck_ {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;                   /* --sapField_BorderCornerRadius */
+  border: 1px solid #b5bcca;            /* --border/border-secondary */
+  background: #fdfeff;                  /* --surface/canvas-primary */
+  box-sizing: border-box;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+._resultCheck_ svg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  color: #0057d2;                       /* --shell-button-fg-selected */
+  opacity: 0;
+}
+._resultCard_.is-checked ._resultCheck_ {
+  border-color: #0057d2;                /* --border/border-accent */
+}
+._resultCard_.is-checked ._resultCheck_ svg { opacity: 1; }
+/* Hover on the checkbox itself only. */
+._resultCheck_:hover {
+  background: #e5ecf5;                   /* --shell-button-bg-selected */
+  border-color: #0057d2;                /* --border/border-accent */
+}
+
+/* Single-select radio in the options card tag slot. Sits 12px to the right of
+   the Recommended tag; fills with a dot when its card is .is-selected. Mirrors
+   the ._resultCheck_ tokens but circular. */
+._optionsRadio_ {
+  position: relative;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid #b5bcca;            /* --border/border-secondary */
+  background: #fdfeff;                  /* --surface/canvas-primary */
+  box-sizing: border-box;
+  transition: background 0.1s ease, border-color 0.1s ease;
+}
+._optionsRadioDot_ {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0057d2;                  /* --shell-button-fg-selected */
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.1s ease;
+}
+._optionsCard_.is-selected ._optionsRadio_ {
+  border-color: #0057d2;                /* --border/border-accent */
+}
+._optionsCard_.is-selected ._optionsRadioDot_ { transform: translate(-50%, -50%) scale(1); }
+
+/* Loading state — while Joule simulates the selection, the Recommended
+   Resolutions card dims to 50% and its contents go inert (pointer-events off) to
+   read as disabled. Toggled by adding .is-loading on the ._optionsContainer_. */
+._optionsContainer_.is-loading {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Skeleton loader — Figma yu15z2URESeq9XxpZG7jWo / 1523-34903. Left column of
+   action-card skeletons, a KPI row of small skeletons, and a large chart-card
+   skeleton with a jagged-line placeholder. Shown in place of the result view
+   while loading (~5s), then swapped out. */
+._skeleton_ { display: flex; gap: 24px; align-items: flex-start; }
+._skeletonLeft_ { display: flex; flex-direction: column; gap: 16px; flex: 0 0 300px; }
+._skeletonRight_ { display: flex; flex-direction: column; gap: 24px; flex: 1 1 0; min-width: 0; }
+._skeletonKpiRow_ { display: flex; gap: 16px; }
+._skeletonCard_ {
+  border: 1px solid #e6e7ea;             /* --border/border-primary */
+  border-radius: 8px;
+  padding: 24px;
+  background: #fdfeff;                   /* --surface/card-bg-primary */
+}
+._skeletonActionCard_ { display: flex; align-items: flex-start; gap: 16px; }
+._skeletonActionBody_ { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; }
+._skeletonKpiCard_ {
+  flex: 1 1 0;
+  border: 1px solid #e6e7ea;
+  border-radius: 8px;
+  padding: 16px;
+  background: #fdfeff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+._skeletonChartCard_ {
+  border: 1px solid #e6e7ea;
+  border-radius: 8px;
+  padding: 24px;
+  background: #fdfeff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 300px;
+}
+/* Shimmer block — animated placeholder rectangle. */
+._sk_ {
+  background: linear-gradient(90deg, #eaecef 25%, #f2f4f6 37%, #eaecef 63%);
+  background-size: 400% 100%;
+  border-radius: 4px;
+  animation: _skShimmer_ 1.4s ease infinite;
+}
+@keyframes _skShimmer_ { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { ._sk_ { animation: none; } }
+
+/* ------------------------------------------------------------------ *
+   DS Button — FX UI Kit "Button" (Emphasized / filled primary).
+   Rendered by generate.py ds_button(). States from SAP Fiori
+   --sapButton_Emphasized tokens:
+     default   #0070f2  (--sapButton_Emphasized_Background)
+     hover     #0064d9  (--sapButton_Emphasized_Hover_Background)
+     active    #0058be  (--sapButton_Emphasized_Active_Background)
+     disabled  #0070f2 @ 0.4 opacity (matches ._iconBtn_ disabled pattern)
+   White label throughout; 8px radius; '72' Semibold 14/20.
+ * ------------------------------------------------------------------ */
+._dsBtn_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 0.1s ease;
+}
+._dsBtn_.is-emphasized {
+  background: #0070f2;                  /* --sapButton_Emphasized_Background */
+  color: #ffffff;                       /* --sapButton_Emphasized_TextColor */
+}
+._dsBtn_.is-emphasized:not(:disabled):hover {
+  background: #0064d9;                  /* --sapButton_Emphasized_Hover_Background */
+}
+._dsBtn_.is-emphasized:not(:disabled):active {
+  background: #0058be;                  /* --sapButton_Emphasized_Active_Background */
+}
+/* Tertiary / Brand — transparent bg, brand-color label. Size matches emphasized
+   (Medium). Hover/active add a soft brand-tinted background (--sapButton_Lite). */
+._dsBtn_.is-tertiary {
+  background: transparent;
+  color: #0057d2;                       /* --brand/foreground */
+}
+._dsBtn_.is-tertiary:not(:disabled):hover {
+  background: #f0f2f4;                   /* --neutral/hover-background-2 (FX UI Kit) */
+}
+._dsBtn_.is-tertiary:not(:disabled):active {
+  background: #d1e3fa;                   /* --sapButton_Lite_Active_Background */
+}
+._dsBtn_:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #0057d2;
+}
+._dsBtn_:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+._metricCardCompare_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+/* Card KPI & Status — Figma 1260:24206
+   Left block of ._metricCardBody_: value + variance row.
+   Matches gap-[4px] between value and variance in the Figma component. */
+._cardKpiStatus_ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;                          /* gap between value and variance row */
+  flex: 1;
+  min-width: 0;
+}
+/* Chart Micro — Figma 1236:21575
+   Right block of ._metricCardBody_: 65×65 sparkline container. */
+._chartMicro_ {
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* -------------------------------------------------------------------------
+   Chart — FX UI Kit "Chart Card" (Figma 1035:31565, Line Chart Full
+   1035:31611). A line-chart card with an optional two-series (Actual +
+   Forecast) plot, a KPI summary row, a chart/table toggle, time-range
+   tokens, and Joule AI insight markers. This is the SAME chart used by the
+   Conversations chart_card turn (generate.py render_chart_card) — promoted
+   here so Spaces and Conversations share one source of truth.
+
+   Interaction-depth levels (modifier on ._chartCard_):
+     .is-l1   Bare plot only — no header chrome, no KPI row, no toolbar.
+              (Reserved; not yet emitted.)
+     .is-l2   + header (title/subtitle + tag). Fewer interactions than L3.
+              (Reserved; not yet emitted.)
+     .is-l3   Full card — header, KPI summary row (value / Target / Forecast),
+              chart/table toggle, range tokens, AI insight markers, two-series
+              plot. Both Spaces section charts are L3.
+     .is-l4   Richest (drill-down / annotations). Reserved for later.
+
+   Only L3 is implemented now; the level classes exist so L1/L2/L4 can be
+   layered in later by toggling sub-part visibility, without changing callers.
+
+   Structure:
+     ._chartCard_                 card shell (radius, border, padding)
+     ._chartCardHeader_           title/subtitle + right accessories (tag,
+                                  chart/table toggle, overflow)
+     ._chartCardTitle_            card title
+     ._chartCardSubtitle_         caption under the title
+     ._chartCardKpiRow_           KPI summary row (value / Target / Forecast)
+     ._chartCardToolbar_          plot label + range tokens row
+     ._chartCardToolbarLabel_     "… Over Time" label
+     ._chartCardPlot_             SVG plot wrapper — MUST NOT clip (AI markers
+                                  float above the top gridline)
+     ._chartCardLegend_           Actual/Forecast legend row
+
+   Layout/size stays here as component identity. Series colours (Actual blue,
+   Forecast red) and semantic tone pills are applied inline by the renderer.
+
+   Tokens:
+     --surface/canvas-primary        #fdfeff  (card fill)
+     --border/border-primary         #e6e7ea
+     --radius/radius-m               8px  (card) / --radius/radius-s 4px (tokens)
+     --spacing/spacing-s             16px  (padding)
+     --spacing/spacing-2xs           8px
+     Card title  — "72" Bold 16/22 (H5/Bold)  colour #1d2d3e
+     Subtitle    — "72" Regular 12/16 (Caption)  colour #636d83
+     Toolbar lbl — "72" Regular 12  colour --label/secondary #475e75
+     Actual line — var(--sapChart_OrderedColor_1) #168eff  (rendered #0064d9)
+     Forecast    — --semantic/negative #c72f2b  (dashed)
+
+   Forecast markers (Figma "Forecast Markers" 1292:21552).
+     Data-point markers on the projected quarters of the forecast tail (e.g.
+     Q3 '26, Q4 '26). Drawn ONCE as a reusable SVG <symbol>/<g id="fcMarker">
+     in <defs> and stamped at each forecast point via <use> — so every marker
+     is byte-identical across all range filters (1M / 3M / YTD / 6M / 1Y / All).
+
+     Anatomy (local coords, centred 0,0):
+       1. Base disc      circle r=4 fill #fdfeff (canvas-primary) — opaque, so
+                         the dashed forecast line never bleeds through the gaps.
+       2. Stripe fill    3 equal 1px lines, equal gaps, clipped to the r=4 disc
+                         and rotated 45°. Offsets x = -2 / 0 / +2 (2px pitch).
+                         Colour #c72f2b (--semantic/negative), same red as the
+                         forecast line.
+       3. Outline        circle r=4 fill none stroke #c72f2b stroke-width 2 —
+                         same 2px weight as the line graph stroke.
+
+     Size matches a normal data-point dot (r=4). Markers render in a top-most
+     <g data-role="fcmarks"> pushed LAST, so they sit above the line, the
+     actual-series dots, and any AI insight marker. Shown only when the Forecast
+     KPI toggle is on; the toggle state persists across range-filter changes.
+     Overlap points (a forecast point sharing a label with the last actual
+     point) get NO forecast marker — they keep their normal dot.
+
+   KPI summary columns (Figma "Value / Target / Forecast" 1298:21562).
+     The KPI row bottom-aligns its columns: display:flex; align-items:flex-end.
+     The big-value (leftmost) column is separate, with a wider gap (40px) to a
+     hugging Target+Forecast group. That group is its own inline-flex container,
+     align-items:flex-end, gap 16px between the Target and Forecast columns.
+     Each Target/Forecast column is a vertical stack —
+       label row  (14px tertiary #636d83, for Forecast prefixed by the purple
+                   AI sparkle + eye toggle)
+       value block (display:flex; flex-direction:column; gap 8px):
+         · number   "72" Regular 20/28  colour --text/text-primary
+         · Variance (below the number, NOT beside it)
+     The big-value column keeps its 36px figure with a horizontal comparison
+     label under it.
+
+   Variance component (Figma 1298:21594).
+     A horizontal row (display:flex; align-items:center; gap 8px) of:
+       1. Badge      pill bg #f6e6e7 (--semantic/negative-bg), text #c72f2b
+                     (--semantic/negative), radius 16px, padding 1px 4px,
+                     min-height 18px. Text "72" Bold 0.75rem. (The big-value and
+                     Target columns use the arrowed variant of this pill; the
+                     Forecast column uses the plain badge.)
+       2. Label      optional trailing comparison text ("vs Target"),
+                     "72" Semibold 0.75rem colour #c72f2b.
+     Boolean: the label is shown/hidden via a show_label flag (Python
+     variance_block / JS varBlock). Target column hides it; Forecast shows
+     "vs Target".
+   ------------------------------------------------------------------------- */
+._chartCard_ {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;                       /* --spacing between header/kpi/toolbar/plot */
+  padding: 16px;                   /* --spacing/spacing-s */
+  background: #fdfeff;             /* --surface/canvas-primary */
+  border: 1px solid #e6e7ea;      /* --border/border-primary */
+  border-radius: 8px;              /* --radius/radius-m */
+}
+._chartCardHeader_ {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+}
+._chartCardTitle_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 16px;                 /* H5/Bold */
+  font-weight: 700;
+  line-height: 22px;
+  color: #1d2d3e;                  /* --text/FX_Chart_Text_Color */
+}
+._chartCardSubtitle_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;                 /* Caption */
+  font-weight: 400;
+  line-height: 16px;
+  color: #636d83;                  /* --text/text-tertiary */
+}
+._chartCardHeaderAccessories_ {
+  display: flex;
+  align-items: center;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+  flex-shrink: 0;
+}
+._chartCardKpiRow_ {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+._chartCardKpiCol_ {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;                        /* --spacing/spacing-3xs */
+}
+._chartCardKpiValue_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 36px;                 /* Display/36/Regular */
+  font-weight: 400;
+  line-height: 1;
+  color: #1d2d3e;                  /* --text/FX_Chart_Text_Color */
+}
+._chartCardKpiLabel_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  color: #475e75;                  /* --label/secondary */
+}
+._chartCardToolbar_ {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+._chartCardToolbarLabel_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #475e75;                  /* --label/secondary */
+}
+._chartCardRanges_ {
+  display: flex;
+  align-items: center;
+  gap: 4px;                        /* --spacing/spacing-3xs */
+  flex-wrap: wrap;
+}
+._chartCardPlot_ {
+  /* AI insight markers float above the top gridline; never clip them. */
+  overflow: visible;
+}
+._chartCardLegend_ {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 12px;
+  color: #475e75;                  /* --label/secondary */
+}
+._chartCardLegend_ > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* --- Chart (L3) — KPI summary row sub-parts (Figma 1035:31572 "Card KPI &
+   Status"). The row has three columns: the primary Value (36px display),
+   then Target and Forecast secondary columns (20px value + variance text).
+   The Forecast column carries a Joule sparkle + a show/hide eye toggle. */
+._chartCardKpiUnit_ {
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;                 /* --font/size/sapFontSize */
+  color: #0b0c0f;                  /* --text/text-primary */
+  padding-bottom: 4px;
+}
+._chartCardKpiVar_ {
+  display: flex;
+  align-items: center;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+}
+._chartCardKpiBadge_ {              /* filled variance pill (semantic tone applied inline) */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;                        /* --spacing/spacing-3xs */
+  min-height: 18px;
+  padding: 1px 4px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;                 /* --font/size/sapFontSmallSize */
+  font-weight: 700;                /* MediumText/LHAuto/Bold */
+  line-height: normal;
+}
+._chartCardKpiVarText_ {           /* trailing label ("YoY" / "vs Target") */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 600;                /* Body-Strong */
+  line-height: 20px;
+  white-space: nowrap;
+}
+._chartCardKpiSecValue_ {          /* Target / Forecast column value */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 20px;                 /* H4-ish secondary */
+  font-weight: 400;
+  line-height: 28px;
+  color: #0b0c0f;                  /* --text/text-primary */
+}
+._chartCardKpiSecLabel_ {          /* "Target" / "Forecast" column caption */
+  display: flex;
+  align-items: center;
+  gap: 8px;                        /* --spacing/spacing-2xs */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;                 /* Body */
+  font-weight: 400;
+  line-height: 20px;
+  color: #636d83;                  /* --text/text-tertiary */
+}
+
+/* --- Segmented Button (FX UI Kit — Figma fk2ebBh4AcyW25ZwZrOVZu / 844-12832).
+   Design-system component: a hairline-bordered pill holding N icon-or-text
+   segments. Each segment is a Toggle Icon Button (BDC 1433-31734), secondary
+   type. Segments are separated by a 4px gap (no divider). Built by
+   build_segmented_button() in generate.py — that builder is the single source
+   of truth; ALWAYS refer to the Figma nodes above when adding a new segmented
+   button.
+
+   Size modifiers .is-small / .is-medium / .is-large set inner padding + radius
+   per the FX spec: Small p-6 radius-s 4px, Medium p-8 radius-s 4px, Large
+   p-10.855 radius-m 8px. Container radius: small/medium = radius-s 4px,
+   large = radius-m 8px.
+
+   Toggle Icon Button states (secondary type):
+     resting    → transparent bg, #0b0c0f icon (text/text-primary)
+     hover      → #f2f3f5 bg (surface/hover)
+     selected   → #e5ecf5 bg (brand/selected-background), #0040b0 icon
+                  (brand/pressed-background)
+     sel+hover  → #d3e2f5 bg (brand/selected-background hover), #0040b0 icon */
+._segbtn_ {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;                        /* --spacing/spacing-3xs */
+  background: #fdfeff;             /* --surface/canvas-primary */
+  border: 1px solid #b5bcca;      /* --border/border-secondary */
+  border-radius: 4px;              /* --radius/radius-s */
+}
+._segbtn_.is-large { border-radius: 8px; }  /* --radius/radius-m */
+._segbtn_btn_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;                    /* Small — 6+6 pad + 12 glyph = 24px box */
+  border: 0;
+  background: transparent;
+  border-radius: 4px;              /* --radius/radius-s */
+  color: #0b0c0f;                  /* --text/text-primary */
+  font: inherit;
+  line-height: 0;                  /* kill inline-svg baseline gap (was 25.2px) */
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+._segbtn_btn_ svg { display: block; }
+._segbtn_.is-medium ._segbtn_btn_ { padding: 8px; }
+._segbtn_.is-large ._segbtn_btn_ { padding: 10.855px; border-radius: 8px; }
+/* hover (unselected) */
+._segbtn_btn_:hover {
+  background: #f2f3f5;             /* --surface/hover */
+}
+/* toggle (selected) */
+._segbtn_btn_.is-selected {
+  background: #e5ecf5;             /* --brand/selected-background */
+  color: #0040b0;                  /* --brand/pressed-background */
+}
+/* toggle-hover (selected + hover) */
+._segbtn_btn_.is-selected:hover {
+  background: #d3e2f5;             /* --brand/selected-background hover */
+}
+
+/* --- Chart (L3) — a single time-range token (Figma 1035:31606). Reuses the
+   cc-range interaction hooks from render_chart_card; this class only owns the
+   resting visual. Selected state (accent border + weight) is set inline so the
+   JS redraw path can toggle it without a stylesheet round-trip. */
+._chartCardRangeToken_ {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 24px;
+  padding: 0 8px;                  /* --spacing/spacing-2xs */
+  background: #fdfeff;             /* --surface/background-primary */
+  border: 1px solid #e6e7ea;      /* --border/border-primary */
+  border-radius: 4px;              /* --radius/radius-s */
+  font-family: '72','72full',Arial,Helvetica,sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #0b0c0f;                  /* --text/text-primary */
+  cursor: pointer;
+  user-select: none;
+}
+/* Hover — surface goes tertiary + border-secondary (Figma 1296:21559).
+   The chips render as .cc-range with an inline resting background, so the
+   hover background/border need !important to win the specificity race.
+   Scoped :not(.is-selected) so the selected chip keeps its accent border
+   (set inline by JS select()) even while hovered. */
+.cc-range:not(.is-selected):hover {
+  background: #f0f2f4 !important;  /* --surface/background-tertiary */
+  border-color: #b5bcca !important;/* --border/border-secondary */
+}
