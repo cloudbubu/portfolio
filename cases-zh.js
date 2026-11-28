@@ -163,6 +163,10 @@ const CASES_ZH = {
       {
         "label": "打开 DataReel · 可编辑数据短故事",
         "href": "datareel/index.html"
+      },
+      {
+        "label": "打开 DataReel · 门店发现愿景演示",
+        "href": "datareel/discovery.html?lang=zh"
       }
     ]
   },

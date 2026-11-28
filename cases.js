@@ -163,6 +163,10 @@ const CASES = {
       {
         "label": "Open DataReel · editable data stories",
         "href": "datareel/index.html"
+      },
+      {
+        "label": "Open DataReel · discovery vision demo",
+        "href": "datareel/discovery.html"
       }
     ]
   },

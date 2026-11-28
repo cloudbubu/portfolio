@@ -1,7 +1,7 @@
 
 // SAC data cards embedded in the existing Joule Space workspace.
 const sacDashboard = (() => {
-const state = {filters:{regions:['apac','europe','na','latam','mea'],from:0,to:7,year:2024},tableSort:'revenue',sortDirection:-1,selectedRegion:null,selectedMonth:null};
+const state = {filters:{regions:['apac','europe','na','latam','mea'],from:0,to:7,year:2026},tableSort:'revenue',sortDirection:-1,selectedRegion:null,selectedMonth:null};
 const fmt=(n,d=2)=>Number(n).toFixed(d);
 const sum=a=>a.reduce((total,n)=>total+n,0);
 const close=()=>closeOverlay();
@@ -46,7 +46,7 @@ const monthly = [4.82, 5.14, 6.21, 5.54, 6.87, 7.45, 7, 7.3];
 
 function data() {
   const f = state.filters,
-    scale = f.year === 2025 ? 1.12 : 1,
+    scale = f.year === 2027 ? 1.12 : 1,
     rows = regions.filter((r) => f.regions.includes(r.id)),
     range = monthly.slice(f.from, f.to + 1),
     fraction = sum(range) / 50.33,
@@ -209,7 +209,7 @@ function monthDetail(index) {
 function filterDialog() {
   dataModal(
     "筛选销售数据",
-    `<label for="filter-year">年份</label><select name="year" id="filter-year"><option value="2024" ${state.filters.year === 2024 ? "selected" : ""}>2024 · 截图演示数据</option><option value="2025" ${state.filters.year === 2025 ? "selected" : ""}>2025 · 模拟增长 12%</option></select><label>月份范围</label><div class="range-row"><select name="from" aria-label="开始月份">${months.map((m, i) => `<option value="${i}" ${state.filters.from === i ? "selected" : ""}>${m}</option>`).join("")}</select><span>—</span><select name="to" aria-label="结束月份">${months.map((m, i) => `<option value="${i}" ${state.filters.to === i ? "selected" : ""}>${m}</option>`).join("")}</select></div><label>区域</label><div class="checkboxes">${regions.map((r) => `<label><input type="checkbox" name="regions" value="${r.id}" ${state.filters.regions.includes(r.id) ? "checked" : ""}>${r.name}</label>`).join("")}</div><p id="filter-error" role="alert" style="color:#c44f62" hidden></p>`,
+    `<label for="filter-year">年份</label><select name="year" id="filter-year"><option value="2026" ${state.filters.year === 2026 ? "selected" : ""}>2026 · 截图演示数据</option><option value="2027" ${state.filters.year === 2027 ? "selected" : ""}>2027 · 模拟增长 12%</option></select><label>月份范围</label><div class="range-row"><select name="from" aria-label="开始月份">${months.map((m, i) => `<option value="${i}" ${state.filters.from === i ? "selected" : ""}>${m}</option>`).join("")}</select><span>—</span><select name="to" aria-label="结束月份">${months.map((m, i) => `<option value="${i}" ${state.filters.to === i ? "selected" : ""}>${m}</option>`).join("")}</select></div><label>区域</label><div class="checkboxes">${regions.map((r) => `<label><input type="checkbox" name="regions" value="${r.id}" ${state.filters.regions.includes(r.id) ? "checked" : ""}>${r.name}</label>`).join("")}</div><p id="filter-error" role="alert" style="color:#c44f62" hidden></p>`,
     (f) => {
       const rs = f.getAll("regions"),
         from = Number(f.get("from")),
@@ -275,10 +275,10 @@ function exportData() {
   close();
   toast("已导出当前筛选的 CSV 数据");
 }
-const reset=()=>{state.filters={regions:regions.map(r=>r.id),from:0,to:7,year:2024};state.selectedRegion=null;close();render();};
+const reset=()=>{state.filters={regions:regions.map(r=>r.id),from:0,to:7,year:2026};state.selectedRegion=null;close();render();};
 return {
  snapshot:data,
- render(){const d=data();return `<section class="sac-dashboard"><div class="board-section-head"><span>Sales Analysis Dashboard</span><button class="iconbtn" data-action="sac-menu" aria-label="Sales dashboard actions">${icon('more')}</button><button class="iconbtn" data-action="sac-collapse" aria-label="Collapse sales dashboard">${icon('down')}</button><div class="sac-filter-status">${d.rows.length<5||d.series.length<8||d.year!==2024?`<button data-action="sac-filters">${icon('filter')}${d.rows.length} regions · ${d.period}</button><button data-action="sac-reset" aria-label="Reset sales filters">${icon('close')}</button>`:''}</div></div><div class="sac-data-content">${formatActions(dashboard())}</div></section>`;},
+ render(){const d=data();return `<section class="sac-dashboard"><div class="board-section-head"><span>Sales Analysis Dashboard</span><button class="iconbtn" data-action="sac-menu" aria-label="Sales dashboard actions">${icon('more')}</button><button class="iconbtn" data-action="sac-collapse" aria-label="Collapse sales dashboard">${icon('down')}</button><div class="sac-filter-status">${d.rows.length<5||d.series.length<8||d.year!==2026?`<button data-action="sac-filters">${icon('filter')}${d.rows.length} regions · ${d.period}</button><button data-action="sac-reset" aria-label="Reset sales filters">${icon('close')}</button>`:''}</div></div><div class="sac-data-content">${formatActions(dashboard())}</div></section>`;},
  actions:{
  'sac-menu':el=>menu(el,[{icon:'filter',label:'Filter data',action:'sac-filters'},{icon:'refresh',label:'Reset filters',action:'sac-reset'},{icon:'download',label:'Export CSV',action:'sac-export'}]),
  'sac-filters':filterDialog,'sac-reset':reset,'sac-export':exportData,
