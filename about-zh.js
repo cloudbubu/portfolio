@@ -31,6 +31,7 @@ const ABOUT_ZH = {
   "Building AI fluency alongside practical product exploration.": "在产品探索中持续提升 AI 素养。",
   "Online certificate · 2023": "在线课程证书 · 2023",
   "MIT Professional Education": "MIT 专业教育",
+  "Massachusetts Institute of Technology": "麻省理工学院",
   "No Code AI &": "无代码 AI 与",
   "Machine Learning": "机器学习",
   "Building Data Science Solutions.": "构建数据科学解决方案。",
