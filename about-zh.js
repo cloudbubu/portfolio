@@ -35,7 +35,7 @@ const ABOUT_ZH = {
   "Machine Learning": "机器学习",
   "Building Data Science Solutions.": "构建数据科学解决方案。",
   "Online certification · 2024": "在线认证学习 · 2024",
-  "Darden School of Business": "UVA Darden 商学院",
+  "Darden School of Business": "达顿商学院",
   "Digital Product": "数字产品",
   "Management": "管理",
   "Specialization sponsored by SAP: product analytics and AI, hypothesis-driven development, and agile design thinking.": "SAP 资助的专项学习：产品分析与 AI、假设驱动开发，以及敏捷与设计思维。",
@@ -86,6 +86,16 @@ const ABOUT_ZH = {
 "Show credential ↗":"显示凭证 ↗",
 "Credential ID:":"凭证编号：",
 "View certificate ↗":"查看证书 ↗",
-"From language learning and accessible communication to business storytelling — a continuing practice of making ideas tangible.":"从语言学习、无障碍沟通到商业叙事，持续将新想法做成具体体验。","Experiments in communication, learning and enterprise AI.":"探索沟通、学习与企业 AI。","Different technologies, the same curiosity.":"技术在变，好奇心一直在。","DataReel / proposed next direction":"DataReel / 下一步设计方向","Commercial review":"商业复核","Revenue is":"营收","below plan.":"低于计划。","Start with the result.":"先看结果，","Then understand what needs attention.":"再理解哪里值得关注。","What to review next":"接下来复核什么","Check the contributing regions.":"检查相关区域，","Compare recovery options.":"比较改善方案。","Evidence when needed":"按需查看证据","Source · drivers · comparison":"来源 · 驱动因素 · 方案比较","The result first.":"先看结果，","The evidence within reach.":"证据随时可查。","A two-person exploration of turning metric changes into inspectable stories. The next direction asks whether people can start with a clear result and next decision, then use charts when they need to compare, explain or verify.":"两人团队探索如何将指标变化变为可检查的故事。下一步关注：能否先给出清楚的结果与决策问题，再在比较、解释或核验时呈现图表。","2-person teamwork":"2 人 teamwork","Concept prototype · GitHub ↗":"概念原型 · GitHub ↗",
-"Read the case ↗":"阅读案例 ↗"
+"From language learning and accessible communication to business storytelling — a continuing practice of making ideas tangible.":"从语言学习、无障碍沟通到商业叙事，持续将新想法做成具体体验。","Experiments in communication, learning and enterprise AI.":"探索沟通、学习与企业 AI。","Different technologies, the same curiosity.":"技术在变，好奇心一直在。","DataReel / proposed next direction":"DataReel / 下一步设计方向","DataReel / stories & evidence":"DataReel / 故事与证据","Sales review":"销售复核","April takes":"四月出现","a downward turn.":"回落。","Inspect monthly and regional data.":"检查月度与区域数据，","Ask what needs verification.":"追问还需核验什么。","Source · context · uncertainty":"来源 · 上下文 · 不确定性","A two-person exploration of turning metric changes into short, inspectable stories. The original video interactions remain central; a new warehouse review explores how scene-bound questions, field evidence and human decisions can close the loop.":"两人团队探索如何把指标变化变为可核验的短故事。保留原有视频交互，并通过仓库复核探索分镜绑定的问题、现场证据和人的决定如何形成闭环。","Commercial review":"商业复核","Revenue is":"营收","below plan.":"低于计划。","Start with the result.":"先看结果，","Then understand what needs attention.":"再理解哪里值得关注。","What to review next":"接下来复核什么","Check the contributing regions.":"检查相关区域，","Compare recovery options.":"比较改善方案。","Evidence when needed":"按需查看证据","Source · drivers · comparison":"来源 · 驱动因素 · 方案比较","The result first.":"先看结果，","The evidence within reach.":"证据随时可查。","A two-person exploration of turning metric changes into inspectable stories. The next direction asks whether people can start with a clear result and next decision, then use charts when they need to compare, explain or verify.":"两人团队探索如何将指标变化变为可检查的故事。下一步关注：能否先给出清楚的结果与决策问题，再在比较、解释或核验时呈现图表。","2-person teamwork":"2 人 teamwork","Concept prototype · GitHub ↗":"概念原型 · GitHub ↗",
+"Read the case ↗":"阅读案例 ↗",
+"University of Virginia":"弗吉尼亚大学",
+"Online · SAP-sponsored · 2024.07–10":"在线学习 · SAP 资助 · 2024.07–10",
+"Analytics & AI, hypotheses & agile practice.":"产品分析与 AI、假设验证与敏捷实践。",
+"Customer at the Table → Data & Ontology → AI Everywhere → Speed of Innovation → Simplification.":"客户共创 → 数据与本体 → AI 无处不在 → 创新速度 → 简化。",
+"Dingo":"Dingo",
+"A friendly companion for children to learn languages and explore cultures.":"陪伴儿童学习语言、探索文化的友好伙伴。",
+"Inter-Level Community":"跨年级社区",
+"A concept for translating sign language into everyday communication.":"以手语翻译概念，让日常沟通更无障碍。",
+"Make business insights easier to understand.":"让商业洞察更容易理解。",
+"Open DataReel prototype ↗":"打开 DataReel 原型 ↗"
 };

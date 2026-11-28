@@ -43,14 +43,14 @@ function caseVisual(key, zh){
     ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Mismatch','不匹配')+'</span>'+node(t('Hold confirmation','暂停确认'),t('Clarify object; invalidate old draft','澄清对象；旧草稿失效'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Correct object + independent check','正确对象与独立核验')+'</span>'+node(t('Record receipt','记录接收'),t('Local receipt → approved return → SAP acknowledgment','本地接收 → 经批准回传 → SAP 确认'),'chosen')+'</div></div>';
     caption=t('Voice expresses intent; pointing anchors the object; scanning verifies identity. Raw audio and images stay on site in the proposed edge design.','语音表达意图，指认锁定对象，扫码核验身份。边缘设计提案将原始音频与图像保留在现场。');
   }else if(key==='datareel'){
-    title=t('The next direction: result → reason → decision','下一步：结果 → 原因 → 决策');
-    body='<div class="diagram-edge"><strong>'+t('Start with the business question','从业务问题开始')+'</strong><span>'+t('Promotion revenue is below plan. What needs attention, and what should we review next?','推广营收低于计划。哪里值得关注，下一步应复核什么？')+'</span></div>'+flow([
-      node(t('State the result','说明结果'),t('Outcome + relevance','结果与业务影响'),'chosen'),
-      node(t('Review the explanation','复核解释'),t('Drivers, sources and uncertainty','驱动因素、来源与不确定性')),
-      node(t('Compare options','比较方案'),t('Assumptions + trade-offs','假设与取舍')),
-      node(t('Human decision','人作决策'),t('Confirm, investigate or stop','确认、进一步调查或停止'))
-    ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Simple outcome','简单结果')+'</span>'+node(t('A direct answer','直接的回答'),t('A sentence and a few key values','一句话与少量关键数值'))+'</div><div class="diagram-branch"><span>'+t('A comparison needs explanation','比较需要解释')+'</span>'+node(t('A focused chart','聚焦的图表'),t('Trend, anomaly or trade-off + source','趋势、异常或取舍，以及来源'))+'</div></div>';
-    caption=t('Two-person teamwork. Proposed extension: AI helps synthesize the answer; evidence remains inspectable and people own the next decision.','2 人 teamwork。延伸提案：AI 辅助整合答案，证据保持可查，人决定下一步。');
+    title=t('A signal → evidence → action → result','信号 → 证据 → 行动 → 结果');
+    body=flow([
+      node(t('Select the scene','选择分镜'),t('Question + task + time','问题、任务与时间'),'chosen'),
+      node(t('Review evidence','复核证据'),t('Business + Fleet + field','业务、Fleet 与现场')),
+      node(t('Confirm a request','确认请求'),t('Owner + stable task ID','负责人、稳定任务 ID')),
+      node(t('Verify the result','核验结果'),t('Receipt updates the story','到站事件更新故事'))
+    ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Expired evidence','证据过期')+'</span>'+node(t('Pause and refresh','暂停并刷新'),t('Do not act on old observations','不依据旧观察行动'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Unknown execution state','执行状态未知')+'</span>'+node(t('Query the existing request','查询已有请求'),t('Recover without duplicate dispatch','恢复时不重复派单'))+'</div></div>';
+    caption=t('Original two-person data-short concept + warehouse review exploration. Fieldframe coordinates a task; DataReel explains the exception and reviews its outcome.','两人团队数据短视频原始概念 + 仓库复核探索。Fieldframe 协调任务，DataReel 解释异常并复核结果。');
   }
   return '<figure class="case-diagram diagram-'+key+'"><h3>'+title+'</h3>'+body+'<figcaption>'+caption+'</figcaption></figure>';
 }

@@ -31,8 +31,8 @@ const CASES = {
         "href": "https://www.figma.com/make/vcmkSNEPO3kGpkZnRJrGIb/TGD26-EarnThePrice?fullscreen=1&t=y1E4E3wDT0QisRcO-1&code-node-id=0-6"
       },
       {
-        "label": "Open Joule Work extension prototype",
-        "href": "joule-work-demo/index.html"
+        "label": "Earn the Price · Fieldframe — Joule Work prototype",
+        "href": "etp-fieldframe-joule-work/index.html"
       }
     ]
   },
@@ -120,8 +120,8 @@ const CASES = {
     ],
     "links": [
       {
-        "label": "Open Joule Work prototype",
-        "href": "joule-work-demo/index.html"
+        "label": "Earn the Price · Fieldframe — Joule Work prototype",
+        "href": "etp-fieldframe-joule-work/index.html"
       }
     ]
   },
@@ -129,32 +129,36 @@ const CASES = {
     "title": "DataReel",
     "category": "Innovation Lab",
     "status": "Concept + interaction prototype",
-    "lead": "Start with the result and next decision; inspect the evidence when needed.",
+    "lead": "Turn operational signals into short, inspectable stories—from a business question to a reviewed outcome.",
     "role": "Scenario & interaction design · team collaboration",
-    "scope": "2-person teamwork · shared EngagementLayer prototype platform",
+    "scope": "Original 2-person concept · standalone DataReel interaction extension",
     "stage": "Concept demonstration",
     "sections": [
       [
-        "The original concept: make a change understandable",
-        "<p>Our two-person team explored diagnostic narratives on a shared prototype platform: what changed, where, why and what next. My contribution is scenario and interaction design, keeping evidence inspectable and supporting direct or conversational edits.</p>"
+        "Start with a sales review",
+        "<p>A business owner sees revenue growth with an April dip before a review. She chooses the Turning points story, watches a 12-second animation, then inspects the monthly and regional data. The goal is to arrive at the meeting with a better question.</p>"
       ],
       [
-        "The next direction: lead with the result",
-        "<p>Imagine promotion revenue below plan. Lead with the result and its relevance, then offer drivers to review and recovery options to compare. Unconfirmed explanations stay hypotheses; missing evidence stays visible. Proposed actions require human review.</p>"
+        "Keep the strongest original interactions",
+        "<p>The original two-person concept supports four story types, generation from filtered data, 12/16-second pacing, color and chart order, title and closing-line edits, expanded preview and sharing. This extension keeps that animation and editing engine within the RGM Joule Work framework, removing unrelated spaces and old conversations.</p>"
       ],
       [
-        "When a chart earns its place",
-        "<p>A simple outcome can use a sentence and a few key values. Trends, anomalies, regional comparisons and trade-offs still benefit from charts. Show the smallest useful visual with scope, time, source and a verification path; an AI summary does not replace evidence.</p>"
+        "Let the story travel with its evidence",
+        "<p>A generated video keeps its data snapshot. People can inspect regions, months, sorting and filters before regenerating, download a standalone playable story, and save what must be checked before acting. Trends and contributions provide leads; they do not establish causes.</p>"
       ],
       [
-        "How I would test this direction",
-        "<p>Compare chart-first, narrative-first and result-first workflows. Observe time to a correct decision, verification and correction effort, detection of missing evidence and the ability to stop when uncertain. A faster answer that is harder to verify is not a better outcome.</p>"
+        "Explore a warehouse exception",
+        "<p>A supervisor selects a delayed-delivery scene and asks what to check. The proposed multimodal interaction binds the spoken question to the scene, business task and field evidence. The clickable exploration demonstrates evidence expiry, a reviewed clearance request, timeout recovery through the existing request ID, and a receipt-backed result recap. Fieldframe focuses on task coordination; DataReel makes the exception and its outcome understandable.</p>"
+      ],
+      [
+        "A staged integration vision",
+        "<p>Scene-bound voice questions → read-only SAP and Fleet events → on-site field evidence → authorized task interfaces. VLA can support upstream robot action; world-action models can offer conditional predictions. Neither replaces verified field conditions. Evaluate time to verified resolution against sensing, integration, inference, review, maintenance and recovery costs.</p>"
       ]
     ],
     "links": [
       {
-        "label": "Concept prototype · GitHub",
-        "href": "https://github.tools.sap/I075928/joule-sac-demo"
+        "label": "Open DataReel · stories & warehouse review",
+        "href": "datareel/index.html"
       }
     ]
   },
