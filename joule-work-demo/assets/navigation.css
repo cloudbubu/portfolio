@@ -1,0 +1,86 @@
+
+/* Clip nav to its width so nothing protrudes */
+.fx-side-navigation { overflow: hidden !important; }
+.fx-side-navigation > * { min-width: 0; }
+
+/* Labels: hidden when collapsed */
+.fx-side-navigation.collapsed .nav-label { display: none !important; }
+.fx-side-navigation:not(.collapsed) .nav-label { display: block; }
+
+/* + action buttons: hidden when collapsed */
+.fx-side-navigation.collapsed .nav-action-btn { display: none !important; }
+.fx-side-navigation:not(.collapsed) .nav-action-btn { display: flex; }
+
+/* Toggle icon swap */
+.fx-side-navigation.collapsed .toggle-collapse-icon { display: none !important; }
+.fx-side-navigation.collapsed .toggle-expand-icon { display: flex !important; }
+.fx-side-navigation:not(.collapsed) .toggle-collapse-icon { display: flex !important; }
+.fx-side-navigation:not(.collapsed) .toggle-expand-icon { display: none !important; }
+
+/* Selected item: full-width background */
+a[aria-current="page"].fx-side-nav-item { width: 100%; }
+
+/* Selected item stays hoverable: on hover it takes the same hover background
+   as the unselected items (joule-background-light) rather than staying static. */
+a[aria-current="page"].fx-side-nav-item:hover {
+  background-color: var(--color-sapphire-joule-background-light, #e2d8ff);
+}
+
+/* Nav item rows stretch full width */
+.fx-side-navigation li > div,
+.fx-side-navigation [role="toolbar"] > div > div { width: 100%; }
+
+/* Nav icon swap: outline by default, FX pressed (gradient) on hover or when
+   the item is the selected page. Both variants sit in the same 20x20 slot. */
+.fx-side-nav-item .nav-icon-pressed { display: none; }
+.fx-side-nav-item:hover .nav-icon-default,
+.fx-side-nav-item[aria-current="page"] .nav-icon-default { display: none; }
+.fx-side-nav-item:hover .nav-icon-pressed,
+.fx-side-nav-item[aria-current="page"] .nav-icon-pressed { display: flex; }
+
+/* Playback turn animation. Also a flex column so a turn's own pieces
+   (message text, card row, action container, chips) sit 24px apart —
+   matches Figma node 520:25751 (Message Content uses spacing-l = 24px). */
+.playback-turn {
+  opacity: 0;
+  transform: translateY(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.playback-turn:not([hidden]) {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+
+/* Typing indicator */
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background: #5d36ff;
+  border-radius: 50%;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+  display: inline-block;
+}
+.typing-dot:nth-child(1) { animation-delay: -0.32s; }
+.typing-dot:nth-child(2) { animation-delay: -0.16s; }
+.typing-dot:nth-child(3) { animation-delay: 0s; }
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Conversation-component styles (message bubbles, chips, action buttons,
+   sources buttons, space-card + loader states) now live in the shared
+   design-system stylesheet ../../joule-components.css, loaded by both this
+   page and spaces.html so the live conversation and the read-only right rail
+   render identically. Only conversations-page-specific styles remain below. */
+.typing-indicator { margin-bottom: 0; }
+
+/* Italic placeholder for chat inputs */
+#joule-input::placeholder,
+#joule-input-bottom::placeholder { font-style: italic; color: #8a94a6; }
+
+/* Hide scrollbar on message area while keeping scroll functional */
+#conv-messages::-webkit-scrollbar { display: none; }

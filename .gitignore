@@ -1,0 +1,8 @@
+*.zip
+*.png
+.DS_Store
+.playwright-mcp/
+.reference/
+ETP-SAP-Suite-资料/
+*.md
+*.mmd
