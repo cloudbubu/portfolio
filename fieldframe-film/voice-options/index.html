@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldFrame · Narration</title>
+<style>
+:root{color-scheme:dark;--ink:#e7eaee;--muted:#929da9;--cyan:#91d1c3;--gold:#e9c58a}
+*{box-sizing:border-box}body{margin:0;background:#060708;color:var(--ink);font-family:system-ui,-apple-system,sans-serif}
+main{max-width:1260px;margin:auto;padding:38px 30px 60px}.eyebrow{color:var(--cyan);font-size:14px;letter-spacing:.08em;margin:0 0 12px}
+h1{font-size:28px;font-weight:600;line-height:1.4;margin:0}header p:last-child{color:var(--muted);font-size:15px;line-height:1.7;margin:12px 0 28px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:22px}article{overflow:hidden;border:1px solid #343a43;border-radius:12px;background:#111419}
+video{display:block;width:100%;aspect-ratio:16/9;background:#060708}.caption{padding:20px 22px 22px}h2{font-size:19px;font-weight:600;color:var(--gold);margin:0 0 8px}
+.caption p{font-size:14px;line-height:1.7;color:var(--muted);margin:0 0 18px}.links{display:flex;gap:20px;flex-wrap:wrap}
+a{color:var(--cyan);font-size:14px;line-height:1.7;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+footer{margin-top:28px}.direct{margin-top:20px;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:800px){main{padding:25px 14px 35px}.options{grid-template-columns:1fr;gap:20px}h1{font-size:24px}.caption{padding:18px}}
+</style>
+<main>
+<header><p class="eyebrow">FIELDFRAME · NARRATION</p><h1>Find the voice of FieldFrame.</h1><p>Chinese narration · 23-second opening</p></header>
+<div class="options">
+<article><video id="warm" controls playsinline preload="metadata" poster="../poster.jpg" aria-label="FieldFrame opening with warm and calm Chinese narration"><source src="FieldFrame-Voice-Warm-23s.mp4" type="video/mp4"></video><div class="caption"><h2>A · Warm &amp; calm</h2><p>A softer voice with a relaxed pace.</p><div class="links"><a href="FieldFrame-Voice-Warm-23s.mp4">Open video</a><a href="FieldFrame-Voice-Warm-23s.mp3">Listen to audio</a></div></div></article>
+<article><video id="clear" controls playsinline preload="metadata" poster="../poster.jpg" aria-label="FieldFrame opening with clear and bright Chinese narration"><source src="FieldFrame-Voice-Clear-23s.mp4" type="video/mp4"></video><div class="caption"><h2>B · Clear &amp; bright</h2><p>A lighter voice with a more direct delivery.</p><div class="links"><a href="FieldFrame-Voice-Clear-23s.mp4">Open video</a><a href="FieldFrame-Voice-Clear-23s.mp3">Listen to audio</a></div></div></article>
+</div>
+<footer><a href="../">Watch the full film</a></footer>
+</main>
+<script>
+const videos=[...document.querySelectorAll('video')];
+videos.forEach(video=>video.addEventListener('play',()=>videos.filter(other=>other!==video).forEach(other=>other.pause())));
+</script>
+</html>
