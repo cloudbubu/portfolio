@@ -43,14 +43,18 @@ function caseVisual(key, zh){
     ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Mismatch','不匹配')+'</span>'+node(t('Hold confirmation','暂停确认'),t('Clarify object; invalidate old draft','澄清对象；旧草稿失效'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Correct object + independent check','正确对象与独立核验')+'</span>'+node(t('Record receipt','记录接收'),t('Local receipt → approved return → SAP acknowledgment','本地接收 → 经批准回传 → SAP 确认'),'chosen')+'</div></div>';
     caption=t('Voice expresses intent; pointing anchors the object; scanning verifies identity. Raw audio and images stay on site in the proposed edge design.','语音表达意图，指认锁定对象，扫码核验身份。边缘设计提案将原始音频与图像保留在现场。');
   }else if(key==='datareel'){
-    title=t('One investigation, across real and imagined environments','同一条调查线索，穿过真实与想象环境');
+    title=t('Follow the April revenue question to the next decision','沿着四月收入问题，走到下一次决策');
     body=flow([
-      node(t('Desktop question','桌面问题'),t('Case delays → diagnosis hypothesis','工单时长 → 诊断假设')),
-      node(t('Customer-site observation','客户现场观察'),t('Intake friction → competing explanation','接待摩擦 → 另一种解释'),'chosen'),
-      node(t('Rehearse alternatives','推演不同方案'),t('Self-service / guided intake','自助接待／人工引导')),
-      node(t('Review what to test','复核下一步验证'),t('A field study, not a predicted outcome','现场研究，而非预测结果'))
-    ])+'<div class="diagram-edge"><strong>'+t('Personal agent: keep the question, evidence and uncertainty connected','个人 agent：让问题、证据与不确定性持续关联')+'</strong><span>'+t('Laptop ↔ phone ↔ review space · permission-aware memory · text / chart / voice / short video','电脑 ↔ 手机 ↔ 复核空间 · 带权限的记忆 · 文字／图表／语音／短视频')+'</span></div><div class="diagram-fork"><div class="diagram-branch"><span>'+t('Recorded world','真实记录')+'</span>'+node(t('Approved observations','经批准的观察'),t('Source + time + process step','来源、时间与流程步骤'),'chosen')+'</div><div class="diagram-branch"><span>'+t('Imagined world · research branch','想象世界 · 研究分支')+'</span>'+node(t('Explorable service journey','可探索的服务旅程'),t('World model + constrained simulation + human review','世界模型、受约束仿真与人工复核'))+'</div></div>';
-    caption=t('Existing prototype: two-person data-short concept. Future vision: personal discovery continuity and world-model-assisted rehearsal. Fieldframe handles business-task execution; DataReel explores what to understand and test.','现有原型：两人团队数据短视频概念。未来愿景：个人发现连续性与世界模型辅助推演。Fieldframe 处理业务任务执行，DataReel 探索需要理解和验证什么。');
+      node(t('See the change','看见变化'),t('April revenue dip · data story','四月收入回落 · 数据故事'),'chosen'),
+      node(t('Investigate in store','进入门店调查'),t('Does shopper context get lost?','顾客需求是否在交接中丢失？')),
+      node(t('Rehearse buying journeys','推演选购旅程'),t('Self-guided / adviser continuity','自主选购／顾问接续')),
+      node(t('Review the next test','复核下一步试验'),t('Evidence + open questions + decision brief','证据、未决问题与决策简报'))
+    ])+'<div class="diagram-edge"><strong>'+t('Personal agent: one question, one connected evidence map','个人 agent：同一个问题，同一张关联证据地图')+'</strong><span>'+t('Metric snapshot ↔ approved site observations ↔ labeled rehearsal ↔ human-reviewed claim','指标快照 ↔ 经批准的现场观察 ↔ 明确标识的推演 ↔ 经人复核的结论')+'</span></div><div class="diagram-band"><span class="diagram-band-label">'+t('Video can be composed at different moments','视频可在不同阶段编排产生')+'</span>'+flow([
+      node(t('Start · metric story','开头 · 指标故事'),t('Make the revenue change legible','让收入变化容易理解'),'chosen'),
+      node(t('Middle · evidence replay','中间 · 证据回看'),t('Revisit a specific customer handoff','回看具体的顾客交接')),
+      node(t('End · decision brief','最后 · 决策简报'),t('What we learned; what to test next','学到了什么；接下来验证什么'))
+    ])+'</div>';
+    caption=t('Current prototype: editable data animation. Research vision: retain the same sales question across field discovery and world-model-assisted rehearsal, then compose a reviewed story. Revenue patterns do not establish causes.','现有原型：可编辑数据动画。研究愿景：让同一个销售问题在现场发现与世界模型辅助推演中接续，再编排经复核的故事。收入模式不能直接证明原因。');
   }
   return '<figure class="case-diagram diagram-'+key+'"><h3>'+title+'</h3>'+body+'<figcaption>'+caption+'</figcaption></figure>';
 }

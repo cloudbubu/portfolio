@@ -129,34 +129,34 @@ const CASES = {
     "title": "DataReel",
     "category": "Innovation Lab",
     "status": "Interaction prototype + research vision",
-    "lead": "From a data story to a personal discovery agent: carry a question from the desktop to the customer site, then explore what could change.",
+    "lead": "A short video makes the April revenue dip visible. The research vision follows that same question into store visits, alternative buying journeys and a reviewed decision story.",
     "role": "Scenario & interaction design · team collaboration",
     "scope": "Original 2-person concept · standalone DataReel interaction extension",
     "stage": "Concept demonstration",
     "sections": [
       [
-        "What exists today: an inspectable data story",
-        "<p>The two-person original concept turns a sales question into four editable data-story types. The prototype retains 12/16-second animation, region and date filters, chart drill-down, title and ending edits, fullscreen playback and standalone sharing. Each generated story keeps its data snapshot. This is the interaction foundation for a broader discovery experience.</p>"
+        "The business question starts in the revenue story",
+        "<p>Before a sales review, a business owner watches the Turning points story: revenue falls in April, then reaches a peak in June. She can pause and inspect the linked monthly and regional data. The animation answers what changed. Her next question is why it changed, and what the team should test. Aggregate revenue and regional shares alone cannot establish the cause.</p>"
       ],
       [
-        "Research vision: follow the question into the field",
-        "<p>A service-operations lead sees long case-handling times and considers an AI diagnosis assistant. At a customer service center, an opt-in walkthrough reveals a competing hypothesis: identity checks and repeated intake may be creating the delay before diagnosis starts. Her personal agent should retain the original question, link approved observations to it, and help her decide what to investigate next.</p>"
+        "Continue the same investigation with a personal agent",
+        "<p>Imagine a home-appliance retailer investigating that April dip. The owner asks DataReel to carry the question into selected store visits and customer interviews. Her agent retains the reporting period, source snapshot, open hypotheses and approved observations. One hypothesis is that shoppers lose their requirements when moving between a product display, their phone and a sales adviser. The visit tests that idea; it is not an explanation inferred from the chart.</p>"
       ],
       [
-        "A personal agent with continuity, not just a memory",
-        "<p>The working memory carries the question, metric scope, observation time, unresolved assumptions and permissions across laptop, phone and a shared review space. A photo or spoken note attaches to a specific step. On returning to the desk, the agent distinguishes observed evidence from interpretation and asks before sharing customer material. Text, charts, audio and short video become different views of the same investigation.</p>"
+        "Use world models to explore a better buying journey",
+        "<p>If the investigation supports a continuity problem, the next research branch compares a self-guided product journey with an adviser who can resume the shopper’s context. An explorable store environment could let the team walk through both under language differences, connectivity loss and busy periods. World-model generation makes alternatives tangible; process constraints and calibrated simulation would examine assumptions. Rehearsals inform a field-test plan, while recorded observations remain distinct from imagined scenes.</p>"
       ],
       [
-        "A world-model branch: rehearse a service journey",
-        "<p>The longer-term vision is an explorable service environment built from approved site context. Walk through self-service and guided intake; test what happens when connectivity drops, a visitor needs another language, or arrivals surge. A generative world model could make spatial and temporal consequences tangible. Process rules and a calibrated simulation would constrain the rehearsal; imagined scenes would remain visibly distinct from recorded evidence.</p><p>VLA research links perception and language to embodied action. Robot-control policies belong to a different problem. Here, the agent proposes investigation and rehearsal actions; people review them. The research focus is world-state continuity, uncertainty and human evaluation.</p>"
+        "Video can appear at the beginning, middle or end",
+        "<p><strong>At the start:</strong> a metric story makes the April dip understandable. <strong>During discovery:</strong> approved observation clips and annotations help colleagues revisit a specific handoff. <strong>At the decision:</strong> a reviewed brief combines the original revenue question, relevant evidence, labeled rehearsals and the next proposed test. People can inspect the source behind a statement, or choose text, a chart or audio instead.</p><p>The agent maintains the evidence map; video is one composed view of it. If a metric snapshot or observation changes, affected claims return for review before a new brief is shared.</p>"
       ],
       [
-        "A research roadmap with decisions to earn",
-        "<p><strong>Explore:</strong> test whether a persistent question and evidence map improve customer-site discovery. <strong>Rehearse:</strong> compare a process storyboard with a navigable spatial environment. <strong>Investigate:</strong> evaluate long-horizon world consistency, counterfactual grounding and transfer to a controlled field study before using simulations for business decisions.</p><p>Potential SAP connections: Service Cloud case context, Signavio process knowledge, governed analytics and a BTP-backed permission layer, presented through Joule Work. These are integration hypotheses. Evaluate missed context, correction effort, retention of uncertainty, inference cost and whether the study changes a product decision.</p>"
+        "Existing foundation and research roadmap",
+        "<p>The original two-person prototype provides four editable data stories, 12/16-second animation, data filters and drill-down, title and ending edits, fullscreen playback and standalone sharing. The next research steps are <strong>Ground</strong> the same question in an evidence map, <strong>Connect</strong> desktop and site discovery, then <strong>Rehearse</strong> alternative journeys and compare them with a controlled field study.</p><p>Potential SAP integration connects SAC revenue context, Commerce Cloud journey signals, Signavio process knowledge and BTP-backed memory and permissions through Joule Work. Evaluate context loss, correction effort, claim-to-source accuracy, simulation transfer, generation cost and whether the investigation improves the next product decision.</p>"
       ],
       [
-        "What grounds the vision",
-        "<p>NVIDIA Cosmos describes controllable world simulation, multimodal reasoning and synthetic data. These capabilities motivate an experimental direction; they do not establish that a generated service journey can predict queues, customer behavior or ROI. The nearer-term update-aware briefing remains useful, while the innovation-lab question is how a personal agent can preserve an investigation across real and imagined environments.</p><p><a href=\"https://www.nvidia.com/en-us/ai/cosmos/\" target=\"_blank\" rel=\"noopener\">NVIDIA Cosmos</a></p>"
+        "The technical question behind the vision",
+        "<p>NVIDIA Cosmos provides a reference for controllable world simulation and multimodal reasoning. The research challenge is keeping the same business question and evidence coherent across data, observations and imagined futures. VLA robot-control research addresses a different action space; DataReel’s agent supports investigation and human-reviewed rehearsal. A convincing generated scene does not establish customer behavior or revenue impact.</p><p><a href=\"https://www.nvidia.com/en-us/ai/cosmos/\" target=\"_blank\" rel=\"noopener\">NVIDIA Cosmos</a></p>"
       ]
     ],
     "links": [
