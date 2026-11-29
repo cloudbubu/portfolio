@@ -1,13 +1,16 @@
-/* FieldFrame's film sits in the work itself, with a quiet editorial treatment. */
-.field-feature{--field-ink:#f2eee5;--field-muted:#b1bdc2;--field-cyan:#9ad5c5;--field-gold:#e8c68f;margin:0 0 72px;padding:30px;background:#0c1012;color:var(--field-ink);border:1px solid #283237;border-radius:24px;scroll-margin-top:28px}
-.field-feature-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:30px;align-items:center}
-.field-feature figure{margin:0;min-width:0}.field-feature video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#080b0d;border:1px solid #354249}
-.field-feature figcaption{font-size:13px;color:var(--field-muted);line-height:1.7;margin-top:12px}
-.field-feature-copy{min-width:0}.field-feature-kind{font-size:14px;color:var(--field-gold);margin-bottom:10px}.field-feature-copy h3{font-size:36px;color:var(--field-ink);line-height:1.15;margin-bottom:15px}
-.field-feature-thesis{font-size:24px;line-height:1.4;letter-spacing:-.025em;max-width:24ch;margin-bottom:16px}.field-feature-copy>p:not(.field-feature-kind):not(.field-feature-thesis){font-size:15px;color:var(--field-muted);line-height:1.7}
-.field-feature-flow{list-style:none;padding:0;margin:23px 0;display:grid;gap:12px}.field-feature-flow li{display:flex;align-items:center;gap:10px;color:var(--field-cyan);font-size:15px}.field-feature-flow svg{width:20px;height:20px;flex:0 0 20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.field-feature-links{display:flex;flex-wrap:wrap;align-items:center;gap:16px}.field-feature-links a{font-size:15px;line-height:1.5;color:var(--field-cyan);text-underline-offset:4px}.field-feature-links a:first-child{border:1px solid #82b9aa;padding:10px 15px;border-radius:8px}.field-feature-links a:first-child:hover{background:#1c3833}.field-feature-links a:last-child{text-decoration:underline}.field-feature a:focus-visible{outline:2px solid var(--field-gold);outline-offset:4px}
-.field-feature-music{display:block;margin-top:10px;font-size:12px;color:var(--field-muted);line-height:1.7}.field-feature-music a{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1000px){.field-feature{padding:24px}.field-feature-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}.field-feature-thesis{font-size:22px}.field-feature-copy h3{font-size:32px}}
-@media(max-width:760px){.field-feature{padding:22px 18px;border-radius:18px;margin-bottom:48px}.field-feature-grid{grid-template-columns:1fr;gap:22px}.field-feature-copy{order:0}.field-feature figure{order:1}.field-feature-thesis{max-width:28ch;font-size:23px}.field-feature-flow{grid-template-columns:1fr;gap:10px;margin:20px 0}.field-feature-links{gap:18px}.field-feature video{border-radius:9px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* FieldFrame follows the portfolio's shared project layout and type scale. */
+.field-feature{scroll-margin-top:32px}
+.field-feature-grid{display:contents}
+.field-feature-copy{min-width:0}
+.field-feature figure{order:1;min-width:0;margin:0;padding:28px;background:var(--pale);border:1px solid var(--line);border-radius:var(--radius)}
+.field-feature video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#e0e8f5}
+.field-feature figcaption{font-size:15px;color:var(--ink);line-height:1.6;margin-top:16px}
+.field-feature-flow{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px}
+.field-feature-flow li{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:16px;line-height:1.5}
+.field-feature-flow svg{width:20px;height:20px;flex:0 0 20px;color:var(--blue);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.field-feature-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;row-gap:16px}
+.field-feature-links .case-link{margin:0}
+.field-feature-links .text-link{font-weight:500}
+.field-feature-music{display:block;margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.field-feature-music a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.field-feature figure{padding:20px}.field-feature video{border-radius:8px}.field-feature-links{column-gap:20px}}
