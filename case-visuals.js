@@ -43,18 +43,15 @@ function caseVisual(key, zh){
     ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('Mismatch','不匹配')+'</span>'+node(t('Hold confirmation','暂停确认'),t('Clarify object; invalidate old draft','澄清对象；旧草稿失效'),'blocked')+'</div><div class="diagram-branch"><span>'+t('Correct object + independent check','正确对象与独立核验')+'</span>'+node(t('Record receipt','记录接收'),t('Local receipt → approved return → SAP acknowledgment','本地接收 → 经批准回传 → SAP 确认'),'chosen')+'</div></div>';
     caption=t('Voice expresses intent; pointing anchors the object; scanning verifies identity. Raw audio and images stay on site in the proposed edge design.','语音表达意图，指认锁定对象，扫码核验身份。边缘设计提案将原始音频与图像保留在现场。');
   }else if(key==='datareel'){
-    title=t('Follow the April revenue question to the next decision','沿着四月收入问题，走到下一次决策');
+    title=t('From signal to reviewed learning','从经营信号，到经复核的学习');
     body=flow([
-      node(t('See the change','看见变化'),t('April revenue dip · data story','四月收入回落 · 数据故事'),'chosen'),
-      node(t('Investigate in store','进入门店调查'),t('Does shopper context get lost?','顾客需求是否在交接中丢失？')),
-      node(t('Rehearse buying journeys','推演选购旅程'),t('Self-guided / adviser continuity','自主选购／顾问接续')),
-      node(t('Review the next test','复核下一步试验'),t('Evidence + open questions + decision brief','证据、未决问题与决策简报'))
-    ])+'<div class="diagram-edge"><strong>'+t('Personal agent: one question, one connected evidence map','个人 agent：同一个问题，同一张关联证据地图')+'</strong><span>'+t('Metric snapshot ↔ approved site observations ↔ labeled rehearsal ↔ human-reviewed claim','指标快照 ↔ 经批准的现场观察 ↔ 明确标识的推演 ↔ 经人复核的结论')+'</span></div><div class="diagram-band"><span class="diagram-band-label">'+t('Video can be composed at different moments','视频可在不同阶段编排产生')+'</span>'+flow([
-      node(t('Start · metric story','开头 · 指标故事'),t('Make the revenue change legible','让收入变化容易理解'),'chosen'),
-      node(t('Middle · evidence replay','中间 · 证据回看'),t('Revisit a specific customer handoff','回看具体的顾客交接')),
-      node(t('End · decision brief','最后 · 决策简报'),t('What we learned; what to test next','学到了什么；接下来验证什么'))
-    ])+'</div>';
-    caption=t('Current prototype: editable data animation. Research vision: retain the same sales question across field discovery and world-model-assisted rehearsal, then compose a reviewed story. Revenue patterns do not establish causes.','现有原型：可编辑数据动画。研究愿景：让同一个销售问题在现场发现与世界模型辅助推演中接续，再编排经复核的故事。收入模式不能直接证明原因。');
+      node(t('Choose the question','选择问题'),t('Stock / traffic / handoff hypotheses','库存／客流／交接假设')),
+      node(t('Challenge the interpretation','质疑解释'),t('Observe → correct → withdraw claim','观察 → 纠正 → 撤回判断'),'chosen'),
+      node(t('Approve a bounded test','批准有限实验'),t('Owner + measures + stop conditions','负责人、指标与停止条件')),
+      node(t('Review the outcome','复核结果'),t('Improve / unresolved / pause','改善／未决／暂停'))
+    ])+'<div class="diagram-loop">↶ '+t('Evidence changes → brief needs review; old results stay with the old plan','证据变化 → 简报重新复核；旧结果仍关联旧方案')+'</div><div class="diagram-edge"><strong>'+t('Personal agent: retain the investigation, not just a generated answer','个人 agent：保留整轮调查，而不只是一段生成答案')+'</strong><span>'+t('Metric snapshot ↔ observation ↔ rejected explanation ↔ test ID ↔ reviewed learning','指标快照 ↔ 观察 ↔ 被否定的解释 ↔ 实验 ID ↔ 经复核的学习')+'</span></div>';
+    caption=t('Video makes the signal visible. The clickable investigation uses authored scenes and sample outcomes; world-model generation and live enterprise integration remain research directions.','视频让经营信号可见。可点击调查使用设计的场景与示例结果；世界模型生成与真实企业集成仍是研究方向。');
+
   }
   return '<figure class="case-diagram diagram-'+key+'"><h3>'+title+'</h3>'+body+'<figcaption>'+caption+'</figcaption></figure>';
 }

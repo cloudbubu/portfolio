@@ -363,5 +363,8 @@ const PORTFOLIO_ZH = {
   "Use-case and interaction concept": "用例与交互概念",
   "Business context, human decisions": "业务上下文、人的决定",
   "and a proposed integration path.": "与集成路径提案。",
-  "Illustrative story, not an observed customer incident. Identity checks and human receipt remain essential; a tote image cannot verify its contents.": "演示故事，尚非客户现场事件。身份核验与人工接收仍不可少，料箱图像无法验证箱内物品。"
+  "Illustrative story, not an observed customer incident. Identity checks and human receipt remain essential; a tote image cannot verify its contents.": "演示故事，尚非客户现场事件。身份核验与人工接收仍不可少，料箱图像无法验证箱内物品。",
+  "A revenue dip starts an investigation. Compare explanations, challenge the agent with field evidence, approve a test and review its outcome. A personal agent keeps corrections and learning connected; video is one way to tell the story.": "收入回落开启调查：比较解释，用现场证据质疑 agent，批准实验并复核结果。个人 agent 让纠正与学习持续关联；视频是讲述这条证据线索的一种形式。",
+  "From business signals": "从经营信号",
+  "to field learning.": "走向现场学习。"
 };

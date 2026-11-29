@@ -148,37 +148,29 @@ const CASES = {
   "datareel": {
     "title": "DataReel",
     "category": "Innovation Lab",
-    "status": "Interaction prototype + research vision",
-    "lead": "A short video makes the April revenue dip visible. The research vision follows that same question into store visits, alternative buying journeys and a reviewed decision story.",
+    "status": "Interaction prototype + research direction",
+    "lead": "Carry a business signal into a traceable investigation, a reviewed experiment and reusable learning. Video makes the change visible; a personal agent helps the team decide what to test next.",
     "role": "Scenario & interaction design · team collaboration",
     "scope": "Original 2-person concept · standalone DataReel interaction extension",
     "stage": "Concept demonstration",
-    "takeaway": "A data story should lead to a better next question and a testable decision.",
-    "takeawayNote": "Carry the April revenue question through store discovery, journey rehearsal and a reviewed test brief.",
+    "takeaway": "Understanding the change is a starting point. Product value comes from choosing what is worth testing.",
+    "takeawayNote": "Keep competing explanations open, carry corrections into later decisions, and judge the result against total effort.",
     "sections": [
       [
-        "The business question starts in the revenue story",
-        "<p>Before a sales review, a business owner watches the Turning points story: revenue falls in April, then reaches a peak in June. She can pause and inspect the linked monthly and regional data. The animation answers what changed. Her next question is why it changed, and what the team should test. Aggregate revenue and regional shares alone cannot establish the cause.</p>"
+        "From content to the work that follows",
+        "<p>The original two-person concept turns monthly and regional revenue into editable data stories. A business owner can pause, filter and inspect sources, but still needs to decide what to investigate after seeing the April dip. I extended the exploration into that work: compare explanations, gather evidence, approve a test and review its outcome.</p>"
       ],
       [
-        "Continue the same investigation with a personal agent",
-        "<p>Imagine a home-appliance retailer investigating that April dip. The owner asks DataReel to carry the question into selected store visits and customer interviews. Her agent retains the reporting period, source snapshot, open hypotheses and approved observations. One hypothesis is that shoppers lose their requirements when moving between a product display, their phone and a sales adviser. The visit tests that idea; it is not an explanation inferred from the chart.</p>"
+        "Three product decisions",
+        "<p><strong>Do not infer a cause from a chart.</strong> Stock, traffic and handoff friction remain competing explanations, each with an evidence path. This walkthrough focuses on a handoff that can be investigated before investing in sensors or a new journey.</p><p><strong>A correction must change later decisions.</strong> The agent misreads leaving a display as purchase abandonment. An adviser correction withdraws that claim, changes the evidence revision and returns the brief for review.</p><p><strong>Approval is not success.</strong> Agree on an owner, measures, safeguards and stop conditions before inspecting results. Missing evidence stays unresolved; rising checking cost can pause expansion.</p>"
       ],
       [
-        "Use world models to explore a better buying journey",
-        "<p>If the investigation supports a continuity problem, the next research branch compares a self-guided product journey with an adviser who can resume the shopper’s context. An explorable store environment could let the team walk through both under language differences, connectivity loss and busy periods. World-model generation makes alternatives tangible; process constraints and calibrated simulation would examine assumptions. Rehearsals inform a field-test plan, while recorded observations remain distinct from imagined scenes.</p>"
+        "A clickable learning loop",
+        "<p>Business signal → competing hypotheses → field observations and correction → journey / exception rehearsal → reviewed test → outcome learning. In an illustrated appliance store, people attach display, phone and adviser moments, compare self-guided and adviser-assisted journeys, and rehearse connectivity or language differences. A test ID links the approved evidence revision and its results; an old result cannot validate a changed experiment.</p><p>The original playback, editing, filters, drill-down, fullscreen and sharing remain available. Briefs can be downloaded; investigation and learning stay in the browser. Result packs are clearly labeled synthetic examples.</p>"
       ],
       [
-        "Video can appear at the beginning, middle or end",
-        "<p><strong>At the start:</strong> a metric story makes the April dip understandable. <strong>During discovery:</strong> approved observation clips and annotations help colleagues revisit a specific handoff. <strong>At the decision:</strong> a reviewed brief combines the original revenue question, relevant evidence, labeled rehearsals and the next proposed test. People can inspect the source behind a statement, or choose text, a chart or audio instead.</p><p>The agent maintains the evidence map; video is one composed view of it. If a metric snapshot or observation changes, affected claims return for review before a new brief is shared.</p>"
-      ],
-      [
-        "Existing foundation and research roadmap",
-        "<p>The original two-person prototype provides four editable data stories, 12/16-second animation, data filters and drill-down, title and ending edits, fullscreen playback and standalone sharing. The next research steps are <strong>Ground</strong> the same question in an evidence map, <strong>Connect</strong> desktop and site discovery, then <strong>Rehearse</strong> alternative journeys and compare them with a controlled field study.</p><p>Potential SAP integration connects SAC revenue context, Commerce Cloud journey signals, Signavio process knowledge and BTP-backed memory and permissions through Joule Work. Evaluate context loss, correction effort, claim-to-source accuracy, simulation transfer, generation cost and whether the investigation improves the next product decision.</p>"
-      ],
-      [
-        "The technical question behind the vision",
-        "<p>NVIDIA Cosmos provides a reference for controllable world simulation and multimodal reasoning. The research challenge is keeping the same business question and evidence coherent across data, observations and imagined futures. VLA robot-control research addresses a different action space; DataReel’s agent supports investigation and human-reviewed rehearsal. A convincing generated scene does not establish customer behavior or revenue impact.</p><p><a href=\"https://www.nvidia.com/en-us/ai/cosmos/\" target=\"_blank\" rel=\"noopener\">NVIDIA Cosmos</a></p>"
+        "A staged integration and research direction",
+        "<p>First test whether total investigation and correction effort falls. Then explore SAC metric snapshots, authorized store / transaction context and governed BTP integration. Edge transcription and extraction could keep raw observations on site; shared memory retains scope, revisions and rejected explanations.</p><p>World models are a future rehearsal direction: field research must test simulation omissions, and generated behavior cannot forecast sales. This investigation does not require VLA control. Include sensing, setup, inference, review, maintenance and recovery costs before scaling. FieldFrame supports task execution; DataReel helps decide what to test and retain what was learned.</p>"
       ]
     ],
     "links": [
@@ -187,7 +179,7 @@ const CASES = {
         "href": "datareel/index.html"
       },
       {
-        "label": "Open DataReel · discovery vision demo",
+        "label": "Open DataReel · investigation & learning loop",
         "href": "datareel/discovery.html"
       }
     ]
