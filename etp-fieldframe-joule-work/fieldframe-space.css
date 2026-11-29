@@ -48,10 +48,10 @@
 .goal-progress>span{height:100%;display:block;background:var(--figma-brand-foreground,#0057d2)}
 .card-table .table-scroll{border:0;margin:0}
 .card-table .task-table th{background:transparent}
-.semantic-cell{color:var(--figma-brand-foreground,#0057d2);background:transparent;border:1px solid transparent;padding:4px 6px;margin:-4px -6px;border-radius:4px;cursor:pointer;text-align:left;font:inherit}
+.semantic-cell{color:var(--figma-text-primary,#0b0c0f);background:transparent;border:1px solid transparent;padding:4px 6px;margin:-4px -6px;border-radius:4px;cursor:pointer;text-align:left;font:inherit}
 .semantic-cell:hover{background:var(--figma-brand-selected-background,#e5ecf5)}
 .semantic-cell.is-context{color:var(--context-accent);border-color:var(--context-accent);background:var(--context-surface)}
-.context-selected [data-semantic-row='sku']{background:var(--context-surface)}
+[data-semantic-row='sku']:has(.is-context){background:var(--context-surface)}
 .cell-subtitle{display:block;color:var(--figma-text-tertiary,#636d83);font-size:12px}
 .intent-section{background:var(--figma-background-primary,#fdfeff);border:1px solid var(--figma-border-primary,#e6e7ea);border-radius:8px;padding:20px 24px}
 .intent-section>summary{font-size:16px;font-weight:600;line-height:22px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px}
@@ -122,10 +122,14 @@
 .service-selection input:focus-visible{outline:2px solid var(--figma-brand-foreground,#0057d2);outline-offset:3px}
 .service-selection:has(input:disabled){opacity:.6;cursor:default}
 
-/* Card context actions appear on hover or focus, as in contextual selection. */
-.field-card-header>.context-tool{opacity:0;pointer-events:none;transition:opacity .12s ease}
-.field-card:hover>.field-card-header>.context-tool,.field-card:focus-within>.field-card-header>.context-tool,.field-card.context-selected>.field-card-header>.context-tool{opacity:1;pointer-events:auto}
-@media(hover:none){.field-card-header>.context-tool{opacity:1;pointer-events:auto}}
-
 /* No invented persistent context caption in the Joule input. */
 .composer-footer{justify-content:flex-end}
+
+/* Direct selection keeps the card header free of extra actions. */
+.field-card[data-context-card]{cursor:pointer;transition:border-color .12s ease,box-shadow .12s ease}
+.field-card[data-context-card]:hover:not(.context-selected){border-color:var(--figma-border-active,#7c879c);box-shadow:0 1px 2px #131e2926}
+.field-card[data-context-card]:focus-visible{outline:2px solid var(--figma-border-focus,#0040b0);outline-offset:3px}
+.field-card.context-selected{border-color:var(--context-accent);box-shadow:0 0 4px #5d36ff80,0 2px 20px #5d36ff33}
+.scene-hotspot{gap:8px;white-space:nowrap}
+.station-hotspot{left:auto;right:4%}
+@media(max-width:760px){.tote-hotspot{left:6%;top:57%}.station-hotspot{right:4%;top:19%}.scene-hotspot{padding:6px 8px;gap:6px}}
