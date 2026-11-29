@@ -1,4 +1,12 @@
 const PORTFOLIO_ZH = {
+  "Earn the Price / decision workspace": "Earn the Price / 决策工作空间",
+  "FieldFrame / execution concept": "FieldFrame / 执行概念",
+  "Keep the intent.": "保留业务意图。",
+  "Verify the handoff.": "核验交接。",
+  "Understand what each Expert can help with.": "明确每个 Expert 能帮助完成什么。",
+  "Connect the right context, content and tools.": "连接合适的上下文、内容与工具。",
+  "Use customer feedback to guide the next iteration.": "用客户反馈指导下一步迭代。",
+
   "Start with real tasks, constraints and unmet needs.": "明确真实任务、限制和关键需求。",
   "Use a prototype to make requirements and trade-offs concrete.": "用原型把需求与取舍变得具体、可讨论。",
   "Test the value before deciding what to build next.": "先验证价值，再决定下一步做什么。",

@@ -14,3 +14,7 @@
 .field-feature-music{display:block;margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
 .field-feature-music a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.field-feature figure{padding:20px}.field-feature video{border-radius:8px}.field-feature-links{column-gap:20px}}
+
+/* Match the selected-work frame while retaining the native film controls. */
+.work-section .field-feature figure.visual-panel{background:#f5f7fb;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+@media(max-width:760px){.work-section .field-feature figure.visual-panel{padding:24px}}

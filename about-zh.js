@@ -84,7 +84,7 @@ const ABOUT_ZH = {
 "Concurrent master’s degree in Landscape Architecture & Urban Planning":"并修硕士学位：景观建筑与城市规划","University of Washington":"华盛顿大学","Within the AIPOM Frontrunner POD, Insights as Commenting, I helped shape an adopted discovery agenda, joined customer discussions, and turned customer needs into a reviewable concept and scope decisions.":"在 AIPOM Frontrunner POD 的 Insights as Commenting 项目中，我参与制定被采纳的发现议程，参与客户讨论，并将客户需求转化为可复核的概念与范围决策。",
 "B.Arch · Southwest University for Nationalities · 2017":"建筑学学士 · 西南民族大学 · 2017","Concurrent master’s degree in Landscape Architecture & Urban Planning · 2020":"并修硕士学位：景观建筑与城市规划 · 2020","AI product discovery & prototyping · 2026":"AI 产品发现与原型实践 · 2026",
 "Badge · 2026.10":"Badge · 2026.10","Online certificate · 2023.08–11":"在线课程证书 · 2023.08–11","Online certification · SAP-sponsored · 2024.07–10":"在线认证学习 · SAP 资助 · 2024.07–10","Certificate · 2020.01–06":"证书 · 2020.01–06","Analytics, hypotheses & agile practice.":"产品分析、假设验证与敏捷实践。","Related coursework: Advanced Human-Computer Design.":"相关课程：高级人机交互设计。",
-"UW HCI Certificate · 2020.01–06":"UW 人机交互证书 · 2020.01–06",
+"UW UX&HCI Certificate · 2020.01–06":"UW UX&HCI 证书 · 2020.01–06",
 "Show credential ↗":"显示凭证 ↗",
 "Credential ID:":"凭证编号：",
 "View certificate ↗":"查看证书 ↗",

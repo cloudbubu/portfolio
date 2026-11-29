@@ -64,3 +64,24 @@
 .practice-steps p{font-size:16px;line-height:1.6;color:var(--muted);margin:0;max-width:32ch}
 @media(max-width:900px){.practice-steps{gap:24px}.practice-steps>li{grid-template-columns:30px minmax(0,1fr);gap:10px}.practice-icon{width:30px;height:30px;padding:0}}
 @media(max-width:620px){.header nav{font-size:15px;gap:12px}.header .resume-link{font-size:15px}.header .language-toggle{font-size:14px;padding-left:4px}.practice-strip{padding:24px 0 28px}.practice-steps{grid-template-columns:1fr;gap:22px}.practice-steps>li{grid-template-columns:36px minmax(0,1fr);gap:12px}.practice-steps p{max-width:none}}
+
+/* One frame and heading system for the four selected-work visuals. */
+.work-section .visual-panel{background:#f5f7fb;border:1px solid var(--line);border-radius:var(--radius);padding:32px;min-width:0;min-height:0;display:block;overflow:hidden}
+.work-section .visual-panel-heading{margin:0 0 24px}
+.work-section .visual-panel-heading .section-kicker{font-size:14px;font-weight:600;line-height:1.5;margin:0 0 16px;color:var(--blue)}
+.work-section .visual-panel-heading h3{font-size:28px;font-weight:600;line-height:1.2;letter-spacing:-.035em;margin:0}
+.visual-workflow{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.visual-workflow li{display:grid;grid-template-columns:28px 1fr;gap:12px;border-top:1px solid var(--line);padding:16px 0}
+.visual-workflow li:last-child{padding-bottom:0}
+.workflow-step{font-size:12px;color:var(--blue);font-weight:600;padding-top:2px;line-height:1.6;font-variant-numeric:tabular-nums}
+.visual-workflow h4{font-size:15px;font-weight:600;line-height:1.5;letter-spacing:0;margin:0}
+.visual-workflow p{font-size:14px;color:var(--muted);line-height:1.65;margin:5px 0 0}
+.work-section .etp-mini{border:1px solid var(--line);border-radius:12px;background:white;padding:20px;box-shadow:none}
+.work-section .mini-heading{font-size:13px;line-height:1.5;flex-wrap:wrap}
+.work-section .chart{margin:18px 0}
+.work-section .strategy-options{flex-wrap:wrap}
+.work-section .strategy-options>span{font-size:13px;padding:8px 6px;min-width:100px;line-height:1.5}
+.work-section .evidence-row{align-items:flex-start;line-height:1.6}
+.work-section .visual-panel-footer{font-size:14px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:20px 0 0}
+.visual-panel-footer strong{font-weight:600;color:var(--ink)}
+@media(max-width:760px){.work-section .visual-panel{padding:24px}.work-section .visual-panel-heading h3{font-size:25px}.work-section .etp-mini{padding:16px}}
