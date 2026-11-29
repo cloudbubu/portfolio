@@ -1,5 +1,14 @@
 (() => {
-  const copy = {...PORTFOLIO_ZH,...ABOUT_ZH};
+  const copy = {
+    ...(typeof PORTFOLIO_ZH==='undefined'?{}:PORTFOLIO_ZH),
+    ...(typeof ABOUT_ZH==='undefined'?{}:ABOUT_ZH),
+    ...(typeof FIELD_FRAME_ZH==='undefined'?{}:FIELD_FRAME_ZH)
+  };
+  const languageKey='portfolio-language';
+  const requestedLanguage=new URLSearchParams(location.search).get('lang');
+  let savedLanguage;
+  try{savedLanguage=localStorage.getItem(languageKey);}catch{}
+  const initialLanguage=['en','zh'].includes(requestedLanguage)?requestedLanguage:(savedLanguage==='zh'?'zh':'en');
   const patterns = [
     [/^(\d+) events?$/, m => m[1]+' 条事件'],
     [/^(T-10[48]) · (old|sample) frame$/, m => m[1]+' · '+(m[2]==='old'?'旧':'样例')+'画面'],
@@ -22,6 +31,18 @@
   // Store source and last render separately so repeated toggles preserve English.
   const originals=new WeakMap(), attributes=new WeakMap();
   window.portfolioLanguage='en';
+  function carryLanguage(){
+    const onFieldFrame=/\/fieldframe\/(?:index\.html)?$/.test(location.pathname);
+    const home=onFieldFrame?new URL('../index.html',location.href):null;
+    document.querySelectorAll('a[href]').forEach(link=>{
+      const url=new URL(link.href,location.href);
+      if(url.origin!==location.origin)return;
+      const fieldPage=/\/fieldframe\/(?:index\.html)?$/.test(url.pathname);
+      if(!fieldPage&&url.pathname!==home?.pathname)return;
+      url.searchParams.set('lang',window.portfolioLanguage);
+      link.href=url.href;
+    });
+  }
   function localizeNode(node){
     if(node.nodeType===Node.TEXT_NODE){
       if(!node.textContent.trim()||node.parentElement?.closest('script,style,[data-language-toggle],#case-content'))return;
@@ -47,12 +68,19 @@
   }
   function setLanguage(language){
     window.portfolioLanguage=language;
+    try{localStorage.setItem(languageKey,language);}catch{}
+    const currentUrl=new URL(location.href);
+    if(currentUrl.searchParams.has('lang')){
+      currentUrl.searchParams.set('lang',language);
+      history.replaceState(null,'',currentUrl.href);
+    }
     document.documentElement.lang=language==='zh'?'zh-CN':'en';
     document.querySelectorAll('[data-language-toggle]').forEach(button=>{
       button.textContent=language==='zh'?'English':'中文';
       button.setAttribute('aria-label',language==='zh'?'Switch to English':'Switch to Chinese');
     });
     localizeNode(document.body);
+    carryLanguage();
     document.dispatchEvent(new CustomEvent('portfolio-language-change',{detail:{language}}));
   }
   document.querySelectorAll('[data-language-toggle]').forEach(button=>button.addEventListener('click',()=>setLanguage(window.portfolioLanguage==='en'?'zh':'en')));
@@ -62,8 +90,9 @@
       if(record.type==='childList')record.addedNodes.forEach(localizeNode);
       else localizeNode(record.target);
     }
+    carryLanguage();
   });
-  localizeNode(document.body);
+  setLanguage(initialLanguage);
   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','alt']});
 })();
 
