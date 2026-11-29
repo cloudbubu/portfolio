@@ -72,7 +72,7 @@
 .context-proposal{border:1px solid var(--context-accent);color:var(--context-accent);background:transparent;border-radius:16px;padding:6px 10px;cursor:pointer;font-family:inherit;font-size:12px}
 .context-proposal:hover{background:var(--context-surface)}
 .has-context ._jouleInput_{position:relative;z-index:4;box-shadow:0 0 0 1px var(--context-accent),0 4px 12px #5d36ff16}
-.attachment-dialog{width:min(1040px,calc(100vw - 32px))}
+.attachment-dialog{position:fixed;inset:0;margin:auto;width:min(1040px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
 .attachment-body{padding:24px;display:flex;flex-direction:column;gap:16px}
 .attachment-image{position:relative;overflow:hidden;border-radius:8px}
 .attachment-image>img{display:block;width:100%}

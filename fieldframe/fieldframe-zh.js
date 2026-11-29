@@ -37,7 +37,7 @@ const FIELD_FRAME_ZH={
   'Illustrative business loop':'业务闭环示例',
   'A completed tote.':'一个料箱已接收，',
   'An open business task.':'业务任务仍在继续。',
-  'The film begins with a 240-unit scenario, exposes stock and handling constraints, and revises the plan to 180 units before release.':'视频从 240 件的情景出发，呈现库存与搬运约束，在任务释放前将计划调整为 180 件。',
+  'In the illustrative two-hour window, tote handling supports at most 180 of the proposed 240 units. The owner reviews a 180-unit wave, with 60 units deferred for a later plan.':'在示例的两小时窗口内，料箱搬运最多支持计划中 240 件里的 180 件。负责人复核先执行 180 件的方案，其余 60 件留待另行安排。',
   'Verified receipt':'已核验接收',
   'units':'件',
   'One independently checked tote.':'一个经过独立核验的料箱。',
