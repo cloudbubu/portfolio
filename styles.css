@@ -45,3 +45,7 @@
 /* Resume navigation entry */
 .header .resume-link{color:var(--blue);font-weight:600;white-space:nowrap}
 @media(max-width:620px){.header{height:auto;min-height:80px;flex-wrap:wrap;gap:12px;padding-top:16px;padding-bottom:16px}.header nav{width:100%;justify-content:space-between;gap:10px}}
+
+/* Compact language switch at the end of navigation */
+.header .language-toggle{border:0;background:transparent;padding:3px 0 3px 8px;border-radius:4px;font-size:11px;line-height:1.4;color:var(--muted)}
+.header .language-toggle span+span{margin-left:3px}.header .language-toggle .language-active{color:var(--ink);font-weight:650}.header .language-toggle:hover{background:var(--pale)}

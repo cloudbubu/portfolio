@@ -76,7 +76,7 @@
     }
     document.documentElement.lang=language==='zh'?'zh-CN':'en';
     document.querySelectorAll('[data-language-toggle]').forEach(button=>{
-      button.textContent=language==='zh'?'English':'中文';
+      button.innerHTML='<span class="'+(language==='en'?'language-active':'')+'">EN</span><span aria-hidden="true">/</span><span class="'+(language==='zh'?'language-active':'')+'">CN</span>';
       button.setAttribute('aria-label',language==='zh'?'Switch to English':'Switch to Chinese');
     });
     localizeNode(document.body);
