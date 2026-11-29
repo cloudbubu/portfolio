@@ -1,4 +1,5 @@
 const ABOUT_ZH = {
+  "Résumé": "简历",
   "About me": "关于我",
   "Curiosity is a practice.": "好奇，是一种实践。",
   "Mine keeps evolving.": "我一直在探索。",
@@ -51,7 +52,7 @@ const ABOUT_ZH = {
   "View credential ↗": "查看证书 ↗",
   "Hands-on learning · Nov 2026": "动手实践 · 2026 年 11 月",
   "AI product discovery practice: Product Harness, prototype, research plan and development specification.": "AI 产品发现实践：Product Harness、原型、研究计划与开发规格。",
-  "Nominated · Dec 2026 training series": "已获提名 · 2026 年 12 月系列培训",
+  "Nominated · Nov - Dec 2026 cohort · Ongoing": "已获提名 · 2026 年 11–12 月批次 · 进行中",
   "A next step in developing my product-building practice.": "进一步拓展产品构建实践。",
   "Always exploring": "一直在探索",
   "New technology.": "技术在变，",
@@ -73,7 +74,7 @@ const ABOUT_ZH = {
   "Yirental early project cover": "Yirental 早期项目封面",
   "SEEK early project cover": "SEEK 早期项目封面",
   "FOBO early project cover": "FOBO 早期项目封面",
-"Silver application under review":"Silver 银级申请审核中","SAP-sponsored · Analytics, hypotheses & agile practice.":"SAP 资助 · 产品分析、假设验证与敏捷实践。","Advanced Human-Computer Design.":"高级人机交互设计。","AI discovery → prototype → research plan.":"AI 产品探索 → 原型 → 研究计划。","Nominated for the December 2026 cohort.":"获提名参加 2026 年 12 月系列培训。","AI, product thinking and human-centered design.":"AI、产品思维与以人为本的设计。","A six-week revamp, shaped with customers.":"六周焕新，与客户共同验证。","AI product innovation":"AI 产品创新","Cross-functional collaboration":"跨职能协作","Joule for Consultants / New Experience":"Joule for Consultants / 全新体验","Make it tangible.":"让想法成形。","Learn with customers.":"与客户一起学习。","Six weeks · PM + UX + Engineering":"六周 · PM + UX + 工程",
+"Silver application under review":"Silver 银级申请审核中","SAP-sponsored · Analytics, hypotheses & agile practice.":"SAP 资助 · 产品分析、假设验证与敏捷实践。","Advanced Human-Computer Design.":"高级人机交互设计。","AI discovery → prototype → research plan.":"AI 产品探索 → 原型 → 研究计划。","Nominated for the Nov - Dec 2026 cohort · Ongoing.":"获提名参加 2026 年 11–12 月批次 · 进行中。","AI, product thinking and human-centered design.":"AI、产品思维与以人为本的设计。","A six-week revamp, shaped with customers.":"六周焕新，与客户共同验证。","AI product innovation":"AI 产品创新","Cross-functional collaboration":"跨职能协作","Joule for Consultants / New Experience":"Joule for Consultants / 全新体验","Make it tangible.":"让想法成形。","Learn with customers.":"与客户一起学习。","Six weeks · PM + UX + Engineering":"六周 · PM + UX + 工程",
 "Earlier explorations in Seattle \u2014 through design hackathons and HCI studio practice.":"在西雅图参加的早期探索：设计黑客松与 HCI 工作室实践。","Seattle, USA":"美国 · 西雅图","Earlier design projects":"早期设计项目","Design Hackathon \u00b7 2020":"设计黑客松 · 2020","Design Hackathon \u00b7 2019":"设计黑客松 · 2019",
 "Shanghai, China":"中国 · 上海","SAP \u00b7 Summer 2022":"SAP · 2022 年夏季","Short-form videos":"短视频","for Business Insights":"呈现商业洞察","Most Popular & Champion Awards":"Most Popular & Champion Awards（最受欢迎奖与冠军奖）",
 "Exploring short-form videos as a way to communicate business insights with SAP.":"与 SAP 一起探索用短视频呈现商业洞察。","A collaborative design exploration at the Winfo design hackathon.":"在 Winfo 设计黑客松中开展的团队设计探索。","An interaction-design exploration through HCI Studio with UW Computer Science & Engineering.":"与华盛顿大学计算机科学与工程系开展的人机交互设计探索。","A collaborative design exploration at the Globant design hackathon.":"在 Globant 设计黑客松中开展的团队设计探索。",
