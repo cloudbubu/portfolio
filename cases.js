@@ -17,12 +17,12 @@ const CASES = {
         "<p>I contributed the interaction prototype, structured brand research, semantic resources and product handoff. The workflow connects diagnosis, strategy comparison, scenario review and save. Engineering collaborators owned backend tools, calculations and runtime; the PM owned business and customer framing.</p>"
       ],
       [
-        "The extension: connect to the SAP suite",
-        "<p>The roadmap begins with SAC scenarios and read-only ERP / EWM task context. After validating a costly physical handoff, pilot capability matching, authorized orchestration, Fleet events and a verified SAP receipt. Integration Suite is a candidate for governed mediation; IBP can support broader planning when needed.</p>"
+        "FieldFrame: from strategy to verified results",
+        "<p>FieldFrame extends apparel value strategy into replenishment execution for Bosideng | Snowflying down jackets and shell jackets. The film carries SKU, stock, handling capacity and cutoff context from Joule Work into warehouse review, third-party Fleet transport and human verification, then returns the result to the same business task. This is a concept scenario with no live SAP system or robot connection.</p>"
       ],
       [
         "Local intelligence, reusable contracts",
-        "<p>Edge AI could support speech and visual checks while raw observations stay on site. Reuse task contracts and adapters, then revalidate hardware, latency, permitted result fields and recovery at each site. Measure total checking effort and cost per correct transfer against the current workflow.</p><p><button class=\"case-link\" data-case=\"field\">Explore the Fieldframe interaction story ↗</button></p>"
+        "<p>Edge AI could support speech and visual checks while raw observations stay on site. Reuse task contracts and adapters, then revalidate hardware, latency, permitted result fields and recovery at each site. Measure total checking effort and cost per correct transfer against the current workflow.</p><p><a class=\"text-link\" href=\"fieldframe/index.html\">Explore FieldFrame</a></p>"
       ]
     ],
     "links": [
@@ -31,7 +31,11 @@ const CASES = {
         "href": "https://www.figma.com/make/vcmkSNEPO3kGpkZnRJrGIb/TGD26-EarnThePrice?fullscreen=1&t=y1E4E3wDT0QisRcO-1&code-node-id=0-6"
       },
       {
-        "label": "Earn the Price · Fieldframe — Joule Work prototype",
+        "label": "FieldFrame · case and concept film",
+        "href": "fieldframe/index.html"
+      },
+      {
+        "label": "FieldFrame · Joule Work interaction prototype",
         "href": "etp-fieldframe-joule-work/index.html"
       }
     ]
@@ -93,34 +97,42 @@ const CASES = {
     ]
   },
   "field": {
-    "title": "Fieldframe",
+    "title": "FieldFrame",
     "category": "Multimodal enterprise use case",
-    "status": "Hypothetical story + scripted prototype",
-    "lead": "Carry a SAP business task into a physical handoff, then return a verified result while private observations stay on site.",
+    "status": "Interaction concept + scripted prototype",
+    "lead": "Carry the same business goal through Joule Work, a physical handoff and a verified result.",
     "role": "Use-case framing, interaction design & prototype",
-    "scope": "ETP extension · Joule Work, site Fleet and local AI concept",
-    "stage": "New side project; customer discovery pending",
+    "scope": "Earn the Price extension · Joule Work and physical operations",
+    "stage": "Concept film + interactive prototype",
     "sections": [
       [
-        "The scenario",
-        "<p>At 15:40, an urgent transfer expects tote T-104 at P-01 before 16:00. Lin points to a similar tote, T-108, and asks whether it is the urgent one. The concept preserves the same SAP task across Conversation, Space and physical receipt.</p>"
+        "The business goal precedes the robot action",
+        "<p>For Bosideng | Snowflying down jackets and shell jackets, review stock and execution constraints before releasing replenishment. The film revises an illustrative 240-unit scenario to a 180-unit plan. People pick individual garments; the robot performs a bounded tote-transfer service.</p>"
       ],
       [
-        "Where the assistant stops guessing",
-        "<p>A mismatch blocks confirmation. Changing the referenced object invalidates the old draft. Voice expresses intent and pointing anchors the object, but an independent scan and human check govern receipt. Fleet retains robot scheduling and safety responsibilities.</p>"
+        "One engagement layer, clear execution responsibilities",
+        "<p>Joule Work Conversation starts the task. Space brings together SKU context, site imagery, capability results and role-based review. A business owner approves the plan, a warehouse coordinator releases it, and third-party Fleet management assigns the vehicle and route. Physical actions retain the original business purpose.</p>"
       ],
       [
-        "Edge and recovery",
-        "<p>The proposal keeps raw audio and frames on site and returns only permitted task results. During SAP disconnection, local receipt remains distinct from SAP acknowledgment. A customer-approved destination and linked event IDs support governed return and retry.</p>"
+        "Human verification governs receipt",
+        "<p>An identity mismatch pauses the handoff. Voice and object selection express intent. An independent scan, apparel SKU and count checks, and explicit human confirmation govern receipt.</p>"
       ],
       [
-        "What earns a pilot",
-        "<p>Compare the concept with the existing scan-and-task workflow: wrong confirmations, supervisor interruptions, total resolution effort and recovery under noise or stale frames. Pilot a live technical slice only if the interaction earns its added complexity.</p>"
+        "The result returns to the business task",
+        "<p>Local receipt and SAP acknowledgment are separate states. Review permitted fields and the destination before returning the result to the original task. In the film, one verified tote contributes 10 received units; 170 remain open.</p>"
+      ],
+      [
+        "What to validate next",
+        "<p>Compare wrong confirmations, checking effort, supervisor interruptions and disconnection recovery with the current scan-and-task workflow. Quantities, approvals, Fleet events and write-back are illustrative. No real-device or customer workflow validation is claimed.</p>"
       ]
     ],
     "links": [
       {
-        "label": "Earn the Price · Fieldframe — Joule Work prototype",
+        "label": "FieldFrame · case and concept film",
+        "href": "fieldframe/index.html"
+      },
+      {
+        "label": "FieldFrame · Joule Work interaction prototype",
         "href": "etp-fieldframe-joule-work/index.html"
       }
     ]

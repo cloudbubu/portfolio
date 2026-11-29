@@ -17,12 +17,12 @@ const CASES_ZH = {
         "<p>我贡献了交互原型、结构化品牌研究、语义资源与产品交接。流程连接诊断、策略比较、场景复核与保存。工程同事负责后端工具、计算与运行时，PM 负责业务与客户问题定义。</p>"
       ],
       [
-        "延伸：连接 SAP 产品组合",
-        "<p>路线图从 SAC 场景与 ERP / EWM 的只读任务上下文开始。验证物理交接的成本后，再试点能力匹配、授权编排、Fleet 事件与已核验的 SAP 回执。Integration Suite 可作为治理集成候选，跨场景规划需要时再加入 IBP。</p>"
+        "FieldFrame：从策略到核验结果",
+        "<p>FieldFrame 将服装价值策略延伸到补货执行：围绕 Bosideng | Snowflying 的羽绒服与冲锋衣，明确 SKU、库存、搬运能力与截止时间。视频从 Joule Work 发起业务任务，经过仓库复核、第三方 Fleet 搬运、人工核验，最后将已核实的结果写回原任务。这是概念场景，尚未连接真实 SAP 系统或机器人。</p>"
       ],
       [
         "本地智能与可复用合同",
-        "<p>边缘 AI 可辅助语音与视觉核验，让原始观察留在现场。复用任务合同与适配器，再逐站验证硬件、延迟、允许回传的字段与恢复行为。与现有流程比较总核验投入与每次正确搬运的成本。</p><p><button class=\"case-link\" data-case=\"field\">查看 Fieldframe 交互设计 ↗</button></p>"
+        "<p>边缘 AI 可辅助语音与视觉核验，让原始观察留在现场。复用任务合同与适配器，再逐站验证硬件、延迟、允许回传的字段与恢复行为。与现有流程比较总核验投入与每次正确搬运的成本。</p><p><a class=\"text-link\" href=\"fieldframe/index.html\">了解 FieldFrame</a></p>"
       ]
     ],
     "links": [
@@ -31,7 +31,11 @@ const CASES_ZH = {
         "href": "https://www.figma.com/make/vcmkSNEPO3kGpkZnRJrGIb/TGD26-EarnThePrice?fullscreen=1&t=y1E4E3wDT0QisRcO-1&code-node-id=0-6"
       },
       {
-        "label": "Earn the Price · Fieldframe — Joule Work 原型",
+        "label": "FieldFrame · 项目与概念视频",
+        "href": "fieldframe/index.html"
+      },
+      {
+        "label": "FieldFrame · Joule Work 交互原型",
         "href": "etp-fieldframe-joule-work/index.html"
       }
     ]
@@ -93,34 +97,42 @@ const CASES_ZH = {
     ]
   },
   "field": {
-    "title": "Fieldframe",
+    "title": "FieldFrame",
     "category": "多模态企业用例",
-    "status": "假设故事与脚本原型",
-    "lead": "将 SAP 业务任务带到物理交接现场，让私有观察留在本地，并返回可核验的结果。",
+    "status": "交互概念与脚本原型",
+    "lead": "让同一个业务目标贯穿 Joule Work、现场交接和核验结果写回。",
     "role": "用例定义、交互设计与原型",
-    "scope": "ETP 延伸 · Joule Work、现场 Fleet 与本地 AI 概念",
-    "stage": "新 side project；客户发现待开展",
+    "scope": "Earn the Price 延伸 · Joule Work 与现场作业",
+    "stage": "概念视频与交互原型",
     "sections": [
       [
-        "场景",
-        "<p>15:40，一项急单搬运任务要求 T-104 在 16:00 前到达 P-01。Lin 指向相似的 T-108，问是否为急单料箱。概念让同一 SAP 任务贯穿 Conversation、Space 与现场接收。</p>"
+        "业务目标先于机器人动作",
+        "<p>以 Bosideng | Snowflying 的羽绒服与冲锋衣为商品语境，先诊断库存与执行约束，再复核补货方案。视频中的 240 件初始情景调整为 180 件计划，人员负责单件服装拣选，机器人承担料箱取送。</p>"
       ],
       [
-        "助手在哪里停止猜测",
-        "<p>对象不匹配时阻止确认。指认改变让旧草稿失效。语音表达意图，指认锁定对象；接收由独立扫码与人工核验决定。Fleet 保留机器人调度与安全职责。</p>"
+        "统一交互层，明确执行责任",
+        "<p>Joule Work Conversation 发起任务，Space 呈现 SKU、现场图片、能力匹配与角色复核。业务负责人批准方案，仓库复核后释放任务，第三方 Fleet 分配车辆与路径。每一次物理动作都服务于同一个业务目标。</p>"
       ],
       [
-        "边缘与恢复",
-        "<p>提案将原始音频与画面留在现场，仅回传允许的任务结果。SAP 断连时，本地接收与 SAP 确认保持区分。经客户批准的目的地与关联事件 ID 支持受治理的回传与重试。</p>"
+        "人工核验决定接收",
+        "<p>料箱编号不一致时暂停作业。语音和对象选择用于表达意图，独立扫码、SKU 与数量检查以及人工确认决定接收。</p>"
       ],
       [
-        "什么条件值得试点",
-        "<p>与现有扫码与任务流程比较：错误确认、主管打断、总处理投入，以及噪声和过期画面下的恢复。只有新增交互证明其价值后，再开展真实技术切片试点。</p>"
+        "结果回到原业务任务",
+        "<p>本地接收与 SAP acknowledgment 是独立状态。复核允许回传的字段与目标系统后，结果关联回原任务。视频中一个料箱的 10 件已接收，剩余 170 件保持待核验。</p>"
+      ],
+      [
+        "下一步验证",
+        "<p>比较现有扫码作业流程与这一概念在误确认、人工核查时间、主管打断和断连恢复上的表现。所有数量、审批、Fleet 事件与写回均为演示状态，尚未开展真实设备或客户作业验证。</p>"
       ]
     ],
     "links": [
       {
-        "label": "Earn the Price · Fieldframe — Joule Work 原型",
+        "label": "FieldFrame · 项目与概念视频",
+        "href": "fieldframe/index.html"
+      },
+      {
+        "label": "FieldFrame · Joule Work 交互原型",
         "href": "etp-fieldframe-joule-work/index.html"
       }
     ]
