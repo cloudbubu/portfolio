@@ -5,13 +5,13 @@ function caseVisual(key, zh){
   const flow=nodes=>'<div class="diagram-flow">'+nodes.join('<span class="diagram-arrow" aria-hidden="true">→</span>')+'</div>';
   let title='',body='',caption='';
   if(key==='insight'){
-    title=t('Customer evidence changes the product scope','客户证据如何改变产品范围');
+    title=t('From customer need to first scope','从客户需求到首版取舍');
     body=flow([
-      node(t('Customer co-innovation','客户共创'),t('Two discussions · pain before demo','两次讨论 · 先了解痛点')),
-      node(t('Review before writing','先复核，再写入'),t('Select context → edit / approve insight','选择上下文 → 编辑／批准洞察')),
-      node(t('Internal feasibility review','内部可行性评审'),t('PM + Engineering + Architecture + UX','PM + 工程 + 架构 + UX'))
-    ])+'<div class="diagram-fork"><div class="diagram-branch"><span>'+t('V1 · feasible first scope','V1 · 可行的首版范围')+'</span>'+node(t('Conversation + summaries','Conversation 与摘要'),t('Plain text; dedicated comment table explored','纯文本；探索专用评论表'),'chosen')+'</div><div class="diagram-branch"><span>'+t('V2 · retained vision','V2 · 保留的愿景')+'</span>'+node(t('Rich insight review','更丰富的洞察复核'),t('Context selection, editing and persistence','上下文选择、编辑与保留'))+'</div></div>';
-    caption=t('AIPOM Frontrunner POD · Insights as Commenting. Customer needs informed the concept; internal review clarified the first build.','AIPOM Frontrunner POD · Insights as Commenting。客户需求启发概念，内部评审厘清首版范围。');
+      node(t('Customer problem','客户问题'),t('Review explanations without losing data context','复核解释，同时保留数据上下文')),
+      node(t('Product requirements','产品要求'),t('Inspect sources · review before posting','来源可核验 · 写入前复核')),
+      node(t('First scope','首版取舍'),t('V1 Conversation + summaries; richer review in V2','V1 对话与摘要；V2 丰富复核'))
+    ]);
+    caption=t('Customer discussions shaped the concept. Cross-functional review clarified the feasible first scope.','客户讨论启发概念，跨职能评审厘清可行的首版范围。');
   }else if(key==='etp'){
     title=t('From a price decision to a physical handoff','从价格决策到物理交接');
     body='<div class="diagram-band"><span class="diagram-band-label">'+t('Earn the Price · PoC','Earn the Price · 概念验证')+'</span>'+flow([

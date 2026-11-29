@@ -38,7 +38,9 @@ const CASES_ZH = {
         "label": "FieldFrame · Joule Work 交互原型",
         "href": "etp-fieldframe-joule-work/index.html"
       }
-    ]
+    ],
+    "takeaway": "价格策略需要可核验的证据，也需要通向经营决策的清晰路径。",
+    "takeawayNote": "先比较策略，再探索与 SAP 业务任务及物理执行的衔接。"
   },
   "insight": {
     "title": "InsightLoop",
@@ -47,23 +49,23 @@ const CASES_ZH = {
     "lead": "将客户讨论转化为企业规划场景中的 AI 产品方向。",
     "role": "客户发现、研究引导与产品问题定义",
     "scope": "AIPOM Frontrunner POD · Insights as Commenting · SAP Analytics Cloud",
-    "stage": "两次客户讨论；内部原型评审",
+    "stage": "客户讨论；内部原型评审",
     "sections": [
       [
-        "客户问题",
-        "<p>规划人员需要评论与精确的数据上下文保持连接。Roche 的讨论强调：复核与纠正生成洞察、选择保留哪些内容，并保留与源数据的关联。</p>"
+        "客户要完成什么工作？",
+        "<p>规划复核时，审核人员看到一项差异，需要阅读不同地区与层级的解释，再整理为上层级评论。指标、期间和范围要随着解释保留下来。</p><p>如果 AI 只是把评论压缩得更短，用户仍需反复寻找来源并修正遗漏，核验成本可能抵消阅读收益。这是需要优先验证的产品价值风险。</p>"
       ],
       [
-        "我的客户共创贡献",
-        "<p>在 AIPOM Frontrunner POD 中，我参与制定被采纳的议程：痛点发现 → 愿景探讨 → 原型反馈 → 优先级。我参加两次客户讨论，将发现转化为可点击的复核概念与范围决策。</p>"
+        "三个关键产品决策",
+        "<ol class=\"product-decisions\"><li><span class=\"decision-number\">01</span><div><h4>来源为什么要保留？</h4><p class=\"decision-basis\">Roche 的讨论强调源数据关联与洞察复核。</p><p>用户要检查的不只是摘要文字，还包括指标、期间、层级和支撑评论。将这些上下文保留在核验路径中，减少重新查找和重建解释的负担。</p></div></li><li><span class=\"decision-number\">02</span><div><h4>写入为什么需要人复核？</h4><p class=\"decision-basis\">生成解释与业务评论承担不同责任。</p><p>概念允许编辑、拒绝或批准洞察，再确认内容与写回目标。生成一段解释，不应直接变成团队随后依赖的评论记录。</p></div></li><li><span class=\"decision-number\">03</span><div><h4>V1 为什么收敛到 Conversation？</h4><p class=\"decision-basis\">内部评审明确了平台约束。</p><p>先在可用界面中聚焦评论检索与纯文本摘要，验证核心复核流程。更丰富的上下文选择、编辑与保留作为 V2 方向，不让完整交互成为开始学习的前提。</p></div></li></ol>"
       ],
       [
-        "设计决策",
-        "<p>概念支持规划人员选择单元格或范围，复核生成洞察，编辑或批准，并选择哪些内容写成评论。PM、工程、架构与 UX 进行了内部评审。平台约束让 V1 聚焦 Conversation 与纯文本摘要，丰富的复核交互保留为 V2 方向。</p>"
+        "我如何推动产品方向？",
+        "<p>在 AIPOM Frontrunner POD 中，我参与制定被采纳的客户共创议程：痛点发现 → 愿景探讨 → 原型反馈 → 优先级。先理解客户要完成的工作，再请他们反馈方案。</p><p>我参与客户讨论，将需求转化为可点击的复核概念，并带入 PM、工程、架构与 UX 的范围讨论，让客户学习与可行性判断共同影响产品方向。</p>"
       ],
       [
-        "下一步客户学习问题",
-        "<p>辅助分析能否在保持准确性与可追溯性的同时，降低阅读、核验与纠错的总投入？Frontrunner 实践将这个问题转化为实验、研究计划与规格草稿。</p>"
+        "下一步：验证是否真的值得用",
+        "<p>比较同等分析任务中的手动复核与 AI 辅助，将阅读、核验和修正一并计入。</p><div class=\"validation-signals\"><div><span>价值</span><p>总投入是否降低？用户下一次是否再次选择辅助分析？</p></div><div><span>质量</span><p>最终解释是否保留指标、期间、层级和重要例外？</p></div><div><span>控制</span><p>能否追溯、纠正，并理解写回目标？</p></div></div><p>如果核验成本抵消收益，先改善核验路径，再扩大范围。Frontrunner 实践已围绕这一学习目标形成实验、研究计划与规格草稿。</p>"
       ]
     ],
     "links": [
@@ -71,7 +73,9 @@ const CASES_ZH = {
         "label": "打开 InsightLoop 原型",
         "href": "insightloop/conversations.html"
       }
-    ]
+    ],
+    "takeaway": "AI 摘要的价值，取决于它能否减少阅读、核验和修正的总投入。",
+    "takeawayNote": "我的产品判断：让来源可核验、写入可控制，再验证是否值得持续使用。"
   },
   "j4c": {
     "title": "Joule for Consultants",
@@ -81,6 +85,8 @@ const CASES_ZH = {
     "role": "UX Fellow · 主要设计师与客户验证协作者",
     "scope": "SAP 内部孵化创新产品团队",
     "stage": "六周体验改版；成功支持 TechEd Preview",
+    "takeaway": "AI 产品的新体验，需要经得起咨询顾问真实工作流程的检验。",
+    "takeawayNote": "与面向客户的 PM 合作验证新体验，让客户反馈推动下一轮迭代。",
     "sections": [
       [
         "拥有市场表现的 AI 创新",
@@ -135,7 +141,9 @@ const CASES_ZH = {
         "label": "FieldFrame · Joule Work 交互原型",
         "href": "etp-fieldframe-joule-work/index.html"
       }
-    ]
+    ],
+    "takeaway": "物理交接的确认，需要建立在对象身份已核验的基础上。",
+    "takeawayNote": "语音表达意图，指认锁定对象，独立核验决定是否记录接收。"
   },
   "datareel": {
     "title": "DataReel",
@@ -145,6 +153,8 @@ const CASES_ZH = {
     "role": "场景与交互设计 · 团队协作",
     "scope": "2 人团队原始概念 · 独立 DataReel 交互原型延伸",
     "stage": "概念演示",
+    "takeaway": "数据故事应当帮助提出下一步问题，并形成可验证的决策。",
+    "takeawayNote": "带着四月收入问题，走进门店调查、旅程推演和经复核的试验简报。",
     "sections": [
       [
         "业务问题，从收入故事开始",

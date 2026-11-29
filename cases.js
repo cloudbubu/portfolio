@@ -38,7 +38,9 @@ const CASES = {
         "label": "FieldFrame · Joule Work interaction prototype",
         "href": "etp-fieldframe-joule-work/index.html"
       }
-    ]
+    ],
+    "takeaway": "A price strategy needs inspectable evidence and a clear path to an operating decision.",
+    "takeawayNote": "Compare strategies before extending the concept into SAP tasks and physical execution."
   },
   "insight": {
     "title": "InsightLoop",
@@ -47,23 +49,23 @@ const CASES = {
     "lead": "Turning customer conversations into an AI product direction for enterprise planning.",
     "role": "Customer discovery, facilitation & product framing",
     "scope": "AIPOM Frontrunner POD · Insights as Commenting · SAP Analytics Cloud",
-    "stage": "Two customer discussions; internal prototype review",
+    "stage": "Customer discussions; internal prototype review",
     "sections": [
       [
-        "The customer problem",
-        "<p>Planners need comments to stay connected to precise data context. Roche’s discussion highlighted the need to review and correct generated insights, choose what to keep, and preserve the link to source data.</p>"
+        "What work does the customer need to complete?",
+        "<p>During a planning review, a reviewer sees a variance, reads explanations across regions and hierarchy levels, then prepares a higher-level comment. The measure, period and scope need to travel with the explanation.</p><p>If AI only makes comments shorter while people still hunt for sources and correct omissions, verification can cancel out the reading benefit. This is the product-value risk to test first.</p>"
       ],
       [
-        "My contribution to co-innovation",
-        "<p>Within the AIPOM Frontrunner POD, I helped shape an adopted agenda: pain discovery → vision probing → prototype reactions → prioritization. I participated in two customer discussions and translated findings into a clickable review concept and scope decisions.</p>"
+        "Three product decisions",
+        "<ol class=\"product-decisions\"><li><span class=\"decision-number\">01</span><div><h4>Why preserve the source?</h4><p class=\"decision-basis\">Roche’s discussion emphasized source-data links and insight review.</p><p>Reviewers check the measure, period, hierarchy and supporting comments, as well as the summary. Keep that context in the verification path to reduce the work of finding and reconstructing an explanation.</p></div></li><li><span class=\"decision-number\">02</span><div><h4>Why review before posting?</h4><p class=\"decision-basis\">A generated explanation and a business comment carry different responsibilities.</p><p>The concept lets reviewers edit, reject or approve an insight, then confirm its content and destination. Generating an explanation should not automatically turn it into a record the team relies on.</p></div></li><li><span class=\"decision-number\">03</span><div><h4>Why start with Conversation?</h4><p class=\"decision-basis\">Internal review clarified platform constraints.</p><p>Focus first on comment retrieval and plain-text summaries within the available surface, and test the core review workflow. Keep richer context selection, editing and persistence as V2 directions, without making the full interaction a prerequisite for learning.</p></div></li></ol>"
       ],
       [
-        "The design decision",
-        "<p>The concept lets a planner select a cell or range, review generated insights, edit or approve them, and choose what becomes a comment. PM, Engineering, Architecture and UX reviewed it internally. Platform constraints moved V1 toward Conversation and plain-text summaries; richer review remained a V2 direction.</p>"
+        "How I helped shape the product direction",
+        "<p>Within the AIPOM Frontrunner POD, I helped shape the adopted co-innovation agenda: pain discovery → vision probing → prototype reactions → prioritization. Start with the work customers need to complete, then ask them to respond to a solution.</p><p>I participated in customer discussions, translated needs into a clickable review concept and brought it into scope discussions with PM, Engineering, Architecture and UX. This connected customer learning with feasibility while the direction was forming.</p>"
       ],
       [
-        "The next customer-learning question",
-        "<p>Does assisted analysis reduce total reading, checking and correction effort while preserving accuracy and traceability? The Frontrunner practice turned this question into an experiment, research plan and draft specification.</p>"
+        "Next: test whether it earns continued use",
+        "<p>Compare equivalent analysis tasks with manual review and AI assistance. Include reading, source checks and corrections in total effort.</p><div class=\"validation-signals\"><div><span>Value</span><p>Does total effort fall? Do users choose assistance again?</p></div><div><span>Quality</span><p>Are the measure, period, hierarchy and important exceptions retained?</p></div><div><span>Control</span><p>Can reviewers trace, correct and understand the write-back target?</p></div></div><p>If verification consumes the benefit, improve the checking path before expanding scope. The Frontrunner practice developed an experiment, research plan and draft specification for this next learning step.</p>"
       ]
     ],
     "links": [
@@ -71,7 +73,9 @@ const CASES = {
         "label": "Open InsightLoop prototype",
         "href": "insightloop/conversations.html"
       }
-    ]
+    ],
+    "takeaway": "AI summaries earn their place when they reduce the total effort of reading, checking and correcting.",
+    "takeawayNote": "My product judgment: make sources inspectable and posting controllable, then test whether people choose to keep using it."
   },
   "j4c": {
     "title": "Joule for Consultants",
@@ -81,6 +85,8 @@ const CASES = {
     "role": "UX Fellow · primary designer & customer-validation collaborator",
     "scope": "SAP internally incubated innovation product team",
     "stage": "Six-week revamp; successful TechEd Preview",
+    "takeaway": "A revamped AI experience must work across the consultant’s actual workflow.",
+    "takeawayNote": "Validate the new experience with customers and a customer-facing PM, then use their feedback to guide iteration.",
     "sections": [
       [
         "AI innovation with market traction",
@@ -135,7 +141,9 @@ const CASES = {
         "label": "FieldFrame · Joule Work interaction prototype",
         "href": "etp-fieldframe-joule-work/index.html"
       }
-    ]
+    ],
+    "takeaway": "A physical handoff needs verified identity before confirmation.",
+    "takeawayNote": "Voice expresses intent; pointing anchors the object; independent checks govern the receipt."
   },
   "datareel": {
     "title": "DataReel",
@@ -145,6 +153,8 @@ const CASES = {
     "role": "Scenario & interaction design · team collaboration",
     "scope": "Original 2-person concept · standalone DataReel interaction extension",
     "stage": "Concept demonstration",
+    "takeaway": "A data story should lead to a better next question and a testable decision.",
+    "takeawayNote": "Carry the April revenue question through store discovery, journey rehearsal and a reviewed test brief.",
     "sections": [
       [
         "The business question starts in the revenue story",
