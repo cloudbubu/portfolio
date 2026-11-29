@@ -1,4 +1,8 @@
 const PORTFOLIO_ZH = {
+  "Start with real tasks, constraints and unmet needs.": "明确真实任务、限制和关键需求。",
+  "Use a prototype to make requirements and trade-offs concrete.": "用原型把需求与取舍变得具体、可讨论。",
+  "Test the value before deciding what to build next.": "先验证价值，再决定下一步做什么。",
+
   "Music:": "配乐：",
   "by Scott Buckley,": "作者 Scott Buckley，",
   ". Edited and mixed under narration.": "。截取配乐并为旁白混音。",

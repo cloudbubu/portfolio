@@ -34,3 +34,9 @@
 .credential-link,.development-row .text-link{font-size:16px;color:#2142be;text-decoration:underline;text-underline-offset:4px}
 
 .early-event{color:#2142be;font-weight:500}
+
+/* Keep subsection introductions directly below their headings */
+.about-subheading{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.about-subheading>p{margin:0;max-width:780px;font-size:16px;line-height:1.65;align-self:start;text-align:left}
+.about-subheading.archive-heading{grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.about-subheading.archive-heading>p{margin:0;max-width:780px;font-size:16px;line-height:1.65;align-self:start;text-align:left}
