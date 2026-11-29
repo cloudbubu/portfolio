@@ -370,5 +370,13 @@ const PORTFOLIO_ZH = {
   "UX and project lead in a five-person co-innovation team. Second Runner-Up at The Great Developer 2026. The PoC connects brand evidence, strategy comparison and a reviewable business decision.": "五人共创团队中的 UX 与项目协调负责人。团队获得 The Great Developer 2026 季军。概念验证连接品牌证据、策略比较与可复核的商业决策。",
   "Strategy comparison": "策略比较",
   "Independent exploration": "独立探索",
-  "An independently explored extension concept: translate commercial strategy into field operations through an apparel replenishment scenario for Bosideng | Snowflying.": "当前独立探索的延伸方案：以 Bosideng | Snowflying 的服装补货场景，探索商业策略如何转化为可执行的现场作业。"
+  "An independently explored extension concept: translate commercial strategy into field operations through an apparel replenishment scenario for Bosideng | Snowflying.": "当前独立探索的延伸方案：以 Bosideng | Snowflying 的服装补货场景，探索商业策略如何转化为可执行的现场作业。",
+  "A cohesive product experience, shaped in six weeks.": "六周，建立统一的产品体验。",
+  "An internally incubated SAP AI product with strong first-year revenue traction. I shaped a new application shell and priority journeys for TechEd 2026, partnering with a customer-facing PM to validate design hypotheses and iterate.": "一个在首年取得强劲营收表现的 SAP 内部孵化 AI 产品。我围绕新应用 shell 与 TechEd 2026 重点旅程推进设计，并与面向客户的 PM 合作验证设计假设、迭代体验。",
+  "A product experience.": "独立的产品体验。",
+  "A coherent workflow.": "连贯的工作流程。",
+  "Discover capabilities": "发现产品能力",
+  "Follow priority journeys": "沿重点旅程完成任务",
+  "Keep workflows consistent": "保持统一的工作体验",
+  "Six weeks · TechEd 2026 Preview": "六周 · TechEd 2026 Preview"
 };

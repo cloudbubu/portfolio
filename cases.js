@@ -69,24 +69,28 @@ const CASES = {
     "title": "Joule for Consultants",
     "category": "Commercial enterprise AI",
     "status": "Customer validation + iteration",
-    "lead": "Partnering with a customer-facing PM to validate a revamped experience for an AI product with real market traction.",
+    "lead": "Establish a distinct, cohesive product experience beyond the existing Joule shell, and refine it through customer validation of design hypotheses.",
     "role": "UX Fellow · primary designer & customer-validation collaborator",
-    "scope": "SAP internally incubated innovation product team",
-    "stage": "Six-week revamp; successful TechEd Preview",
-    "takeaway": "A revamped AI experience must work across the consultant’s actual workflow.",
-    "takeawayNote": "Validate the new experience with customers and a customer-facing PM, then use their feedback to guide iteration.",
+    "scope": "SAP internally incubated product · new application shell, IA & interaction model",
+    "stage": "Six-week experience revamp · TechEd 2026 Preview · hypothesis validation & iteration",
+    "takeaway": "A distinct product experience needs discoverable capabilities and coherent workflows.",
+    "takeawayNote": "Frame design hypotheses around priority journeys, test them with customers and iterate; increased adoption and usage are product goals.",
     "sections": [
       [
-        "AI innovation with market traction",
-        "<p>Joule for Consultants combines SAP knowledge, customer institutional knowledge and landscape context to support consulting work. I joined its startup-style, internally incubated product team through a SAP UX fellowship. The product achieved strong first-year revenue traction.</p>"
+        "Business context: establish a product experience",
+        "<p>Joule for Consultants operated within the existing Joule shell, limiting its ability to establish a distinct, cohesive product identity. Supporting the TechEd 2026 demonstration required a new application shell and experience backend service built from scratch.</p><p>The internally incubated SAP AI product already had strong first-year revenue traction. The new experience aimed to make capabilities easier for consultants to discover and use, while reducing fragmented interactions that interrupt their work.</p>"
       ],
       [
-        "My contribution: build, then learn with customers",
-        "<p>As primary designer, I partnered with PM and Engineering on a New Experience UI revamp in approximately six weeks. Together with a customer-facing PM, I worked with customers to validate the experience. The revamp supported a successful TechEd Preview; feedback informs continued iteration.</p>"
+        "My contribution: shape priority journeys in six weeks",
+        "<p>As UX Fellow and primary designer, I partnered with PM and Engineering on the New Experience UI revamp in approximately six weeks. I shaped priority journeys around the new application shell, modernized information architecture and harmonized interaction model, supporting the TechEd Preview.</p><p>The design addressed more than a new visual identity: how consultants discover capabilities, understand entry points and move through priority tasks within a coherent experience.</p>"
       ],
       [
-        "One concrete UX question",
-        "<p>When consultants move from Expert A to B and back, can they understand each Expert’s scope and preserve working context? This question connects interface decisions with a real consulting workflow. Product revenue is a team-level outcome; my contribution is the design and customer-learning cycle.</p>"
+        "Delivery requirements and scope",
+        "<p>The requirements included a new application shell; an experience backend service for API forwarding and proxying to the existing backend; end-to-end DEV integration; functional priority TechEd journeys; and reviewed, documented feature parity for the demonstration. Existing workflows also needed protection against disruption and side effects.</p><p>My contribution covered experience design and design-hypothesis validation. Backend services, API proxying and environment integration belonged to engineering scope.</p>"
+      ],
+      [
+        "Customer validation: test hypotheses, then iterate",
+        "<p>I partnered with a customer-facing PM to further validate design hypotheses with customers and refine the experience. The core questions were whether consultants could discover relevant capabilities, understand the new information architecture and follow priority journeys without fragmented interactions interrupting their work.</p><p>Customer feedback helped refine design decisions around discoverability and workflow continuity, with adoption and usage as the longer-term product goals.</p>"
       ]
     ]
   },

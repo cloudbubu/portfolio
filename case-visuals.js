@@ -21,13 +21,13 @@ function caseVisual(key, zh){
     ]);
     caption=t('The team PoC connects diagnosis, strategy comparison, scenario review and save.','团队概念验证连接诊断、策略比较、场景复核与保存。');
   }else if(key==='j4c'){
-    title=t('Six weeks to a tangible customer conversation','六周，让新体验进入客户讨论');
+    title=t('A cohesive experience, refined through customer learning','以客户学习迭代统一体验');
     body=flow([
-      node(t('Revamp the experience','体验改版'),t('PM + UX + Engineering · six weeks','PM + UX + 工程 · 六周')),
-      node(t('Validate with customers','与客户验证'),t('Partner with customer-facing PM','与面向客户的 PM 协作'),'chosen'),
-      node(t('Iterate the product','迭代产品'),t('Feedback informs release work','反馈推动后续发布工作'))
-    ])+'<div class="diagram-loop">↶ '+t('Customer learning feeds the next design decision','客户学习回到下一轮设计决策')+'</div><div class="diagram-edge"><strong>'+t('The UX question','UX 核心问题')+'</strong><span>'+t('Expert A → Expert B → back to A: can the consultant retain context?','Expert A → Expert B → 返回 A：咨询顾问能否保留工作上下文？')+'</span></div>';
-    caption=t('An internally incubated AI product with strong first-year commercial traction. My story is the design and customer-learning loop.','内部孵化、首年商业表现强劲的 AI 产品。我的主线是设计与客户学习循环。');
+      node(t('Existing Joule shell','现有 Joule shell'),t('Limited product identity','产品独立身份受限')),
+      node(t('New application shell','新应用 shell'),t('Discoverable capabilities + harmonized IA','能力可发现、信息架构统一'),'chosen'),
+      node(t('Priority TechEd journeys','TechEd 重点旅程'),t('Coherent interaction + workflow continuity','连贯交互、持续工作'))
+    ])+'<div class="diagram-loop">↶ '+t('Design hypotheses → customer validation with PM → iterate the experience','设计假设 → 与 PM 合作客户验证 → 迭代体验')+'</div><div class="diagram-edge"><strong>'+t('Engineering delivery requirements','工程交付需求')+'</strong><span>'+t('Frontend ↔ new forwarding / proxy service ↔ existing backend; DEV integration and demo feature parity','前端 ↔ 新转发／代理服务 ↔ 现有后端；DEV 集成与演示功能对等性')+'</span></div>';
+    caption=t('Six-week experience revamp for TechEd 2026. My contribution: design and customer validation of hypotheses; adoption and usage growth are product goals.','面向 TechEd 2026 的六周体验改版。我的贡献：体验设计与客户设计假设验证；采纳率和使用增长是产品目标。');
   }else if(key==='field'){
     title=t('One task, from conversation to verified receipt','同一任务，从对话到核验接收');
     body=flow([
