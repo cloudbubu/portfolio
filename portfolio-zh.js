@@ -366,5 +366,9 @@ const PORTFOLIO_ZH = {
   "Illustrative story, not an observed customer incident. Identity checks and human receipt remain essential; a tote image cannot verify its contents.": "演示故事，尚非客户现场事件。身份核验与人工接收仍不可少，料箱图像无法验证箱内物品。",
   "A revenue dip starts an investigation. Compare explanations, challenge the agent with field evidence, approve a test and review its outcome. A personal agent keeps corrections and learning connected; video is one way to tell the story.": "收入回落开启调查：比较解释，用现场证据质疑 agent，批准实验并复核结果。个人 agent 让纠正与学习持续关联；视频是讲述这条证据线索的一种形式。",
   "From business signals": "从经营信号",
-  "to field learning.": "走向现场学习。"
+  "to field learning.": "走向现场学习。",
+  "UX and project lead in a five-person co-innovation team. Second Runner-Up at The Great Developer 2026. The PoC connects brand evidence, strategy comparison and a reviewable business decision.": "五人共创团队中的 UX 与项目协调负责人。团队获得 The Great Developer 2026 季军。概念验证连接品牌证据、策略比较与可复核的商业决策。",
+  "Strategy comparison": "策略比较",
+  "Independent exploration": "独立探索",
+  "An independently explored extension concept: translate commercial strategy into field operations through an apparel replenishment scenario for Bosideng | Snowflying.": "当前独立探索的延伸方案：以 Bosideng | Snowflying 的服装补货场景，探索商业策略如何转化为可执行的现场作业。"
 };

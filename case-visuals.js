@@ -13,19 +13,13 @@ function caseVisual(key, zh){
     ]);
     caption=t('Customer discussions shaped the concept. Cross-functional review clarified the feasible first scope.','客户讨论启发概念，跨职能评审厘清可行的首版范围。');
   }else if(key==='etp'){
-    title=t('From a price decision to a physical handoff','从价格决策到物理交接');
-    body='<div class="diagram-band"><span class="diagram-band-label">'+t('Earn the Price · PoC','Earn the Price · 概念验证')+'</span>'+flow([
+    title=t('From brand evidence to a reviewable strategy','从品牌证据，到可复核的策略');
+    body=flow([
       node(t('Brand evidence','品牌证据'),t('Sources + assumptions','来源与假设')),
       node(t('Compare strategies','比较策略'),t('Reduce / strengthen / test','降低投入／强化价值／试验')),
       node(t('Review & save','复核与保存'),t('People decide; evidence stays linked','人作决策，证据随之保留'),'chosen')
-    ])+'</div><div class="diagram-band extension"><span class="diagram-band-label">'+t('Proposed extension · SAP suite + Physical AI','延伸提案 · SAP 产品组合与 Physical AI')+'</span>'+flow([
-      node('SAP',t('ERP / EWM task','ERP / EWM 任务')),
-      node(t('Capability match','能力匹配'),t('Load + area + service','载重、区域与服务')),
-      node(t('Orchestration','上层编排'),t('Authorized handoff','授权交接')),
-      node('Fleet',t('Robot dispatch','机器人调度')),
-      node(t('SAP receipt','SAP 回执'),t('Verified result + task ID','核验结果与任务 ID'),'chosen')
-    ])+'<div class="diagram-edge"><strong>'+t('Joule Work: Conversation → Space','Joule Work：Conversation → Space')+'</strong><span>'+t('People review intent, progress and exceptions. Edge AI keeps raw observations on site.','人在共享空间复核业务意图、进度与异常；边缘 AI 将原始观察留在现场。')+'</span></div></div>';
-    caption=t('SAC informs the commercial scenario. ERP / EWM owns the business task; Fleet owns robot scheduling. The extension is a roadmap beyond the original PoC.','SAC 支持商业场景，ERP / EWM 拥有业务任务，Fleet 负责机器人调度。延伸是原概念验证之后的路线图。');
+    ]);
+    caption=t('The team PoC connects diagnosis, strategy comparison, scenario review and save.','团队概念验证连接诊断、策略比较、场景复核与保存。');
   }else if(key==='j4c'){
     title=t('Six weeks to a tangible customer conversation','六周，让新体验进入客户讨论');
     body=flow([

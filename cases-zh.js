@@ -3,10 +3,10 @@ const CASES_ZH = {
     "title": "Earn the Price",
     "category": "企业 AI",
     "status": "团队概念验证",
-    "lead": "让品牌证据成为可复核的商业决策，并探索它如何抵达现场。",
+    "lead": "让品牌证据成为可复核的商业策略决策。",
     "role": "UX / 项目协调负责人",
     "scope": "五人创新团队",
-    "stage": "获奖概念验证；执行可行性延伸提案",
+    "stage": "获奖团队概念验证",
     "sections": [
       [
         "机会与我的职责",
@@ -17,30 +17,18 @@ const CASES_ZH = {
         "<p>我贡献了交互原型、结构化品牌研究、语义资源与产品交接。流程连接诊断、策略比较、场景复核与保存。工程同事负责后端工具、计算与运行时，PM 负责业务与客户问题定义。</p>"
       ],
       [
-        "FieldFrame：从策略到核验结果",
-        "<p>FieldFrame 将服装价值策略延伸到补货执行：围绕 Bosideng | Snowflying 的羽绒服与冲锋衣，明确 SKU、库存、搬运能力与截止时间。视频从 Joule Work 发起业务任务，经过仓库复核、第三方 Fleet 搬运、人工核验，最后将已核实的结果写回原任务。这是概念场景，尚未连接真实 SAP 系统或机器人。</p>"
-      ],
-      [
-        "本地智能与可复用合同",
-        "<p>边缘 AI 可辅助语音与视觉核验，让原始观察留在现场。复用任务合同与适配器，再逐站验证硬件、延迟、允许回传的字段与恢复行为。与现有流程比较总核验投入与每次正确搬运的成本。</p><p><a class=\"text-link\" href=\"fieldframe/index.html\">了解 FieldFrame</a></p>"
+        "验证下一步产品价值",
+        "<p>下一步应比较审核人员能否追溯证据、识别场景假设，并解释为什么选择某项策略。原型把诊断、策略比较与保存连接起来，为商业判断提供可复核的依据。</p>"
       ]
     ],
     "links": [
       {
         "label": "打开 ETP 初选原型",
         "href": "https://www.figma.com/make/vcmkSNEPO3kGpkZnRJrGIb/TGD26-EarnThePrice?fullscreen=1&t=y1E4E3wDT0QisRcO-1&code-node-id=0-6"
-      },
-      {
-        "label": "FieldFrame · 项目与概念视频",
-        "href": "fieldframe/index.html"
-      },
-      {
-        "label": "FieldFrame · Joule Work 交互原型",
-        "href": "etp-fieldframe-joule-work/index.html"
       }
     ],
     "takeaway": "价格策略需要可核验的证据，也需要通向经营决策的清晰路径。",
-    "takeawayNote": "先比较策略，再探索与 SAP 业务任务及物理执行的衔接。"
+    "takeawayNote": "比较策略、核查来源与假设，再保存团队能够解释的决策。"
   },
   "insight": {
     "title": "InsightLoop",
@@ -106,10 +94,10 @@ const CASES_ZH = {
     "title": "FieldFrame",
     "category": "多模态企业用例",
     "status": "交互概念与脚本原型",
-    "lead": "让同一个业务目标贯穿 Joule Work、现场交接和核验结果写回。",
+    "lead": "当前独立探索的延伸方案：让商业策略转化为可复核的现场作业，并将核验结果带回原业务任务。",
     "role": "用例定义、交互设计与原型",
-    "scope": "Earn the Price 延伸 · Joule Work 与现场作业",
-    "stage": "概念视频与交互原型",
+    "scope": "独立探索的延伸方案 · Joule Work 与现场作业",
+    "stage": "当前独立探索 · 概念视频与交互原型",
     "sections": [
       [
         "业务目标先于机器人动作",
@@ -130,6 +118,10 @@ const CASES_ZH = {
       [
         "下一步验证",
         "<p>比较现有扫码作业流程与这一概念在误确认、人工核查时间、主管打断和断连恢复上的表现。所有数量、审批、Fleet 事件与写回均为演示状态，尚未开展真实设备或客户作业验证。</p>"
+      ],
+      [
+        "本地智能与可复用接口",
+        "<p>边缘 AI 可辅助语音与视觉核验，让原始观察留在现场。复用任务合同与适配器，再逐站验证硬件、延迟、允许回传的字段与恢复行为。与现有流程比较总核验投入与每次正确搬运的成本。</p>"
       ]
     ],
     "links": [

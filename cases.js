@@ -3,10 +3,10 @@ const CASES = {
     "title": "Earn the Price",
     "category": "Enterprise AI",
     "status": "Team proof of concept",
-    "lead": "Designing a reviewable path from brand evidence to an operating decision.",
+    "lead": "Turn brand evidence into a reviewable commercial strategy decision.",
     "role": "UX / Project lead",
     "scope": "Five-person innovation team",
-    "stage": "Award-winning PoC; execution-readiness concept",
+    "stage": "Award-winning team proof of concept",
     "sections": [
       [
         "The opportunity and my role",
@@ -17,30 +17,18 @@ const CASES = {
         "<p>I contributed the interaction prototype, structured brand research, semantic resources and product handoff. The workflow connects diagnosis, strategy comparison, scenario review and save. Engineering collaborators owned backend tools, calculations and runtime; the PM owned business and customer framing.</p>"
       ],
       [
-        "FieldFrame: from strategy to verified results",
-        "<p>FieldFrame extends apparel value strategy into replenishment execution for Bosideng | Snowflying down jackets and shell jackets. The film carries SKU, stock, handling capacity and cutoff context from Joule Work into warehouse review, third-party Fleet transport and human verification, then returns the result to the same business task. This is a concept scenario with no live SAP system or robot connection.</p>"
-      ],
-      [
-        "Local intelligence, reusable contracts",
-        "<p>Edge AI could support speech and visual checks while raw observations stay on site. Reuse task contracts and adapters, then revalidate hardware, latency, permitted result fields and recovery at each site. Measure total checking effort and cost per correct transfer against the current workflow.</p><p><a class=\"text-link\" href=\"fieldframe/index.html\">Explore FieldFrame</a></p>"
+        "Validate the next product value",
+        "<p>The next test should compare whether reviewers can trace evidence, recognize scenario assumptions and explain why they selected a strategy. The prototype connects diagnosis, comparison and save to make the commercial judgment reviewable.</p>"
       ]
     ],
     "links": [
       {
         "label": "Open initial-round prototype",
         "href": "https://www.figma.com/make/vcmkSNEPO3kGpkZnRJrGIb/TGD26-EarnThePrice?fullscreen=1&t=y1E4E3wDT0QisRcO-1&code-node-id=0-6"
-      },
-      {
-        "label": "FieldFrame · case and concept film",
-        "href": "fieldframe/index.html"
-      },
-      {
-        "label": "FieldFrame · Joule Work interaction prototype",
-        "href": "etp-fieldframe-joule-work/index.html"
       }
     ],
     "takeaway": "A price strategy needs inspectable evidence and a clear path to an operating decision.",
-    "takeawayNote": "Compare strategies before extending the concept into SAP tasks and physical execution."
+    "takeawayNote": "Compare strategies, inspect sources and assumptions, then save a decision the team can explain."
   },
   "insight": {
     "title": "InsightLoop",
@@ -106,10 +94,10 @@ const CASES = {
     "title": "FieldFrame",
     "category": "Multimodal enterprise use case",
     "status": "Interaction concept + scripted prototype",
-    "lead": "Carry the same business goal through Joule Work, a physical handoff and a verified result.",
+    "lead": "An independently explored extension concept: translate commercial strategy into reviewable field operations and return verified results to the original business task.",
     "role": "Use-case framing, interaction design & prototype",
-    "scope": "Earn the Price extension · Joule Work and physical operations",
-    "stage": "Concept film + interactive prototype",
+    "scope": "Independent extension concept · Joule Work and physical operations",
+    "stage": "Current independent exploration · concept film + interaction prototype",
     "sections": [
       [
         "The business goal precedes the robot action",
@@ -130,6 +118,10 @@ const CASES = {
       [
         "What to validate next",
         "<p>Compare wrong confirmations, checking effort, supervisor interruptions and disconnection recovery with the current scan-and-task workflow. Quantities, approvals, Fleet events and write-back are illustrative. No real-device or customer workflow validation is claimed.</p>"
+      ],
+      [
+        "Local intelligence and reusable interfaces",
+        "<p>Edge AI could support speech and visual checks while raw observations stay on site. Reuse task contracts and adapters, then revalidate hardware, latency, permitted result fields and recovery at each site. Measure total checking effort and cost per correct transfer against the current workflow.</p>"
       ]
     ],
     "links": [
