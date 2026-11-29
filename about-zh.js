@@ -1,4 +1,8 @@
 const ABOUT_ZH = {
+  "AI Engineering Hands-on Session": "AI 工程实操工作坊",
+  "AI Golden Path, agent frameworks, knowledge graphs & ontology, AI evaluation, and agent development on Alicloud BTP.": "AI Golden Path、agent 框架、知识图谱与本体、AI 评估，以及 Alicloud BTP 上的 agent 开发。",
+  "Product discovery, Opportunity Canvas, learning plans, product metrics & Agile integration.": "产品发现、机会画布、学习计划、产品指标与敏捷流程融入。",
+
   "Résumé": "简历",
   "About me": "关于我",
   "Curiosity is a practice.": "好奇，是一种实践。",
