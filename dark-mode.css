@@ -1,0 +1,104 @@
+/* Innovation studio: charcoal surfaces, warm text, clear blue signals. */
+:root{color-scheme:dark;--ink:#f4f3ee;--muted:#b3bdcd;--blue:#91b6ff;--pale:#182233;--line:#334052;--radius:18px;--paper:#10151d}
+body.innovation-studio{background:#10151d;color:var(--ink);font-family:"Avenir Next","Segoe UI",Arial,sans-serif}
+.innovation-studio .header{background:#10151d;border-color:#334052;max-width:1320px;padding-top:28px;padding-bottom:28px}
+.innovation-studio main,.innovation-studio footer{max-width:1320px}
+.innovation-studio a,.innovation-studio button{color:var(--ink)}
+.innovation-studio .identity-mark{background:#263348;color:#f4f3ee}
+.innovation-studio .identity-mark span{color:#91b6ff}
+.innovation-studio nav{gap:24px;flex-wrap:wrap}
+.innovation-studio .version-link{color:#b3bdcd;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.innovation-studio .hero{padding:74px 0 84px;grid-template-columns:1.15fr 1fr;gap:68px;align-items:center}
+.innovation-studio .hero h1{font-size:clamp(45px,5.2vw,76px);line-height:1.08;letter-spacing:-.055em;font-weight:600;max-width:12ch}
+.innovation-studio .hero-description{font-size:19px;line-height:1.75;color:#bcc6d6;max-width:49ch;margin-top:28px}
+.innovation-studio .hero .intro{color:#91b6ff;font-size:16px;letter-spacing:0;text-transform:none}
+.innovation-studio .small-dot{background:#91b6ff}
+.innovation-studio .button.primary{background:#a4c3ff;color:#10151d;border:1px solid #a4c3ff;font-weight:600;box-shadow:none}
+.innovation-studio .hero-footnote{color:#a6b3c6}
+.innovation-studio .thesis-map{background:#192231;border:1px solid #3b4a60;box-shadow:none;min-height:0;padding:32px;border-radius:20px;transform:none}
+.thesis-map h2{font-size:33px;line-height:1.25;letter-spacing:-.03em;margin:26px 0}
+.innovation-studio .studio-top{color:#b3bdcd;font-size:14px}
+.innovation-studio .pill{background:#253550;border:1px solid #40567a;color:#b7ceff;font-size:13px}
+.thesis-row{display:grid;grid-template-columns:110px 1fr;gap:18px;border-top:1px solid #3b4a60;padding:18px 0}
+.thesis-row>span{color:#a4c3ff;font-size:15px;font-weight:600;padding-top:3px}
+.thesis-row p{color:#c5cedc;font-size:16px;line-height:1.65;margin:0}
+.innovation-studio .practice-strip{background:transparent;border-color:#334052;border-radius:0;padding:30px 0}
+.innovation-studio .practice-icon{background:#253550;color:#a4c3ff}
+.innovation-studio .practice-steps p{color:#b3bdcd}
+.innovation-studio .practice-title{color:#f4f3ee}
+.innovation-studio #work,.innovation-studio #lab,.innovation-studio #about{--chapter-color:#a4c3ff;--chapter-tint:transparent;--chapter-line:#3b4a60;padding-top:80px}
+.innovation-studio #lab{--chapter-color:#9edbd0}
+.innovation-studio #about{--chapter-color:#ccb9ef}
+.innovation-studio .section-number{display:none}
+.innovation-studio .section-marker{border:0!important;background:transparent!important;border-radius:0!important;padding:0!important;color:var(--chapter-color)!important;font-size:24px!important;margin-bottom:18px!important}
+.innovation-studio .section-heading h2,.innovation-studio .about-intro h2{font-size:clamp(34px,4.2vw,54px);font-weight:550;line-height:1.17;letter-spacing:-.04em}
+.innovation-studio .section-heading>p{color:#b3bdcd;max-width:38ch;font-size:17px;line-height:1.7}
+.innovation-studio .project{padding:48px 0;border-bottom:1px solid #334052;gap:64px;grid-template-columns:1fr 1fr;margin:0;align-items:start}
+.innovation-studio .project-copy{order:0;padding-top:12px}
+.innovation-studio .project-visual,.innovation-studio .field-feature figure{order:1}
+.innovation-studio .project-copy h3,.innovation-studio .datareel-feature-copy h3{font-size:36px;letter-spacing:-.035em;font-weight:600;margin:20px 0}
+.innovation-studio .project-thesis{font-size:25px;font-weight:500;line-height:1.4;color:#f4f3ee;max-width:26ch}
+.innovation-studio .project-copy>p:not(.project-thesis),.innovation-studio .datareel-feature-copy>p:not(.project-thesis){color:#b9c4d5;font-size:17px;line-height:1.75}
+.innovation-studio .project-meta{color:#91b6ff;font-size:14px;gap:12px}
+.innovation-studio .status{background:#1e2b40;border:1px solid #3e5576;color:#bfd3f9;font-size:13px;padding:5px 9px}
+.innovation-studio .project-tags span{background:transparent;border:1px solid #334052;color:#b3bdcd;font-weight:400;font-size:13px}
+.innovation-studio .case-link,.innovation-studio .text-link,.innovation-studio .credential-link,.innovation-studio .prototype-link{color:#a4c3ff;border-color:#a4c3ff;font-size:16px}
+.innovation-studio .visual-panel{background:#192333!important;border:1px solid #3b4a60!important;box-shadow:none!important;border-radius:18px!important;padding:32px!important}
+.innovation-studio .visual-panel h3{font-size:30px;font-weight:500;color:#f4f3ee;line-height:1.25}
+.innovation-studio .section-kicker{color:#a4c3ff;text-transform:none;letter-spacing:0}
+.innovation-studio .visual-workflow li{border-color:#3b4a60}
+.innovation-studio .visual-workflow h4{color:#f4f3ee;font-size:17px;font-weight:500}
+.innovation-studio .visual-workflow p,.innovation-studio .visual-panel-footer{color:#b9c4d5;font-size:15px}
+.innovation-studio .workflow-step{background:#283c59;color:#bbd3ff;border-color:#48658c}
+.innovation-studio .etp-mini{background:#111b29;border-color:#3b4a60;color:#c5cedc}
+.innovation-studio .mini-heading,.innovation-studio .subtle{color:#b3bdcd}
+.innovation-studio .strategy-options span{background:#223149;color:#c5cedc;border-color:#3b4a60}
+.innovation-studio .strategy-options .chosen{background:#294338;color:#bfe8d7;border-color:#507962}
+.innovation-studio .evidence-row{background:#1d302b;color:#c4dfd7}
+.innovation-studio .datareel-feature{padding:48px 0;gap:64px;border-bottom:1px solid #334052;margin-bottom:50px}
+.innovation-studio .datareel-feature-copy{order:0}
+.innovation-studio .datareel-direction{order:1;background:#192333;border:1px solid #3b4a60}
+.innovation-studio .result-preview{background:#111b29;border-color:#3b4a60}
+.innovation-studio .result-preview p,.innovation-studio .result-context,.innovation-studio .result-evidence{color:#b9c4d5;border-color:#3b4a60}
+.innovation-studio .result-next{background:#20342d;color:#e1eee8;border-color:#79ac95}
+.innovation-studio .result-next>span{color:#bfe8d7}
+.innovation-studio .team-credit{background:#253550;color:#bdd3f9;font-weight:400}
+.innovation-studio .about-copy p,.innovation-studio .about-subheading>p,.innovation-studio .about-closing{color:#b9c4d5}
+.innovation-studio .journey-strip article,.innovation-studio .credential-card,.innovation-studio .early-project,.innovation-studio .development-row article{background:#192333;border:1px solid #3b4a60;color:#f4f3ee;box-shadow:none}
+.innovation-studio .journey-strip article p,.innovation-studio .credential-card p,.innovation-studio .early-description,.innovation-studio .development-row article p{color:#bcc6d6}
+.innovation-studio .credential-kind,.innovation-studio .credential-issuer,.innovation-studio .early-organizer,.innovation-studio .early-event,.innovation-studio .early-city,.innovation-studio .development-label{color:#a4c3ff!important}
+.innovation-studio .credential-monogram,.innovation-studio .credential-emblem,.innovation-studio .journey-mark{background:#29394e;color:#d8e5ff}
+.innovation-studio .credential-pending,.innovation-studio .early-award{background:#29394e;color:#d2dff3}
+.innovation-studio .early-idea{color:#f4f3ee}
+.innovation-studio .early-projects{gap:16px}
+.innovation-studio .early-project{padding:24px}
+.innovation-studio footer{border-color:#334052;color:#b3bdcd;gap:20px;flex-wrap:wrap}
+.innovation-studio .language-toggle,.innovation-studio #close-case{background:#253550;color:#d8e5ff;border-color:#40567a}
+.innovation-studio dialog{background:#141d2a;color:#f4f3ee;border:1px solid #40516a;box-shadow:0 30px 100px #0008}
+.innovation-studio dialog::backdrop{background:#050b14cf;backdrop-filter:blur(8px)}
+.innovation-studio .dialog-toolbar{background:#141d2a;border-color:#334052;color:#b3bdcd}
+.innovation-studio .case-lead{color:#c5cedc}
+.innovation-studio .case-verdict{background:#23344f;border-color:#91b6ff}
+.innovation-studio .case-verdict>span,.innovation-studio .story-step{color:#a4c3ff}
+.innovation-studio .case-verdict p,.innovation-studio #case-content .case-section p{color:#bcc6d6}
+.innovation-studio #case-content .case-diagram{background:#192333;border-color:#3b4a60}
+.innovation-studio #case-content .diagram-node{background:#111b29;border-color:#425673}
+.innovation-studio #case-content .diagram-node.chosen{background:#14251f;border-color:#79ac95}
+.innovation-studio #case-content .diagram-node.blocked{background:#30251d;border-color:#b68b62}
+.innovation-studio #case-content .diagram-edge{background:#111b29;border-color:#425673;border-left-color:#91b6ff}
+.innovation-studio .diagram-node span,.innovation-studio .diagram-edge span,.innovation-studio .case-diagram figcaption,.innovation-studio .diagram-loop,.innovation-studio .diagram-branch>span{color:#bdcadd}
+.innovation-studio .diagram-arrow{color:#91b6ff}
+.innovation-studio #case-content .case-story .case-section,.innovation-studio .product-decisions li{border-color:#334052}
+.innovation-studio .case-facts{background:#192333;border-color:#3b4a60}
+.innovation-studio .case-facts p{color:#c5cedc}
+.innovation-studio .case-facts span{color:#a4c3ff}
+.innovation-studio .decision-number,.innovation-studio .product-decisions li:nth-child(2) .decision-number,.innovation-studio .product-decisions li:nth-child(3) .decision-number{background:#293e5b;color:#c8dcff}
+.innovation-studio .product-decisions .decision-basis{color:#a4c3ff!important}
+.innovation-studio .validation-signals>div{background:#192333}
+.innovation-studio .validation-signals span{color:#a4c3ff}
+.innovation-studio :focus-visible{outline:3px solid #b0ceff;outline-offset:5px}
+@media(max-width:900px){.innovation-studio nav{gap:15px}.innovation-studio .hero{gap:32px}.innovation-studio .project,.innovation-studio .datareel-feature{gap:32px}}
+@media(max-width:760px){.innovation-studio .header{padding-top:20px;padding-bottom:20px;gap:20px;align-items:flex-start}.innovation-studio nav{justify-content:flex-start;gap:14px}.innovation-studio .hero{grid-template-columns:1fr;padding:44px 0 50px;gap:35px}.innovation-studio .hero h1{font-size:48px;max-width:none}.innovation-studio .hero-description{font-size:17px}.innovation-studio .thesis-map{padding:24px}.thesis-map h2{font-size:29px}.thesis-row{grid-template-columns:82px 1fr;gap:12px}.innovation-studio #work,.innovation-studio #lab,.innovation-studio #about{padding-top:55px}.innovation-studio .project,.innovation-studio .datareel-feature{grid-template-columns:1fr;gap:28px;padding:34px 0}.innovation-studio .project-copy h3,.innovation-studio .datareel-feature-copy h3{font-size:31px}.innovation-studio .visual-panel{padding:24px!important}.innovation-studio .project-thesis{font-size:24px}.innovation-studio .section-heading h2,.innovation-studio .about-intro h2{font-size:36px}.innovation-studio .early-projects{grid-template-columns:1fr 1fr}.innovation-studio footer{align-items:flex-start}.innovation-studio .version-link{font-size:13px}}
+@media(max-width:420px){.innovation-studio .early-projects{grid-template-columns:1fr}.innovation-studio .hero h1{font-size:43px}}
+
+.innovation-studio .skip:not(:focus){position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}

@@ -1,0 +1,20 @@
+/* FieldFrame follows the portfolio's shared project layout and type scale. */
+.field-feature{scroll-margin-top:32px}
+.field-feature-grid{display:contents}
+.field-feature-copy{min-width:0}
+.field-feature figure{order:1;min-width:0;margin:0;padding:28px;background:var(--pale);border:1px solid var(--line);border-radius:var(--radius)}
+.field-feature video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#e0e8f5}
+.field-feature figcaption{font-size:15px;color:var(--ink);line-height:1.6;margin-top:16px}
+.field-feature-flow{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px}
+.field-feature-flow li{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:16px;line-height:1.5}
+.field-feature-flow svg{width:20px;height:20px;flex:0 0 20px;color:var(--blue);stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.field-feature-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:24px;row-gap:16px}
+.field-feature-links .case-link{margin:0}
+.field-feature-links .text-link{font-weight:500}
+.field-feature-music{display:block;margin-top:10px;font-size:13px;color:var(--muted);line-height:1.6}
+.field-feature-music a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.field-feature figure{padding:20px}.field-feature video{border-radius:8px}.field-feature-links{column-gap:20px}}
+
+/* Match the selected-work frame while retaining the native film controls. */
+.work-section .field-feature figure.visual-panel{background:#f5f7fb;border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+@media(max-width:760px){.work-section .field-feature figure.visual-panel{padding:24px}}
