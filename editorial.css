@@ -83,3 +83,21 @@ html[lang=zh-CN] h1,html[lang=zh-CN] h2,html[lang=zh-CN] h3{letter-spacing:0;lin
 .innovation-studio .migration-home strong{color:#e8f0ff}
 .innovation-studio .migration-home span{color:#bdcadd}
 @media(max-width:760px){.migration-home{padding:2px 18px}.migration-home>div{padding:16px 0}.migration-home strong{font-size:18px}}
+
+/* Stable letterform and optical spacing at navigation size. */
+.identity .identity-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0;border-radius:10px;background:#e8edf6;color:#223049;font-size:0;line-height:1;letter-spacing:0}
+.identity-mark svg{display:block;width:32px;height:32px;overflow:visible}
+.identity-mark .identity-dot{fill:#426ddb}
+.innovation-studio .identity .identity-mark{background:#263348;color:#f4f3ee;border-radius:10px}
+.innovation-studio .identity-mark .identity-dot{fill:#91b6ff}
+footer .identity .identity-mark{flex-basis:36px;width:36px;height:36px;border-radius:9px}
+footer .identity-mark svg{width:29px;height:29px}
+#artifact-dialog .artifact-stage{position:relative;width:100%;height:calc(100% - 64px);background:#f7f8fa}
+#artifact-dialog .artifact-stage iframe{width:100%;height:100%;border:0}
+.artifact-stage[aria-busy="true"] iframe{visibility:hidden}
+.artifact-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:#30445f;font-size:15px}
+.artifact-stage[aria-busy="false"] .artifact-loading{display:none}
+.artifact-spinner{width:20px;height:20px;border:2px solid #d6e1f1;border-top-color:#426ddb;border-radius:50%;animation:artifact-spin .8s linear infinite}
+@keyframes artifact-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){#artifact-dialog .artifact-stage{height:calc(100% - 60px)}}
+@media(prefers-reduced-motion:reduce){.artifact-spinner{animation:none}}

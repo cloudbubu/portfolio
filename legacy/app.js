@@ -6,14 +6,14 @@ artifactDialog.id='artifact-dialog';artifactDialog.setAttribute('aria-labelledby
 document.body.append(artifactDialog);
 const artifactCopy={
  insight:{path:'insightloop/conversations.html',image:'assets/case-insight-review.jpg',title:['Review an explanation','审核一项解释'],caption:['Source inspection belongs in the same workflow as reviewing the explanation.','查看来源与审核解释，放在同一流程中完成。']},
- field:{path:'etp-fieldframe-joule-work/index.html',image:'assets/case-field-space.jpg',title:['Follow the replenishment task','查看补货流程'],caption:['The selected SKU and site evidence carry into plan approval, release and receipt.','所选 SKU 与现场证据，贯穿计划审核、任务下达和收货确认。']},
+ field:{path:'etp-fieldframe-joule-work/index.html',image:'assets/case-field-space-1280.webp',title:['Follow the replenishment task','查看补货流程'],caption:['The selected SKU and site evidence carry into plan approval, release and receipt.','所选 SKU 与现场证据，贯穿计划审核、任务下达和收货确认。']},
  'datareel-story':{path:'datareel/index.html',image:'assets/case-datareel-story.jpg',title:['Explore the data story','探索数据故事'],caption:['Pause the story to inspect the monthly and regional signal.','暂停故事，检查月度与区域经营信号。']},
  datareel:{path:'datareel/discovery.html',image:'assets/case-datareel-discovery.jpg',title:['Investigate the signal','调查经营信号'],caption:['Competing explanations remain open until observations change the evidence.','在现场观察改变证据之前，备选解释始终保留。']}
 };
 function caseArtifact(key,zh){
  const t=(en,cn)=>zh?cn:en;
  if(artifactCopy[key]){
-  const a=artifactCopy[key];return '<figure class="case-artifact"><img src="'+a.image+'" alt="'+a.title[zh?1:0]+'" loading="lazy"><figcaption>'+a.caption[zh?1:0]+'</figcaption><button class="artifact-button" data-artifact="'+key+'">'+a.title[zh?1:0]+'</button></figure>';
+  const a=artifactCopy[key],imageAttrs=key==='field'?' width="1280" height="800" srcset="assets/case-field-space-640.webp 640w, assets/case-field-space-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 48px), min(100vw - 160px, 1056px)" loading="eager" decoding="async"':' loading="lazy" decoding="async"';return '<figure class="case-artifact"><img src="'+a.image+'" alt="'+a.title[zh?1:0]+'"'+imageAttrs+'><figcaption>'+a.caption[zh?1:0]+'</figcaption><button class="artifact-button" data-artifact="'+key+'">'+a.title[zh?1:0]+'</button></figure>';
  }
  if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster-web.webp"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-900p.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption><small class="music-credit">Tears In Rain — Scott Buckley · CC BY 4.0</small></figure>';
  if(key==='strategy')return caseVisual('etp',zh);
@@ -32,15 +32,42 @@ function renderCase(){
  const story='<div class="case-story">'+item.sections.map(([title,body,artifact])=>'<section class="case-section"><h3>'+title+'</h3>'+body+(artifact&&!(activeCase==='insight'&&artifact==='insight')?caseArtifact(artifact,zh):'')+'</section>').join('')+'</div>';
  const opening=activeCase==='j4c'?'migration':activeCase==='insight'?'insight':null;
  $('case-content').innerHTML=top+(opening?caseArtifact(opening,zh):'')+story;
+ observeArtifact();
 }
-function closeArtifact(){if(artifactDialog.open)artifactDialog.close();artifactDialog.innerHTML='';}
-function openArtifact(key){
+let artifactURL='', artifactObserver=null;
+const limitedData=()=>navigator.connection?.saveData || /(^|-)2g$/.test(navigator.connection?.effectiveType||'');
+function closeArtifact(){if(artifactDialog.open)artifactDialog.close();}
+function prepareArtifact(key){
  const zh=window.portfolioLanguage==='zh',a=artifactCopy[key]||{path:'fieldframe/physical-ai-lab.html',title:['Compare task conditions','比较任务与技术方案']};
  const url=new URL(a.path,location.href);url.searchParams.set('lang',zh?'zh':'en');url.searchParams.set('embed','1');
- artifactDialog.innerHTML='<div class="artifact-toolbar"><h2 id="artifact-title">'+a.title[zh?1:0]+'</h2><button id="close-artifact">'+(zh?'返回案例':'Return to case')+' <span aria-hidden="true">×</span></button></div><iframe src="'+url.href+'" title="'+a.title[zh?1:0]+'"></iframe>';
- $('close-artifact').addEventListener('click',closeArtifact);artifactDialog.showModal();
+ if(artifactURL===url.href)return;
+ artifactURL=url.href;
+ artifactDialog.innerHTML='<div class="artifact-toolbar"><h2 id="artifact-title">'+a.title[zh?1:0]+'</h2><button id="close-artifact">'+(zh?'返回案例':'Return to case')+' <span aria-hidden="true">×</span></button></div><div class="artifact-stage" aria-busy="true"><div class="artifact-loading" role="status"><span class="artifact-spinner" aria-hidden="true"></span>'+(zh?'正在打开…':'Opening…')+'</div><iframe loading="eager" title="'+a.title[zh?1:0]+'"></iframe></div>';
+ const frame=artifactDialog.querySelector('iframe'),stage=artifactDialog.querySelector('.artifact-stage');
+ frame.addEventListener('load',()=>{
+  stage.setAttribute('aria-busy','false');
+ });
+ frame.src=url.href;
+ $('close-artifact').addEventListener('click',closeArtifact);
 }
-artifactDialog.addEventListener('close',()=>{artifactDialog.innerHTML='';});
+function openArtifact(key){
+ prepareArtifact(key);
+ if(!artifactDialog.open)artifactDialog.showModal();
+}
+function observeArtifact(){
+ artifactObserver?.disconnect();
+ const button=$('case-content').querySelector('[data-artifact="field"]');
+ if(!button)return;
+ const warm=()=>{if(!limitedData())prepareArtifact('field');};
+ button.addEventListener('pointerenter',warm,{once:true});
+ button.addEventListener('focus',warm,{once:true});
+ if('IntersectionObserver' in window){
+  artifactObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){warm();artifactObserver.disconnect();}
+  },{root:caseDialog,rootMargin:'600px 0px'});
+  artifactObserver.observe(button.closest('figure'));
+ }
+}
 artifactDialog.addEventListener('click',e=>{if(e.target===artifactDialog)closeArtifact();});
 document.addEventListener('portfolio-language-change',()=>{const scroll=caseDialog.scrollTop;renderCase();caseDialog.scrollTop=scroll;});
 document.addEventListener('click',event=>{
@@ -51,6 +78,6 @@ document.addEventListener('click',event=>{
  if(!caseDialog.open)caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');
 });
 $('close-case').addEventListener('click',()=>caseDialog.close());
-caseDialog.addEventListener('close',()=>{closeArtifact();$('case-content').innerHTML='';document.body.classList.remove('modal-open');});
+caseDialog.addEventListener('close',()=>{closeArtifact();artifactObserver?.disconnect();artifactDialog.innerHTML='';artifactURL='';$('case-content').innerHTML='';document.body.classList.remove('modal-open');});
 caseDialog.addEventListener('click',event=>{if(event.target===caseDialog){const r=caseDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)caseDialog.close();}});
 $('case-content').addEventListener('click',event=>{if(event.target.closest('[data-close-case]'))caseDialog.close();});
