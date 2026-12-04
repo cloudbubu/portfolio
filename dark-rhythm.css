@@ -1,0 +1,129 @@
+/* Surface and layout hierarchy for the dark portfolio. */
+.innovation-studio .project-fieldframe{--project-accent:#a9d3c2;--project-surface:#1b2c29;--project-line:#49655a}
+.innovation-studio .project-etp{--project-accent:#e0c09a;--project-surface:#2b251e;--project-line:#67513c}
+.innovation-studio .project-j4c{--project-accent:#a9c8ef;--project-surface:#1d2a3c;--project-line:#496382}
+.innovation-studio .project-insight{--project-accent:#c9b9e8;--project-surface:#2a2437;--project-line:#675778}
+.innovation-studio .project .project-meta,
+.innovation-studio .project .visual-panel .section-kicker{color:var(--project-accent)}
+.innovation-studio .project .visual-panel{background:var(--project-surface)!important;border-color:var(--project-line)!important}
+.innovation-studio .project .visual-panel-heading{margin-bottom:26px}
+.innovation-studio .project .visual-panel-heading h3{margin-top:14px}
+
+/* The film provides the visual focus; its surrounding text stays on the page. */
+.innovation-studio #lab .field-feature{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:60px;align-items:center}
+.innovation-studio #lab .field-feature figure.visual-panel{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important}
+.innovation-studio #lab .field-feature video{border:1px solid #4c625c;border-radius:14px;box-shadow:0 18px 42px #0003}
+.innovation-studio #lab .field-feature .visual-panel-heading{border-left:3px solid var(--project-accent);padding-left:20px;margin-bottom:24px}
+.innovation-studio #lab .field-feature .field-feature-flow svg{color:var(--project-accent)}
+.innovation-studio #lab .field-feature figcaption{margin-top:20px;color:#c5d7d0}
+.innovation-studio #lab .field-feature .field-feature-music{color:#a7b4b1}
+
+/* A decision workspace, an open comparison, and a review document. */
+.innovation-studio .project-etp{align-items:center}
+.innovation-studio .project-etp .project-copy{order:1}
+.innovation-studio .project-etp .project-visual{order:0}
+.innovation-studio .project-etp .etp-mini{background:#1d1a17;border:0;border-radius:12px;padding:24px}
+.innovation-studio .project-etp .mini-heading,
+.innovation-studio .project-etp .subtle{color:#d1c2b2}
+.innovation-studio .project-etp .chart-lines{opacity:.28}
+.innovation-studio .project-etp .chart svg path:first-child{stroke:#dfb984}
+.innovation-studio .project-etp .chart svg path+path{stroke:#a79582}
+.innovation-studio .project-etp .strategy-options span{background:#302a23;color:#dfd3c4;border-color:#685744}
+.innovation-studio .project-etp .strategy-options .chosen{background:#294338;color:#c6ead6;border-color:#628974}
+.innovation-studio .project-etp .evidence-row{margin-top:20px;padding:10px 12px;align-items:flex-start;gap:9px;line-height:1.6}
+.innovation-studio .project-etp .evidence-icon{flex:0 0 auto}
+.innovation-studio .project-etp .visual-panel-footer{border-color:#67513c;color:#d3c6b7}
+
+.innovation-studio .project-j4c .visual-panel{background:transparent!important;border:0!important;border-radius:0!important;padding:24px 0 0!important}
+.innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-top:1px solid #496382;padding-top:24px}
+.innovation-studio .project-j4c .shell-home>div{background:transparent;border:0;border-radius:0;padding:0;min-width:0}
+.innovation-studio .project-j4c .shell-home>div+div{border-left:2px solid var(--project-accent);padding-left:24px}
+.innovation-studio .project-j4c .shell-home strong{font-size:20px;line-height:1.5;display:block}
+.innovation-studio .project-j4c .shell-home>div+div strong{color:var(--project-accent)}
+.innovation-studio .project-j4c .shell-home p{font-size:16px;line-height:1.8;margin-top:14px}
+.innovation-studio .project-j4c .visual-panel-footer{border:0;padding-top:8px;color:#a6b6cc}
+
+.innovation-studio .project-insight .visual-panel{border:0!important;border-left:3px solid var(--project-accent)!important;border-radius:0 16px 16px 0!important}
+.innovation-studio .project-insight .insight-review-preview{padding:0;background:transparent;border-radius:0}
+.innovation-studio .project-insight .review-context{color:var(--project-accent);margin-top:28px}
+.innovation-studio .project-insight .insight-review-preview h4{font-size:26px;max-width:22ch}
+.innovation-studio .project-insight .insight-review-preview p{color:#d0c8db}
+.innovation-studio .project-insight .review-source{background:#211c2b;border:0;border-radius:8px;padding:18px 20px;color:#ddd4e8}
+.innovation-studio .project-insight .review-actions{border-color:#675778;color:#ddd1ef;gap:18px;flex-wrap:wrap}
+
+/* The career story is a progression, not another set of filled cards. */
+.innovation-studio .journey-strip{border:0;padding:0;gap:36px;margin:44px 0 64px}
+.innovation-studio .journey-strip article{background:transparent;border:0;border-top:2px solid #665879;border-radius:0;padding:24px 0 0;overflow:visible}
+.innovation-studio .journey-strip article:nth-child(2){border-top-color:#4f7096}
+.innovation-studio .journey-strip article:nth-child(3){border-top-color:#4c7867}
+.innovation-studio .journey-strip article:nth-child(1) .section-kicker{color:#c9b9e8}
+.innovation-studio .journey-strip article:nth-child(2) .section-kicker{color:#a9c8ef}
+.innovation-studio .journey-strip article:nth-child(3) .section-kicker{color:#a9d3c2}
+.innovation-studio .journey-strip h3{font-size:23px;line-height:1.4;margin:14px 0 18px}
+
+/* Same credential pattern, four discipline colors retained from the light edition. */
+.innovation-studio .credential-card{--credential-bg:#2c263b;--credential-line:#665578;--credential-accent:#d2bde9;--credential-copy:#d5cddd;background:var(--credential-bg);border:1px solid var(--credential-line);border-top:3px solid var(--credential-accent);border-radius:16px;padding:24px 22px;box-shadow:none}
+.innovation-studio .credential-card:nth-child(2){--credential-bg:#203046;--credential-line:#4e6685;--credential-accent:#aacbef;--credential-copy:#cbd8e6}
+.innovation-studio .credential-card:nth-child(3){--credential-bg:#25382f;--credential-line:#4f7260;--credential-accent:#b3d4bd;--credential-copy:#d0ddd3}
+.innovation-studio .credential-card:nth-child(4){--credential-bg:#3b2e23;--credential-line:#806345;--credential-accent:#e3c294;--credential-copy:#e0d3c1}
+.innovation-studio .credential-card .credential-kind{color:var(--credential-copy)!important;font-size:13px;line-height:1.6}
+.innovation-studio .credential-card .credential-issuer{color:var(--credential-accent)!important;line-height:1.6}
+.innovation-studio .credential-card>p:not(.credential-issuer){color:var(--credential-copy)}
+.innovation-studio .credential-card h4{font-size:21px;line-height:1.4;margin:16px 0 24px}
+
+/* Courses read as a compact list, with dates aligned beside the subject. */
+.innovation-studio .development-row{display:block;margin:32px 0 64px;border-top:1px solid #334052}
+.innovation-studio .development-row article{display:grid;grid-template-columns:minmax(160px,.85fr) minmax(220px,1.1fr) minmax(0,1.5fr);gap:28px;align-items:start;background:transparent;border:0;border-bottom:1px solid #334052;border-radius:0;padding:24px 0;overflow:visible}
+.innovation-studio .development-row .development-label{color:#a9b6c7!important;line-height:1.7}
+.innovation-studio .development-row h4{font-size:18px;line-height:1.5;margin:0;font-weight:550}
+.innovation-studio .development-row p{font-size:15px;line-height:1.75;margin:0;color:#b9c4d5}
+
+/* Early explorations have a lighter, archival rhythm. */
+.innovation-studio .early-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.innovation-studio .early-project{background:transparent;border:0;border-top:1px solid #425064;border-radius:0;padding:26px 0 28px;min-height:0;height:auto}
+.innovation-studio .early-project:hover{background:transparent;border-color:#425064}
+.innovation-studio .early-heading{min-height:0;gap:4px;margin-bottom:18px}
+.innovation-studio .early-organizer{color:#c1cad7!important}
+.innovation-studio .early-event{color:#a4afbd!important;font-weight:400}
+.innovation-studio .early-project .early-idea{font-size:23px;font-weight:550}
+.innovation-studio .early-project .early-description{font-size:16px;line-height:1.75;max-width:45ch}
+.innovation-studio .early-project .early-city{color:#a4afbd!important;font-size:13px;padding-top:16px}
+.innovation-studio .early-project .early-award{align-self:flex-start;background:transparent;border:0;border-radius:0;padding:0;color:#dfc59e;margin-top:16px}
+
+@media(max-width:1100px){
+ .innovation-studio .project{gap:40px}
+ .innovation-studio #lab .field-feature{gap:40px}
+ .innovation-studio .credential-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ .innovation-studio .credential-card{min-height:290px}
+ .innovation-studio .development-row article{grid-template-columns:minmax(140px,.7fr) minmax(180px,1fr) minmax(0,1.1fr);gap:20px}
+}
+@media(max-width:760px){
+ .innovation-studio #lab .field-feature{grid-template-columns:minmax(0,1fr);gap:32px}
+ .innovation-studio .project-etp .project-copy{order:0}
+ .innovation-studio .project-etp .project-visual{order:1}
+ .innovation-studio .project{gap:28px}
+ .innovation-studio .project .visual-panel{padding:24px!important}
+ .innovation-studio .project .visual-panel h3{font-size:27px}
+ .innovation-studio .project-etp .etp-mini{padding:18px}
+ .innovation-studio .project-etp .strategy-options{flex-wrap:wrap;gap:8px}
+ .innovation-studio .project-etp .strategy-options span{font-size:13px}
+ .innovation-studio .project-j4c .visual-panel{padding:8px 0 0!important}
+ .innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr);gap:22px}
+ .innovation-studio .project-j4c .shell-home>div+div{padding-left:18px}
+ .innovation-studio .project-j4c .shell-home strong{font-size:20px}
+ .innovation-studio .project-j4c .shell-home p{font-size:15px;margin-top:10px}
+ .innovation-studio .project-insight .insight-review-preview h4{font-size:24px}
+ .innovation-studio .project-insight .review-source{padding:16px}
+ .innovation-studio .project-insight .review-actions{gap:10px 16px;font-size:14px}
+ .innovation-studio .journey-strip{grid-template-columns:minmax(0,1fr);gap:28px;margin:32px 0 48px}
+ .innovation-studio .journey-strip article{padding:22px 0 0}
+ .innovation-studio .journey-strip h3{font-size:23px}
+ .innovation-studio .credential-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .innovation-studio .credential-card{min-height:0;padding:24px}
+ .innovation-studio .credential-card h4{font-size:23px;margin:12px 0 20px}
+ .innovation-studio .development-row{margin:26px 0 48px}
+ .innovation-studio .development-row article{grid-template-columns:minmax(0,1fr);gap:10px;padding:24px 0}
+ .innovation-studio .development-row h4{font-size:19px}
+ .innovation-studio .early-projects{grid-template-columns:minmax(0,1fr);gap:0}
+ .innovation-studio .early-project{padding:24px 0}
+}
