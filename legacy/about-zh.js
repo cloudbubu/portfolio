@@ -1,9 +1,12 @@
 const ABOUT_ZH = {
-  "The Great Developer Co-innovation Challenge, Winter 2026": "The Great Developer 共创挑战赛 · 2026 年冬季",
-  "2022 Labs China 'The Great Developer' Innovation Contest": "2022 年 SAP 中国研究院 The Great Developer 创新大赛",
+  "With SAP Labs China": "与 SAP 中国研究院",
+  "The Great Developer Innovation Contest · Fall 2022": "The Great Developer 创新大赛 · 2022 年秋季",
+  "The Great Developer Innovation Contest · Winter 2026": "The Great Developer 创新大赛 · 2026 年冬季",
+  "AI Enhances Brand Value": "AI 提升品牌价值",
+  "Earn the Price: a co-innovation PoC based on a real customer case, exploring how AI connects brand evidence with business decisions.": "Earn the Price：基于真实客户案例开展的共创概念验证，探索用 AI 将品牌证据转化为商业决策。",
+
   "Champion and Finalist Awards": "冠军奖及入围奖",
   "Second Runner-Up": "季军",
-  "An AI decision-support PoC connecting brand evidence, strategy comparison and business decisions.": "将品牌证据、策略比较与商业决策串起来的 AI 概念验证。",
   "From language learning and community building to data insights and enterprise AI — a continuing practice of making ideas tangible.": "从语言学习、校园交流到数据洞察与企业 AI，这些项目记录了我把想法做成可体验方案的过程。",
   "Design and co-innovation projects": "设计探索与共创项目",
 
