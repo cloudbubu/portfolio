@@ -226,3 +226,15 @@ Object.assign(ABOUT_ZH, {
   "Concurrent master’s degree in Landscape Architecture & Urban Planning · 2020": "景观建筑与城市规划并修硕士 · 2020",
   "2-person teamwork": "两人合作"
 });
+
+Object.assign(PORTFOLIO_ZH, {
+  "Connect the teams around the migration journey.": "围绕迁移流程，推动跨团队沟通。",
+  "ERP migration spans analysis, planning, project tasks, code remediation and testing. I participated in the AioAI workshop and facilitated communication among Joule for Consultants, SAP Cloud ALM and Joule for Developers, building a basis for collaboration on an agent-led migration toolchain. We discussed entry points, context handoffs and product responsibilities across the journey.": "ERP 迁移涉及分析、规划、项目执行、代码处理和测试。我参与 AioAI 工作坊，推动 Joule for Consultants、SAP Cloud ALM 与 Joule for Developers 团队沟通，为智能体驱动的迁移工具链建立协作基础。我们围绕完整流程，讨论产品入口、上下文传递和各产品的职责。",
+  "AioAI workshop": "AioAI 工作坊",
+  "Three teams.": "三个团队，",
+  "One migration journey.": "协作贯穿迁移流程。",
+  "Analysis, guidance and planning": "分析、指导与规划",
+  "Project tasks and testing": "项目任务与测试",
+  "Code remediation and unit testing": "代码处理与单元测试",
+  "Entry points · Context handoffs · Product responsibilities": "产品入口 · 上下文传递 · 产品职责"
+});

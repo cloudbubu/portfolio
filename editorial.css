@@ -71,3 +71,15 @@ html[lang=zh-CN] h1,html[lang=zh-CN] h2,html[lang=zh-CN] h3{letter-spacing:0;lin
 @media(max-width:760px){.lab-section .field-feature{grid-template-columns:1fr;gap:28px;padding:24px 0 40px}.lab-section .field-feature figure.visual-panel{padding:20px}.lab-section .field-feature-copy h3{font-size:34px}.lab-section .field-feature-thesis{font-size:27px}.lab-section .field-feature-copy>p:not(.field-feature-thesis){font-size:16px}.lab-section .field-feature-links{margin-top:20px}}
 
 @media(max-width:760px){body:not(.innovation-studio) .header{height:auto;min-height:104px;flex-wrap:wrap;gap:14px;padding-top:20px;padding-bottom:20px}body:not(.innovation-studio) .header nav{width:100%;max-width:100%;flex-wrap:wrap;justify-content:flex-start;gap:14px}}
+
+/* The home preview introduces collaboration; shell design detail stays in the case. */
+.migration-home{display:grid;gap:0;background:#f5f7fb;border:1px solid #dce3ef;border-radius:12px;padding:4px 24px}
+.migration-home>div{display:grid;gap:7px;padding:20px 0;min-width:0}
+.migration-home>div+div{border-top:1px solid #dce3ef}
+.migration-home strong{font-size:19px;font-weight:600;line-height:1.45;letter-spacing:0}
+.migration-home span{font-size:15px;line-height:1.6;color:#52647b}
+.innovation-studio .migration-home{background:var(--preview-surface,#162130);border:0}
+.innovation-studio .migration-home>div+div{border-color:var(--project-line,#425673)}
+.innovation-studio .migration-home strong{color:#e8f0ff}
+.innovation-studio .migration-home span{color:#bdcadd}
+@media(max-width:760px){.migration-home{padding:2px 18px}.migration-home>div{padding:16px 0}.migration-home strong{font-size:18px}}

@@ -1,0 +1,11 @@
+/* A single readable text-selection palette across portfolio pages and embedded views. */
+::selection {
+  background-color: #bdd7ff !important;
+  color: #10233f !important;
+  text-shadow: none !important;
+}
+::-moz-selection {
+  background-color: #bdd7ff !important;
+  color: #10233f !important;
+  text-shadow: none !important;
+}
