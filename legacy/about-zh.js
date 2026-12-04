@@ -1,4 +1,5 @@
 const ABOUT_ZH = {
+  "Short-form video for Data Insights": "用短视频呈现数据洞察",
   "AI Engineering Hands-on Session": "AI 工程实操工作坊",
   "AI Golden Path, agent frameworks, knowledge graphs & ontology, AI evaluation, and agent development on Alicloud BTP.": "实践内容包括 AI Golden Path、智能体框架、知识图谱与本体、AI 评估，以及阿里云 BTP 上的智能体开发。",
   "Product discovery, Opportunity Canvas, learning plans, product metrics & Agile integration.": "需求探索、机会画布、验证计划、产品指标，以及与敏捷开发的结合。",
