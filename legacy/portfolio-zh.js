@@ -392,3 +392,7 @@ const PORTFOLIO_ZH = {
   "Keep workflows consistent": "保持统一的工作体验",
   "Six weeks · TechEd 2026 Preview": "六周 · TechEd 2026 Preview"
 };
+
+Object.assign(PORTFOLIO_ZH, {"An independent extension of Earn the Price: translate replenishment intent into verified physical tasks. Compare an AMR/Fleet baseline with VLA and WAM exploration, then define the next validation gate.": "Earn the Price 的独立延伸：将补货意图转为可核验的物理任务，比较 AMR／Fleet 基线与 VLA、WAM 探索路径，明确下一步验证关口。", "Explore technology choices": "探索技术选型", "Cross-product collaboration, commercial judgment, physical execution and customer co-innovation. Each project makes a different product decision testable.": "跨产品协作、商业判断、物理执行与客户共创：每个项目都让一项产品决策可验证。", "Personal agents and narrative analytics: exploratory concepts with a clear product question and a next learning step.": "个人智能体与叙事分析：围绕明确产品问题，探索下一步学习。"});
+
+Object.assign(PORTFOLIO_ZH, {"An independent extension of Earn the Price for Bosideng | Snowflying down jackets and shell jackets. Assess AMR/Fleet automation and potential VLA/WAM applications, then define the next validation gate.": "Earn the Price 的独立延伸，围绕 Bosideng | Snowflying 的羽绒服与冲锋衣补货场景，评估 AMR／Fleet 自动化与 VLA／WAM 潜在应用，明确下一步验证关口。"});

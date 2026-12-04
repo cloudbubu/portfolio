@@ -194,3 +194,7 @@ const CASES = {
     ]
   }
 };
+
+Object.assign(CASES.field,{"role": "Product discovery, task requirements & technology exploration", "status": "Independent concept prototype & technology exploration", "stage": "Concept prototype; VLA/WAM research candidates, no connected model or robot"});
+CASES.field.sections.push(["Task-first technology selection and staged validation", "<p>Compare AMR/Fleet first for bounded tote transport. Explore VLA for rigid-item placement; retain human garment picking while evaluating offline. A WAM candidate jointly models future visual states and actions, requiring target-embodiment data and observed outcomes. The new interactive concept compares task conditions, alternatives, independent receipt and investment gates. It does not run model inference.</p>"]);
+CASES.field.links.push({"label": "FieldFrame · Physical AI technology exploration", "href": "fieldframe/physical-ai-lab.html"});

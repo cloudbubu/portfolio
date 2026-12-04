@@ -194,3 +194,7 @@ const CASES_ZH = {
     ]
   }
 };
+
+Object.assign(CASES_ZH.field,{"role": "产品发现、任务需求与技术探索", "status": "独立概念原型与技术探索", "stage": "概念原型；VLA／WAM 研究候选，未连接模型或机器人"});
+CASES_ZH.field.sections.push(["任务优先的技术选型与分阶段验证", "<p>限定周转箱搬运先比较 AMR／Fleet。硬包装放置可探索 VLA；柔性衣物保留人工拣取，先做离线研究。WAM 候选联合建模未来视觉状态与动作，需要目标本体、数据与实测结果支持。新增交互概念可比较任务条件、技术备选、独立核验与下一步投入关口，未运行模型推理。</p>"]);
+CASES_ZH.field.links.push({"label": "FieldFrame · Physical AI 技术探索", "href": "fieldframe/physical-ai-lab.html"});

@@ -58,3 +58,5 @@ const FIELD_FRAME_ZH={
   '. Excerpt edited, faded and mixed under narration.':'。配乐经截取、淡入淡出，并与旁白混音。',
   'Back to selected work':'返回精选作品'
 };
+
+Object.assign(FIELD_FRAME_ZH, {"Apparel replenishment": "服装补货", "Physical AI · Product discovery & technology exploration": "Physical AI · 产品发现与技术探索", "Physical AI technology exploration": "Physical AI 技术探索", "Product contribution": "产品贡献", "Task and requirement definition, technology-option comparison, human-handoff design and an interactive validation concept.": "任务与需求定义、技术方案比较、人机交接设计，以及可交互的验证概念。", "I translated replenishment intent into task conditions and acceptance requirements, compared existing automation with VLA/WAM research candidates, and made stale evidence, human intervention and verified outcomes part of the product flow.": "将补货意图转为任务条件和验收要求，比较现有自动化与 VLA／WAM 研究候选，并把证据过期、人工接管和结果核验纳入产品流程。"});
