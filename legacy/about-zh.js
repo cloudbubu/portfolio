@@ -5,7 +5,7 @@ const ABOUT_ZH = {
   "AI Enhances Brand Value": "AI 提升品牌价值",
   "Earn the Price: a co-innovation PoC based on a real customer case, exploring how AI connects brand evidence with business decisions.": "Earn the Price：基于真实客户案例开展的共创概念验证，探索用 AI 将品牌证据转化为商业决策。",
 
-  "Champion and Finalist Awards": "冠军奖及入围奖",
+  "Champion Award": "冠军奖",
   "Second Runner-Up": "季军",
   "From language learning and community building to data insights and enterprise AI — a continuing practice of making ideas tangible.": "从语言学习、校园交流到数据洞察与企业 AI，这些项目记录了我把想法做成可体验方案的过程。",
   "Design and co-innovation projects": "设计探索与共创项目",

@@ -15,11 +15,11 @@ function caseVisual(key, zh){
   }else if(key==='etp'){
     title=t('From brand evidence to a reviewable strategy','从品牌证据，到有依据的策略');
     body=flow([
-      node(t('Brand evidence','品牌证据'),t('Sources + assumptions','来源与假设')),
-      node(t('Compare strategies','比较策略'),t('Reduce / strengthen / test','降低风险／强化价值／比较情景')),
+      node(t('KG evidence package','KG 证据资料包'),t('Research cases · excerpts · source documents','研究案例 · 关键摘录 · 原始文档')),
+      node(t('Compare strategies','比较策略'),t('Check provenance, limits and assumptions','核对来源、适用边界与假设')),
       node(t('Review & save','审核与保存'),t('People decide; evidence stays linked','人作决策，证据随之保留'),'chosen')
     ]);
-    caption=t('The team PoC connects diagnosis, strategy comparison, scenario review and save.','团队概念验证连接诊断、策略比较、场景审核与保存。');
+    caption=t('The evidence package grounds the discussion; the prototype makes assumptions and human decisions reviewable.','证据资料包为讨论提供依据；原型让方案假设与人工决策过程可以被检查。');
   }else if(key==='j4c'){
     title=t('A cohesive experience, refined through customer learning','根据客户反馈，迭代统一体验');
     body=flow([

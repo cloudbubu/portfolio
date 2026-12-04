@@ -3,24 +3,24 @@ const CASES = {
     "title": "Earn the Price",
     "category": "Commercial strategy",
     "lead": "What should a brand change before it changes the price?",
-    "context": "UX and project lead in a five-person team · The Great Developer 2026",
+    "context": "AI Enhances Brand Value · Project and UX lead · Five-person co-innovation team",
     "sections": [
       [
-        "A discount request leaves a bigger question open",
-        "<p>A price concession can close a negotiation while leaving the brand’s value proposition unresolved. Our team explored a workspace that lets people examine brand evidence and compare commercial responses before committing to a strategy.</p>"
+        "Frame the decision before building the PoC",
+        "<p>A discount request raises a larger question: what makes the brand worth its price? Based on a real customer case, I led a five-person PM, Engineering and UX team to define the use case, prioritize PoC scope and coordinate the AI demo around evidence, strategy comparison and human review.</p>"
       ],
       [
-        "Keep the reasoning beside the choice",
-        "<p>I connected diagnosis, strategy comparison, scenario review and save in the interaction prototype. Sources and assumptions stay alongside the alternatives, so a reviewer can explain the choice rather than accept a generated recommendation.</p>",
+        "Make the evidence usable—and its limits visible",
+        "<p>I built a Knowledge Graph evidence package from research cases, excerpts and source documents, recording provenance and applicability limits. This gave the team a basis for reviewing which evidence could support a brand decision and where assumptions still needed to be tested.</p>",
         "strategy"
       ],
       [
-        "Build a shared basis for the team",
-        "<p>I contributed structured brand research, semantic resources and the product handoff. Engineering owned the tools, calculations and runtime; the PM owned business and customer framing. The team earned Second Runner-Up at The Great Developer 2026.</p>"
+        "Use the prototype to clarify the handoff",
+        "<p>I connected diagnosis, strategy comparison, scenario review and save in an AI-assisted interaction prototype. It helped clarify engineering requirements and where people retain decision control. Sources and assumptions stay beside the alternatives. Engineering owned the tools, calculations and runtime; the PM contributed business and customer framing.</p>"
       ],
       [
-        "The decision still needs to be tested",
-        "<p>The PoC made the strategy review tangible. The next question is whether reviewers can trace a claim, recognize a scenario assumption and explain why one option fits the business. Illustrative calculations do not establish customer impact.</p>"
+        "Refine the proposition with a customer representative",
+        "<p>I worked with a customer representative to test assumptions and refine the value proposition, identifying questions for the next validation cycle. The team earned Second Runner-Up at The Great Developer 2026. The next test is whether reviewers can trace a claim, recognize an assumption and explain their choice; customer impact remains to be measured.</p>"
       ]
     ]
   },
@@ -31,8 +31,8 @@ const CASES = {
     "context": "UX Fellow and primary designer · Six-week New Experience revamp · TechEd 2026 Preview",
     "sections": [
       [
-        "Start with the consultant’s next task",
-        "<p>ERP migration spans analysis, planning, project tasks, code remediation and testing. The Migration and Modernization Assistants vision connects Joule for Consultants, SAP Cloud ALM and Joule for Developers. I used that wider journey as a frame for discussions about entry points, context and product responsibility.</p>"
+        "Connect the teams around the migration journey",
+        "<p>ERP migration crosses analysis, planning, project tasks, code remediation and testing. I participated in the AioAI workshop and facilitated communication among Joule for Consultants, SAP Cloud ALM and Joule for Developers, helping build trust and coordinate collaboration on an agent-led migration toolchain. That wider journey framed discussions about entry points, context and product responsibility.</p>"
       ],
       [
         "Give the consultant experience a coherent home",
@@ -41,11 +41,11 @@ const CASES = {
       ],
       [
         "Choose what can hold together in six weeks",
-        "<p>I worked with PM and Engineering on the priority workflows for TechEd Preview. Discoverability and continuity guided the design choices. Engineering owned backend forwarding, proxying and environment integration; my work covered the experience and its design hypotheses.</p>"
+        "<p>I led the six-week New Experience revamp with PM and Engineering, refining requirements, iterating prototypes and resolving delivery trade-offs for TechEd Preview. Discoverability and continuity guided the design choices. Engineering owned backend forwarding, proxying and environment integration.</p>"
       ],
       [
-        "Use customer reactions to refine the structure",
-        "<p>With a customer-facing PM, I helped validate whether consultants could discover capabilities, understand the new structure and follow priority tasks. Feedback informed iteration. The broader cross-product journey remains a direction to test through one complete migration handoff; adoption and usage growth remain product goals.</p>"
+        "Turn customer feedback into the next questions",
+        "<p>I initiated customer discovery and co-hosted a co-innovation session with a customer-facing PM. We explored how consultants discover capabilities, understand the structure and continue priority tasks. I synthesized feedback into product hypotheses and priorities for the next validation cycle. A complete cross-product migration handoff remains to be tested; adoption and usage growth remain product goals.</p>"
       ]
     ]
   },
