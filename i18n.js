@@ -38,7 +38,8 @@
       const url=new URL(link.href,location.href);
       if(url.origin!==location.origin)return;
       const fieldPage=/\/fieldframe\/(?:index\.html)?$/.test(url.pathname);
-      if(!fieldPage&&url.pathname!==home?.pathname)return;
+      const portfolioPage=/(?:^|\/)(?:index|light)\.html$/.test(url.pathname);
+      if(!fieldPage&&!portfolioPage&&url.pathname!==home?.pathname)return;
       url.searchParams.set('lang',window.portfolioLanguage);
       link.href=url.href;
     });
@@ -77,7 +78,7 @@
     document.documentElement.lang=language==='zh'?'zh-CN':'en';
     document.querySelectorAll('[data-language-toggle]').forEach(button=>{
       button.innerHTML='<span class="'+(language==='en'?'language-active':'')+'">EN</span><span aria-hidden="true">/</span><span class="'+(language==='zh'?'language-active':'')+'">中文</span>';
-      button.setAttribute('aria-label',language==='zh'?'Switch to English':'Switch to Chinese');
+      button.setAttribute('aria-label',language==='zh'?'切换为英文':'Switch to Chinese');
     });
     localizeNode(document.body);
     carryLanguage();
