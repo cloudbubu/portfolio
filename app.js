@@ -1,29 +1,56 @@
 const $ = id => document.getElementById(id);
 const caseDialog=$('case-dialog');
 let activeCase=null;
-function renderCase(){
-  if(!activeCase)return;
-  const chinese=window.portfolioLanguage==='zh';
-  const item=(chinese?CASES_ZH:CASES)[activeCase];
-  const links=(item.links||[]).map(link=>'<a class="prototype-link" href="'+link.href+'" target="_blank" rel="noopener">'+link.label+' ↗</a>').join('');
-  if(item.archive){
-    $('case-content').innerHTML='<div class="case-top"><p class="section-kicker">'+item.category+' / '+item.status+'</p><h2 id="case-title">'+item.title+'</h2><p class="case-lead">'+item.lead+'</p></div>'+item.sections.map(([title,body])=>'<section class="case-section"><h3>'+title+'</h3>'+body+'</section>').join('');return;
-  }
-  const labels=chinese?['我的职责','项目范围','当前阶段']:['My role','Scope','Stage'];
-  const top='<div class="case-top"><div class="project-meta"><span>'+item.category+'</span><span class="status">'+item.status+'</span></div><h2 id="case-title">'+item.title+'</h2><p class="case-lead">'+item.lead+'</p></div>';
-  const verdict=item.takeaway?'<section class="case-verdict"><span>'+(chinese?'核心产品判断':'The product judgment')+'</span><h3>'+item.takeaway+'</h3><p>'+item.takeawayNote+'</p></section>':'';
-  const facts='<div class="case-facts"><div><span>'+labels[0]+'</span><p>'+item.role+'</p></div><div><span>'+labels[1]+'</span><p>'+item.scope+'</p></div><div><span>'+labels[2]+'</span><p>'+item.stage+'</p></div></div>';
-  const story='<div class="case-story">'+item.sections.map(([title,body],i)=>'<section class="case-section"><span class="story-step">'+String(i+1).padStart(2,'0')+'</span><h3>'+title+'</h3>'+body+'</section>').join('')+'</div>';
-  $('case-content').innerHTML=top+verdict+'<div class="prototype-links">'+links+'</div>'+caseVisual(activeCase,chinese)+(item.takeaway?'':facts)+story+(item.takeaway?facts:'');
+const artifactDialog=document.createElement('dialog');
+artifactDialog.id='artifact-dialog';artifactDialog.setAttribute('aria-labelledby','artifact-title');
+document.body.append(artifactDialog);
+const artifactCopy={
+ insight:{path:'insightloop/conversations.html',image:'assets/case-insight-review.jpg',title:['Review an explanation','复核一项解释'],caption:['Source inspection belongs in the same workflow as reviewing the explanation.','来源检查与解释复核属于同一条工作流。']},
+ field:{path:'etp-fieldframe-joule-work/index.html',image:'assets/case-field-space.jpg',title:['Follow the replenishment task','跟随补货任务'],caption:['The selected SKU and site evidence carry into plan approval, release and receipt.','所选 SKU 与现场证据进入计划批准、释放和接收。']},
+ 'datareel-story':{path:'datareel/index.html',image:'assets/case-datareel-story.jpg',title:['Explore the data story','探索数据故事'],caption:['Pause the story to inspect the monthly and regional signal.','暂停故事，检查月度与区域经营信号。']},
+ datareel:{path:'datareel/discovery.html',image:'assets/case-datareel-discovery.jpg',title:['Investigate the signal','调查经营信号'],caption:['Competing explanations remain open until observations change the evidence.','在现场观察改变证据之前，备选解释始终保留。']}
+};
+function caseArtifact(key,zh){
+ const t=(en,cn)=>zh?cn:en;
+ if(artifactCopy[key]){
+  const a=artifactCopy[key];return '<figure class="case-artifact"><img src="'+a.image+'" alt="'+a.title[zh?1:0]+'" loading="lazy"><figcaption>'+a.caption[zh?1:0]+'</figcaption><button class="artifact-button" data-artifact="'+key+'">'+a.title[zh?1:0]+'</button></figure>';
+ }
+ if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster.jpg?v=11"><source src="fieldframe-film/FieldFrame-Concept-v12-Mobile-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v12.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption><small class="music-credit">Tears In Rain — Scott Buckley · CC BY 4.0</small></figure>';
+ if(key==='strategy')return caseVisual('etp',zh);
+ if(key==='migration'){
+  const node=(name,detail)=>'<div class="diagram-node"><strong>'+name+'</strong><span>'+detail+'</span></div>';
+  return '<figure class="case-diagram diagram-j4c"><h3>'+t('A shared migration journey','共同的迁移旅程')+'</h3><div class="diagram-flow">'+node('Joule for Consultants',t('Analysis, guidance and planning','分析、指导与规划'))+'<span class="diagram-arrow" aria-hidden="true">↔</span>'+node('SAP Cloud ALM',t('Project tasks and testing','项目任务与测试'))+'<span class="diagram-arrow" aria-hidden="true">↔</span>'+node('Joule for Developers',t('Code remediation and unit testing','代码处理与单元测试'))+'</div><figcaption>'+t('The wider Migration and Modernization Assistants vision frames the consultant experience I worked on.','Migration and Modernization Assistants 的更广愿景，为我参与的顾问体验提供框架。')+'</figcaption></figure>';
+ }
+ if(key==='shell')return '<figure class="shell-study"><div><h4>'+t('Starting point','起点')+'</h4><strong>'+t('Existing Joule shell','原有 Joule shell')+'</strong><p>'+t('Product identity and entry points constrained by the shared shell.','产品独立身份与入口受共享 shell 限制。')+'</p></div><div><h4>'+t('Design direction','设计方向')+'</h4><strong>New Experience</strong><p>'+t('A distinct application shell, clearer information architecture and connected priority workflows.','独立应用 shell、清晰信息架构与连贯的重点流程。')+'</p></div><figcaption>'+t('The consultant experience is my design focus within the wider migration journey.','顾问体验是我在更广迁移旅程中的设计重点。')+'</figcaption></figure>';
+ if(key==='technology')return '<div class="task-comparison"><table><caption>'+t('Choose the automation from the task','从任务判断自动化方案')+'</caption><thead><tr><th>'+t('Task','任务')+'</th><th>'+t('Starting point','起点')+'</th><th>'+t('Question to test','待验证问题')+'</th></tr></thead><tbody><tr><th>'+t('Sealed tote transport','封装料箱运输')+'</th><td>AMR / Fleet</td><td>'+t('Correct transfer, checking effort and recovery.','正确交接、核验投入与恢复。')+'</td></tr><tr><th>'+t('Rigid packaged-item placement','硬包装物品放置')+'</th><td>'+t('Dedicated gripper or scripted motion; compare VLA if variation warrants it.','专用夹具或脚本动作；变化需要时比较 VLA。')+'</td><td>'+t('Variation tolerance and verified placement cost.','变化容忍度与正确放置成本。')+'</td></tr><tr><th>'+t('Loose garment picking','柔性衣物拣取')+'</th><td>'+t('Human picking; bounded offline VLA/WAM research.','人工拣取；限定范围的离线 VLA／WAM 研究。')+'</td><td>'+t('Grasp reliability, held-out garments and human takeover.','抓取可靠性、留出衣物与人工接管。')+'</td></tr></tbody></table><p>'+t('VLA links visual observations and language instructions to actions. WAM explores future visual states and actions jointly. Both remain research candidates here.','VLA 将视觉观察与语言指令连接到动作；WAM 探索联合建模未来视觉状态与动作。在这里，两者仍是研究候选。')+'</p><button class="artifact-button" data-artifact="technology">'+t('Compare task conditions','比较任务条件')+'</button></div>';
+ return '';
 }
+function renderCase(){
+ if(!activeCase)return;
+ const zh=window.portfolioLanguage==='zh',item=(zh?CASES_ZH:CASES)[activeCase];
+ const top='<div class="case-top"><p class="case-category">'+item.category+'</p><h2 id="case-title">'+item.title+'</h2><p class="case-lead">'+item.lead+'</p><p class="case-context">'+(item.context||'')+'</p></div>';
+ const story='<div class="case-story">'+item.sections.map(([title,body,artifact])=>'<section class="case-section"><h3>'+title+'</h3>'+body+(artifact&&!(activeCase==='insight'&&artifact==='insight')?caseArtifact(artifact,zh):'')+'</section>').join('')+'</div>';
+ const opening=activeCase==='j4c'?'migration':activeCase==='insight'?'insight':null;
+ $('case-content').innerHTML=top+(opening?caseArtifact(opening,zh):'')+story;
+}
+function closeArtifact(){if(artifactDialog.open)artifactDialog.close();artifactDialog.innerHTML='';}
+function openArtifact(key){
+ const zh=window.portfolioLanguage==='zh',a=artifactCopy[key]||{path:'fieldframe/physical-ai-lab.html',title:['Compare task conditions','比较任务条件']};
+ const url=new URL(a.path,location.href);url.searchParams.set('lang',zh?'zh':'en');url.searchParams.set('embed','1');
+ artifactDialog.innerHTML='<div class="artifact-toolbar"><h2 id="artifact-title">'+a.title[zh?1:0]+'</h2><button id="close-artifact">'+(zh?'返回案例':'Return to case')+' <span aria-hidden="true">×</span></button></div><iframe src="'+url.href+'" title="'+a.title[zh?1:0]+'"></iframe>';
+ $('close-artifact').addEventListener('click',closeArtifact);artifactDialog.showModal();
+}
+artifactDialog.addEventListener('close',()=>{artifactDialog.innerHTML='';});
+artifactDialog.addEventListener('click',e=>{if(e.target===artifactDialog)closeArtifact();});
 document.addEventListener('portfolio-language-change',()=>{const scroll=caseDialog.scrollTop;renderCase();caseDialog.scrollTop=scroll;});
 document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-case]');if(!button)return;
-  activeCase=button.dataset.case;renderCase();
-  if(!caseDialog.open)caseDialog.showModal();
-  caseDialog.scrollTop=0;document.body.classList.add('modal-open');
+ const artifact=event.target.closest('[data-artifact]');if(artifact){openArtifact(artifact.dataset.artifact);return;}
+ const button=event.target.closest('[data-case]');if(!button)return;
+ activeCase=button.dataset.case;renderCase();
+ document.querySelectorAll('video').forEach(v=>v.pause());
+ if(!caseDialog.open)caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');
 });
 $('close-case').addEventListener('click',()=>caseDialog.close());
-caseDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
-caseDialog.addEventListener('click',event=>{if(event.target===caseDialog){const rect=caseDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)caseDialog.close();}});
+caseDialog.addEventListener('close',()=>{closeArtifact();$('case-content').innerHTML='';document.body.classList.remove('modal-open');});
+caseDialog.addEventListener('click',event=>{if(event.target===caseDialog){const r=caseDialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)caseDialog.close();}});
 $('case-content').addEventListener('click',event=>{if(event.target.closest('[data-close-case]'))caseDialog.close();});

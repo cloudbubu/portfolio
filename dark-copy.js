@@ -3,3 +3,29 @@ Object.assign(PORTFOLIO_ZH, {"Previous version": "上一版 · 浅色", "AI inno
 Object.assign(PORTFOLIO_ZH, {"An independent extension of Earn the Price: translate replenishment intent into verified physical tasks. Compare an AMR/Fleet baseline with VLA and WAM exploration, then define the next validation gate.": "Earn the Price 的独立延伸：将补货意图转为可核验的物理任务，比较 AMR／Fleet 基线与 VLA、WAM 探索路径，明确下一步验证关口。", "Explore technology choices": "探索技术选型", "Cross-product collaboration, commercial judgment, physical execution and customer co-innovation. Each project makes a different product decision testable.": "跨产品协作、商业判断、物理执行与客户共创：每个项目都让一项产品决策可验证。", "Personal agents and narrative analytics: exploratory concepts with a clear product question and a next learning step.": "个人智能体与叙事分析：围绕明确产品问题，探索下一步学习。"});
 
 Object.assign(PORTFOLIO_ZH, {"An independent extension of Earn the Price for Bosideng | Snowflying down jackets and shell jackets. Assess AMR/Fleet automation and potential VLA/WAM applications, then define the next validation gate.": "Earn the Price 的独立延伸，围绕 Bosideng | Snowflying 的羽绒服与冲锋衣补货场景，评估 AMR／Fleet 自动化与 VLA／WAM 潜在应用，明确下一步验证关口。"});
+
+Object.assign(PORTFOLIO_ZH, {
+  "For Bosideng | Snowflying apparel replenishment, I explored how a business plan becomes a warehouse task. The design starts with AMR/Fleet transport and makes capacity, human review and verified receipt visible.": "围绕 Bosideng | Snowflying 的服装补货，我探索业务计划如何进入仓库任务。设计从 AMR／Fleet 搬运出发，让产能约束、人工复核与核验接收清晰可见。",
+  "Designing AI around": "围绕真实工作，",
+  "the work people do.": "设计 AI 体验。",
+  "Selected work": "精选作品",
+  "and the decisions behind it.": "与背后的设计判断。",
+  "Five projects, from customer discovery and commercial strategy to warehouse execution. The questions, design choices and next tests are different in each.": "五个项目，涉及客户发现、商业策略与仓库执行。每个项目都有自己的问题、设计取舍和下一步验证。",
+  "Existing Joule shell": "原有 Joule shell",
+  "Capabilities share a shell, but the consultant product needs clearer identity and entry points.": "能力共用一个 shell，但顾问产品需要更清晰的身份和入口。",
+  "A distinct application shell and information architecture connect the priority consultant workflows.": "独立应用 shell 与信息架构，连接顾问的重点工作流。",
+  "Planning review": "规划复核",
+  "Can this explanation": "这项解释，",
+  "be trusted?": "能作为判断依据吗？",
+  "The reviewer needs the measure, period and hierarchy behind a summary.": "复核者需要知道摘要背后的指标、期间与层级。",
+  "Supporting comments and their data context stay accessible.": "支持评论与数据上下文始终可查。",
+  "Inspect sources": "检查来源",
+  "Edit explanation": "编辑解释",
+  "Confirm posting": "确认写入",
+  "View my résumé": "查看简历",
+  "LinkedIn": "LinkedIn",
+  "New Experience": "New Experience",
+  "Joule Work · Warehouse handoff · Verified result": "Joule Work · 仓库交接 · 核验结果"
+});
+
+Object.assign(PORTFOLIO_ZH, {"AI for the work": "让 AI 服务", "people do.": "真实工作。", "Questions behind the work": "作品背后的问题", "Questions behind my work": "作品背后的问题", "How does a consultant find the next useful capability?": "顾问如何找到下一步需要的能力？", "Does a shorter explanation make review easier?": "解释变短，复核就会更轻松吗？", "What happens after a replenishment plan is approved?": "补货计划获批之后，还会发生什么？"});
