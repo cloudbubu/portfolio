@@ -18,11 +18,18 @@
 .innovation-studio #lab .field-feature figcaption{margin-top:20px;color:#c5d7d0}
 .innovation-studio #lab .field-feature .field-feature-music{color:#a7b4b1}
 
-/* A decision workspace, an open comparison, and a review document. */
-.innovation-studio .project-etp{align-items:center}
-.innovation-studio .project-etp .project-copy{order:1}
-.innovation-studio .project-etp .project-visual{order:0}
-.innovation-studio .project-etp .etp-mini{background:#1d1a17;border:0;border-radius:12px;padding:24px}
+/* Selected work shares one reading order and preview shell. */
+.innovation-studio #work .project{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.innovation-studio #work .project-copy{order:0;padding-top:0;min-width:0}
+.innovation-studio #work .project-visual{order:1}
+.innovation-studio #work .visual-panel{border:1px solid var(--project-line)!important;border-radius:18px!important;padding:32px!important}
+.innovation-studio #work .visual-panel-heading{margin:0 0 26px}
+.innovation-studio #work .visual-panel-heading h3{font-size:30px;font-weight:500;line-height:1.25;margin:14px 0 0}
+.innovation-studio #work :is(.etp-mini,.shell-home,.insight-review-preview){background:var(--preview-surface);border:0;border-radius:12px;padding:24px}
+.innovation-studio #work .visual-panel-footer{border-top:1px solid var(--project-line);padding-top:16px;margin:20px 0 0;font-size:15px;line-height:1.65}
+.innovation-studio .project-etp{--preview-surface:#1d1a17}
+.innovation-studio .project-j4c{--preview-surface:#162130}
+.innovation-studio .project-insight{--preview-surface:#211c2b}
 .innovation-studio .project-etp .mini-heading,
 .innovation-studio .project-etp .subtle{color:#d1c2b2}
 .innovation-studio .project-etp .chart-lines{opacity:.28}
@@ -34,22 +41,19 @@
 .innovation-studio .project-etp .evidence-icon{flex:0 0 auto}
 .innovation-studio .project-etp .visual-panel-footer{border-color:#67513c;color:#d3c6b7}
 
-.innovation-studio .project-j4c .visual-panel{background:transparent!important;border:0!important;border-radius:0!important;padding:24px 0 0!important}
-.innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border-top:1px solid #496382;padding-top:24px}
+.innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .innovation-studio .project-j4c .shell-home>div{background:transparent;border:0;border-radius:0;padding:0;min-width:0}
-.innovation-studio .project-j4c .shell-home>div+div{border-left:2px solid var(--project-accent);padding-left:24px}
+.innovation-studio .project-j4c .shell-home>div+div{border-left:1px solid var(--project-line);padding-left:24px}
 .innovation-studio .project-j4c .shell-home strong{font-size:20px;line-height:1.5;display:block}
 .innovation-studio .project-j4c .shell-home>div+div strong{color:var(--project-accent)}
 .innovation-studio .project-j4c .shell-home p{font-size:16px;line-height:1.8;margin-top:14px}
-.innovation-studio .project-j4c .visual-panel-footer{border:0;padding-top:8px;color:#a6b6cc}
+.innovation-studio .project-j4c .visual-panel-footer{color:#b9c9de}
 
-.innovation-studio .project-insight .visual-panel{border:0!important;border-left:3px solid var(--project-accent)!important;border-radius:0 16px 16px 0!important}
-.innovation-studio .project-insight .insight-review-preview{padding:0;background:transparent;border-radius:0}
-.innovation-studio .project-insight .review-context{color:var(--project-accent);margin-top:28px}
+.innovation-studio .project-insight .review-context{color:var(--project-accent);margin-top:0}
 .innovation-studio .project-insight .insight-review-preview h4{font-size:26px;max-width:22ch}
 .innovation-studio .project-insight .insight-review-preview p{color:#d0c8db}
-.innovation-studio .project-insight .review-source{background:#211c2b;border:0;border-radius:8px;padding:18px 20px;color:#ddd4e8}
-.innovation-studio .project-insight .review-actions{border-color:#675778;color:#ddd1ef;gap:18px;flex-wrap:wrap}
+.innovation-studio .project-insight .review-source{margin:20px 0 0;background:#30283d;border:0;border-radius:8px;padding:16px;color:#ddd4e8}
+.innovation-studio .project-insight .review-actions{display:flex;border-color:#675778;color:#ddd1ef;gap:18px;flex-wrap:wrap}
 
 /* The career story is a progression, not another set of filled cards. */
 .innovation-studio .journey-strip{border:0;padding:0;gap:36px;margin:44px 0 64px}
@@ -92,6 +96,8 @@
 
 @media(max-width:1100px){
  .innovation-studio .project{gap:40px}
+ .innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr);gap:20px}
+ .innovation-studio .project-j4c .shell-home>div+div{border-left:0;border-top:1px solid var(--project-line);padding:20px 0 0}
  .innovation-studio #lab .field-feature{gap:40px}
  .innovation-studio .credential-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
  .innovation-studio .credential-card{min-height:290px}
@@ -99,17 +105,15 @@
 }
 @media(max-width:760px){
  .innovation-studio #lab .field-feature{grid-template-columns:minmax(0,1fr);gap:32px}
- .innovation-studio .project-etp .project-copy{order:0}
- .innovation-studio .project-etp .project-visual{order:1}
+ .innovation-studio #work .project{grid-template-columns:minmax(0,1fr)}
  .innovation-studio .project{gap:28px}
  .innovation-studio .project .visual-panel{padding:24px!important}
  .innovation-studio .project .visual-panel h3{font-size:27px}
- .innovation-studio .project-etp .etp-mini{padding:18px}
+ .innovation-studio #work .visual-panel{padding:24px!important}
+ .innovation-studio #work .visual-panel-heading h3{font-size:27px}
+ .innovation-studio #work :is(.etp-mini,.shell-home,.insight-review-preview){padding:18px}
  .innovation-studio .project-etp .strategy-options{flex-wrap:wrap;gap:8px}
  .innovation-studio .project-etp .strategy-options span{font-size:13px}
- .innovation-studio .project-j4c .visual-panel{padding:8px 0 0!important}
- .innovation-studio .project-j4c .shell-home{grid-template-columns:minmax(0,1fr);gap:22px}
- .innovation-studio .project-j4c .shell-home>div+div{padding-left:18px}
  .innovation-studio .project-j4c .shell-home strong{font-size:20px}
  .innovation-studio .project-j4c .shell-home p{font-size:15px;margin-top:10px}
  .innovation-studio .project-insight .insight-review-preview h4{font-size:24px}
