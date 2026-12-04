@@ -238,3 +238,9 @@ Object.assign(PORTFOLIO_ZH, {
   "Code remediation and unit testing": "代码处理与单元测试",
   "Entry points · Context handoffs · Product responsibilities": "产品入口 · 上下文传递 · 产品职责"
 });
+
+Object.assign(PORTFOLIO_ZH, {
+  "Find problems worth solving.": "找到值得解决的问题，",
+  "Make informed product choices.": "做出有依据的产品选择。",
+  "Test it with evidence.": "通过研究与实验验证。"
+});
