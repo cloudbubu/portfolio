@@ -1,0 +1,12 @@
+/* Preserve the full demo canvas and its captions at every viewport size. */
+.case-film.etp-case-film video.etp-film{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:128 / 85;
+ object-fit:contain;
+ background:#0a0f12;
+ border:1px solid var(--project-line,#ced7e3);
+ border-radius:10px;
+}
+.etp-case-film{overflow:hidden}
