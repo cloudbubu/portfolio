@@ -244,3 +244,11 @@ Object.assign(PORTFOLIO_ZH, {
   "Make informed product choices.": "做出有依据的产品选择。",
   "Test it with evidence.": "通过研究与实验验证。"
 });
+
+Object.assign(PORTFOLIO_ZH, {
+  "When a replenishment plan meets warehouse constraints, who decides the next step, and on what evidence?": "当补货计划遇到现场限制，谁该根据什么信息，决定下一步？",
+  "For Bosideng | Snowflying apparel replenishment, FieldFrame brings the plan, warehouse constraints and site evidence into one Joule Work task. Each role makes its own decision, and verified progress returns to the original task.": "围绕 Bosideng | Snowflying 的服装补货，FieldFrame 将业务计划、仓库约束和现场核验证据放进同一个 Joule Work 任务，让每个角色完成自己负责的决定，并把核验后的进度带回原任务。",
+  "Business owner: approve the plan": "业务负责人：批准计划",
+  "Warehouse coordinator: release the task": "仓库协调员：下达任务",
+  "Frontline operator: verify receipt": "操作员：核验收货"
+});

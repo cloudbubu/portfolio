@@ -36,3 +36,12 @@ const FIELD_FRAME_ZH = {
   "Film chapters": "视频章节",
   "Physical AI technology exploration": "Physical AI 技术探索"
 };
+
+Object.assign(FIELD_FRAME_ZH, {
+  "When a replenishment plan meets warehouse constraints, who decides the next step, and on what evidence?": "当补货计划遇到现场限制，谁该根据什么信息，决定下一步？",
+  "FieldFrame brings the business plan, warehouse constraints and site evidence into one Joule Work task. Business owners, warehouse coordinators and frontline operators each make the decisions they are responsible for, and verified progress returns to the original task.": "FieldFrame 将业务计划、仓库约束和现场核验证据放进同一个 Joule Work 任务，让业务负责人、仓库协调员和操作员分别完成自己负责的决定，并把核验后的进度带回原任务。",
+  "I extended the question behind Earn the Price into warehouse execution: how can each person act on the business goal, the site constraints and the evidence they need to make a decision?": "我把 Earn the Price 的问题延伸到仓库执行：怎样让每个参与者都能依据业务目标、现场约束和所需证据，完成自己负责的决定？",
+  "In the film, the business owner reviews the required apparel SKU, available inventory and preparation cutoff alongside the two-hour handling limit. The owner approves a 180-unit first wave and defers 60 units from the original 240-unit plan before the warehouse proceeds.": "视频示例中，业务负责人将服装 SKU、可用库存和备货截止时间，与两小时的搬运能力一起审核，确认首批执行 180 件、原计划中的其余 60 件延后，再交给仓库执行。",
+  "The warehouse coordinator checks the approved task against tote weight, operating area and transport service before release. I chose one AMR with a passive tote trailer for transport between known stations, with people picking individual garments. Third-party Fleet management assigns the vehicle and route; Joule Work keeps the business goal, approval and execution conditions attached to the replenishment task.": "仓库协调员依据已批准的任务，核对料箱重量、作业区域和搬运服务是否匹配，再下达任务。我选择一台 AMR 牵引料箱拖车，在固定工位之间运输，单件服装由人员拣选。第三方车队管理系统负责车辆分配和路线；Joule Work 保留业务目标、批准记录和执行条件，让现场动作始终对应原补货任务。",
+  "The frontline operator compares the tote identity, apparel SKU and count with the task requirements before confirming receipt. I bring site images, task requirements and verification status into the same Space so the operator can inspect the evidence before deciding. Each role contributes its own decision to the original task.": "操作员将实物的料箱标识、服装 SKU 和数量与任务要求逐项核对，再决定是否确认收货。我把现场图片、任务要求与核验状态放在同一个 Space 中，让操作员能在确认前查到依据。每个角色作出的决定，都与原任务保持关联。"
+});

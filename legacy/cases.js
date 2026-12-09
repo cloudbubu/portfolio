@@ -77,22 +77,26 @@ const CASES = {
   "field": {
     "title": "FieldFrame",
     "category": "Physical AI",
-    "lead": "Carry a replenishment decision into a verified warehouse result.",
+    "lead": "When a replenishment plan meets warehouse constraints, who decides the next step, and on what evidence?",
     "context": "Independent extension inspired by Earn the Price · Use-case framing, technology choices and interaction design",
     "sections": [
       [
-        "A commercial plan has to fit the floor",
-        "<p>For Bosideng | Snowflying down jackets and shell jackets, replenishment depends on the right SKU, available stock and handling capacity. The concept revises a 240-unit proposal to a 180-unit wave because the illustrated two-hour handling window cannot support the original quantity.</p>",
+        "Keep the decision and its evidence in one task",
+        "<p>FieldFrame brings the business plan, warehouse constraints and site evidence into one Joule Work task. Business owners, warehouse coordinators and frontline operators each make the decisions they are responsible for, and verified progress returns to the original task.</p>"
+      ],
+      [
+        "Review the plan against warehouse capacity",
+        "<p>For Bosideng | Snowflying down jackets and shell jackets, replenishment depends on the right SKU, available inventory and preparation cutoff. In the film, the two-hour handling window cannot support the original 240-unit plan. The business owner reviews the replenishment goal alongside warehouse capacity and approves a 180-unit first wave, deferring 60 units before the warehouse proceeds.</p>",
         "film"
       ],
       [
-        "Assign the work to the capability it needs",
-        "<p>I chose one AMR with a passive tote trailer for bounded transport between stations. People pick the garments. Third-party Fleet management assigns the vehicle and route; Joule Work holds the business intent, plan review and release. This makes the robot action a service to the replenishment task.</p>",
+        "Check execution conditions before release",
+        "<p>The warehouse coordinator checks the approved task against tote weight, operating area and transport service before release. I chose one AMR with a passive tote trailer for transport between known stations, with people picking individual garments. Third-party Fleet management assigns the vehicle and route; Joule Work keeps the business goal, approval and execution conditions attached to the replenishment task.</p>",
         "technology"
       ],
       [
-        "Make the exception interrupt the handoff",
-        "<p>Selecting T-108 when the task expects T-104 pauses confirmation. Voice expresses intent and pointing identifies the object; an independent scan, SKU check and count govern receipt. The prototype makes business approval, warehouse release and operator verification distinct.</p>",
+        "Confirm receipt from site evidence",
+        "<p>Selecting T-108 when the task expects T-104 pauses confirmation. The frontline operator independently scans the tote and checks its identity, apparel SKU and count against the task before confirming receipt. Voice expresses intent and pointing identifies the object; neither replaces verification. I bring site images, task requirements and verification status into the same Space so the operator can inspect the evidence before deciding.</p>",
         "field"
       ],
       [
