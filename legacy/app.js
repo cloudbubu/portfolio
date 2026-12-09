@@ -15,7 +15,7 @@ function caseArtifact(key,zh){
  if(artifactCopy[key]){
   const a=artifactCopy[key],imageAttrs=key==='field'?' width="1280" height="800" srcset="assets/case-field-space-640.webp 640w, assets/case-field-space-1280.webp 1280w" sizes="(max-width: 700px) calc(100vw - 48px), min(100vw - 160px, 1056px)" loading="eager" decoding="async"':' loading="lazy" decoding="async"';return '<figure class="case-artifact"><img src="'+a.image+'" alt="'+a.title[zh?1:0]+'"'+imageAttrs+'><figcaption>'+a.caption[zh?1:0]+'</figcaption><button class="artifact-button" data-artifact="'+key+'">'+a.title[zh?1:0]+'</button></figure>';
  }
- if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster-web.webp"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-900p.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption><small class="music-credit">Tears In Rain — Scott Buckley · CC BY 4.0</small></figure>';
+ if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster-web.webp"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v12-Web-900p.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption></figure>';
  if(key==='strategy')return caseVisual('etp',zh);
  if(key==='migration'){
   const node=(name,detail)=>'<div class="diagram-node"><strong>'+name+'</strong><span>'+detail+'</span></div>';
@@ -31,7 +31,8 @@ function renderCase(){
  const top='<div class="case-top"><p class="case-category">'+item.category+'</p><h2 id="case-title">'+item.title+'</h2><p class="case-lead">'+item.lead+'</p><p class="case-context">'+(item.context||'')+'</p></div>';
  const story='<div class="case-story">'+item.sections.map(([title,body,artifact])=>'<section class="case-section"><h3>'+title+'</h3>'+body+(artifact&&!(activeCase==='insight'&&artifact==='insight')?caseArtifact(artifact,zh):'')+'</section>').join('')+'</div>';
  const opening=activeCase==='j4c'?'migration':activeCase==='insight'?'insight':null;
- $('case-content').innerHTML=top+(opening?caseArtifact(opening,zh):'')+story;
+ const credits=activeCase==='field'?'<footer class="case-attribution">'+(zh?"<details class=\"music-credits\" id=\"case-music-credits\"><summary>音乐署名</summary><p><a href=\"https://www.scottbuckley.com.au/library/tears-in-rain/\">Tears In Rain</a> · <a href=\"https://www.scottbuckley.com.au/\">Scott Buckley</a> · <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a></p><p>本片使用改编片段。</p></details>":"<details class=\"music-credits\" id=\"case-music-credits\"><summary>Music credits</summary><p><a href=\"https://www.scottbuckley.com.au/library/tears-in-rain/\">Tears In Rain</a> \u00b7 <a href=\"https://www.scottbuckley.com.au/\">Scott Buckley</a> \u00b7 <a href=\"https://creativecommons.org/licenses/by/4.0/\" rel=\"license\">CC BY 4.0</a></p><p>Adapted for this film.</p></details>")+'</footer>':'';
+ $('case-content').innerHTML=top+(opening?caseArtifact(opening,zh):'')+story+credits;
  observeArtifact();
 }
 let artifactURL='', artifactObserver=null;

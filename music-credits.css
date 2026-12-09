@@ -1,0 +1,10 @@
+/* Attribution belongs with project details, apart from the project narrative. */
+.music-credits{color:var(--muted,#aab7c7);font-size:13px;line-height:1.8;max-width:100%;text-align:left}
+.music-credits summary{cursor:pointer;width:fit-content;min-height:32px;padding:4px 0}
+.music-credits summary:focus-visible{outline:2px solid var(--cyan,#8ab5ff);outline-offset:4px}
+.music-credits p{display:block;margin:8px 0 0;font-size:13px;line-height:1.8;max-width:100%}
+.music-credits p+p{margin-top:2px}
+.music-credits a{color:inherit;font-size:inherit;text-decoration:underline;text-underline-offset:3px}
+.music-credits a:hover{color:var(--ink,#f2f4f7)}
+#case-content .case-attribution{display:block;margin:8px 0 0;padding:20px 0 0;border-top:1px solid var(--line,#3b4a60)}
+.film-attribution{margin-top:28px;padding-top:16px;border-top:1px solid #303943}

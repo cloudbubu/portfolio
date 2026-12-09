@@ -45,3 +45,5 @@ Object.assign(FIELD_FRAME_ZH, {
   "The warehouse coordinator checks the approved task against tote weight, operating area and transport service before release. I chose one AMR with a passive tote trailer for transport between known stations, with people picking individual garments. Third-party Fleet management assigns the vehicle and route; Joule Work keeps the business goal, approval and execution conditions attached to the replenishment task.": "仓库协调员依据已批准的任务，核对料箱重量、作业区域和搬运服务是否匹配，再下达任务。我选择一台 AMR 牵引料箱拖车，在固定工位之间运输，单件服装由人员拣选。第三方车队管理系统负责车辆分配和路线；Joule Work 保留业务目标、批准记录和执行条件，让现场动作始终对应原补货任务。",
   "The frontline operator compares the tote identity, apparel SKU and count with the task requirements before confirming receipt. I bring site images, task requirements and verification status into the same Space so the operator can inspect the evidence before deciding. Each role contributes its own decision to the original task.": "操作员将实物的料箱标识、服装 SKU 和数量与任务要求逐项核对，再决定是否确认收货。我把现场图片、任务要求与核验状态放在同一个 Space 中，让操作员能在确认前查到依据。每个角色作出的决定，都与原任务保持关联。"
 });
+
+Object.assign(FIELD_FRAME_ZH, {"Music credits": "音乐署名", "Adapted for this film.": "本片使用改编片段。"});
