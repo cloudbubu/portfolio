@@ -47,3 +47,5 @@ Object.assign(FIELD_FRAME_ZH, {
 });
 
 Object.assign(FIELD_FRAME_ZH, {"Music credits": "音乐署名", "Adapted for this film.": "本片使用改编片段。"});
+
+Object.assign(FIELD_FRAME_ZH, {"Inspired by Earn the Price's apparel business context, FieldFrame independently explores warehouse replenishment and verification.": "受 Earn the Price 的服装经营场景启发，FieldFrame 独立探索仓库补货的执行与核验。"});

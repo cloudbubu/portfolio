@@ -78,7 +78,7 @@ const CASES_ZH = {
     "title": "FieldFrame",
     "category": "Physical AI 探索",
     "lead": "当补货计划遇到现场限制，谁该根据什么信息，决定下一步？",
-    "context": "受 Earn the Price 启发的独立延伸 · 场景定义、技术选型与交互设计",
+    "context": "受 Earn the Price 的服装经营场景启发，FieldFrame 独立探索仓库补货的执行与核验。",
     "sections": [
       [
         "把决定与依据放在同一个任务里",

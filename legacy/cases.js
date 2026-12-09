@@ -78,7 +78,7 @@ const CASES = {
     "title": "FieldFrame",
     "category": "Physical AI",
     "lead": "When a replenishment plan meets warehouse constraints, who decides the next step, and on what evidence?",
-    "context": "Independent extension inspired by Earn the Price · Use-case framing, technology choices and interaction design",
+    "context": "Inspired by Earn the Price's apparel business context, FieldFrame independently explores warehouse replenishment and verification.",
     "sections": [
       [
         "Keep the decision and its evidence in one task",

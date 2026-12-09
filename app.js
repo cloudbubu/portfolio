@@ -15,7 +15,7 @@ function caseArtifact(key,zh){
  if(artifactCopy[key]){
   const a=artifactCopy[key];return '<figure class="case-artifact"><img src="'+a.image+'" alt="'+a.title[zh?1:0]+'" loading="lazy"><figcaption>'+a.caption[zh?1:0]+'</figcaption><button class="artifact-button" data-artifact="'+key+'">'+a.title[zh?1:0]+'</button></figure>';
  }
- if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster.jpg?v=11"><source src="fieldframe-film/FieldFrame-Concept-v12-Mobile-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v12.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption><small class="music-credit">Tears In Rain — Scott Buckley · CC BY 4.0</small></figure>';
+ if(key==='film')return '<figure class="case-artifact case-film"><video controls playsinline preload="metadata" poster="fieldframe-film/poster.jpg?v=11"><source src="fieldframe-film/FieldFrame-Concept-v13-Web-720p.mp4" type="video/mp4" media="(max-width:760px)"><source src="fieldframe-film/FieldFrame-Concept-v13-Web-900p.mp4" type="video/mp4"></video><figcaption>'+t('The same task moves from Joule Work to the station and returns with verified progress.','同一个任务从 Joule Work 进入工位，再带回核验后的进度。')+'</figcaption><small class="music-credit">Tears In Rain — Scott Buckley · CC BY 4.0</small></figure>';
  if(key==='strategy')return caseVisual('etp',zh);
  if(key==='migration'){
   const node=(name,detail)=>'<div class="diagram-node"><strong>'+name+'</strong><span>'+detail+'</span></div>';
