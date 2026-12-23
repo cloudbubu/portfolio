@@ -1,0 +1,41 @@
+/* Personal work first: fewer surfaces, actual artifacts, plain language. */
+.personal-preview{--preview-text:#eeeae3;--preview-muted:#b5b2ac;--preview-line:#36383a;--preview-accent:#bcc9d9}
+body.innovation-studio.personal-preview{background:#17191b;color:var(--preview-text)}
+.innovation-studio.personal-preview .header{background:transparent}
+.innovation-studio.personal-preview .hero{grid-template-columns:1.15fr 1fr;gap:100px;padding:74px 0 72px;border-bottom:1px solid var(--preview-line)}
+.innovation-studio.personal-preview .hero .intro{color:#c4c1bb;font-size:19px;margin-bottom:24px;font-weight:500}
+.innovation-studio.personal-preview .hero h1{font-size:clamp(42px,4.8vw,66px);font-weight:500;line-height:1.15;letter-spacing:-.045em;max-width:15ch}
+.personal-preview .personal-intro>p{font-size:18px;line-height:1.75;color:#bdbab4;margin-bottom:18px}
+.personal-preview .personal-intro .hero-footnote{font-size:14px;margin-top:24px;color:#a39f98}
+.innovation-studio.personal-preview .hero-actions{margin-top:24px;gap:24px}
+.innovation-studio.personal-preview .button.primary{background:#e3ded4;border-color:#e3ded4;color:#232426;font-weight:500}
+.innovation-studio.personal-preview a.text-link{color:#d1cbc1}
+.innovation-studio.personal-preview .compare-entry{font-size:12px;color:#99948b;text-decoration:underline;text-underline-offset:4px}
+.innovation-studio.personal-preview #work,.innovation-studio.personal-preview #lab,.innovation-studio.personal-preview #about{--chapter-color:#c2bbae;padding-top:55px}
+.innovation-studio.personal-preview .section-marker{color:#b6afa2!important;font-size:18px!important;margin-bottom:16px!important;font-weight:500}
+.innovation-studio.personal-preview .section-heading h2,.innovation-studio.personal-preview .about-intro h2{font-size:40px;font-weight:500;letter-spacing:-.035em}
+.innovation-studio.personal-preview .section-heading>p{color:#aaa69f;font-size:16px}
+.innovation-studio.personal-preview .project,.innovation-studio.personal-preview .lab-section .field-feature{grid-template-columns:1fr 1.35fr;gap:64px;border-color:var(--preview-line);align-items:start;padding:48px 0}
+.innovation-studio.personal-preview .project-copy h3{font-size:31px;font-weight:500}
+.innovation-studio.personal-preview .project-thesis{font-size:23px;font-weight:400;line-height:1.5;color:#e6e0d7}
+.innovation-studio.personal-preview .project-meta{color:#bfb8aa!important;font-size:14px}
+.innovation-studio.personal-preview .project-copy>p:not(.project-thesis){color:#b9b5ae;font-size:16px;line-height:1.8}
+.innovation-studio.personal-preview .project-copy .case-link{background:transparent;border:0;border-bottom:1px solid #8c8982;border-radius:0;color:#d9d2c7;padding:8px 0;min-height:44px;font-weight:500}
+.innovation-studio.personal-preview .personal-artifact{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;margin:0;min-height:0;order:1;border-radius:16px;overflow:hidden}
+.innovation-studio.personal-preview .personal-artifact img,.innovation-studio.personal-preview .personal-artifact video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#202326;border:1px solid #3c3d3f;border-radius:16px}
+.innovation-studio.personal-preview .personal-artifact video{aspect-ratio:16/9;object-fit:contain}
+.innovation-studio.personal-preview .personal-artifact figcaption{color:#a59f93;font-size:13px;line-height:1.6;margin-top:12px}
+.innovation-studio.personal-preview .collaboration-artifact{background:transparent!important;border:0!important;box-shadow:none!important;padding:18px 0!important;min-height:0}
+.innovation-studio.personal-preview .shell-home>div{background:transparent;border:0;border-bottom:1px solid #494743;border-radius:0;padding:18px 0}
+.innovation-studio.personal-preview .shell-home strong{color:#e0d9cc;font-size:22px;font-weight:500}
+.innovation-studio.personal-preview .shell-home p{color:#a9a49a}
+.innovation-studio.personal-preview .visual-panel-footer{color:#a59f93;border-color:#494743;font-size:14px}
+.innovation-studio.personal-preview .field-feature-flow li,.innovation-studio.personal-preview .field-feature-flow svg{color:#c4bba9}
+.innovation-studio.personal-preview .journey-strip article,.innovation-studio.personal-preview .credential-card,.innovation-studio.personal-preview .early-project,.innovation-studio.personal-preview .development-row article{background:transparent;border:0;border-top:1px solid #494743;box-shadow:none;border-radius:0}
+.innovation-studio.personal-preview .credential-card{padding:22px 8px}
+.innovation-studio.personal-preview .credential-kind,.innovation-studio.personal-preview .credential-issuer,.innovation-studio.personal-preview .early-organizer,.innovation-studio.personal-preview .early-event,.innovation-studio.personal-preview .early-city,.innovation-studio.personal-preview .development-label{color:#b5ad9c!important}
+.innovation-studio.personal-preview .credential-monogram,.innovation-studio.personal-preview .journey-mark{background:#31312f;color:#d6cdbd}
+.innovation-studio.personal-preview .credential-link{color:#d1c6b4}
+.innovation-studio.personal-preview footer{border-color:#494743;color:#a49c8e}
+@media(max-width:900px){.innovation-studio.personal-preview .hero{gap:40px}.innovation-studio.personal-preview .project,.innovation-studio.personal-preview .lab-section .field-feature{gap:32px}}
+@media(max-width:760px){.innovation-studio.personal-preview .hero{grid-template-columns:1fr;gap:28px;padding:40px 0}.innovation-studio.personal-preview .hero h1{font-size:44px;max-width:none}.personal-preview .personal-intro>p{font-size:16px}.innovation-studio.personal-preview .project,.innovation-studio.personal-preview .lab-section .field-feature{grid-template-columns:1fr;gap:25px;padding:32px 0}.innovation-studio.personal-preview .section-heading h2,.innovation-studio.personal-preview .about-intro h2{font-size:33px}.innovation-studio.personal-preview .project-copy h3{font-size:29px}.innovation-studio.personal-preview .project-thesis{font-size:22px}}
