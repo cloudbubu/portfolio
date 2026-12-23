@@ -39,3 +39,7 @@ body.innovation-studio.personal-preview{background:#17191b;color:var(--preview-t
 .innovation-studio.personal-preview footer{border-color:#494743;color:#a49c8e}
 @media(max-width:900px){.innovation-studio.personal-preview .hero{gap:40px}.innovation-studio.personal-preview .project,.innovation-studio.personal-preview .lab-section .field-feature{gap:32px}}
 @media(max-width:760px){.innovation-studio.personal-preview .hero{grid-template-columns:1fr;gap:28px;padding:40px 0}.innovation-studio.personal-preview .hero h1{font-size:44px;max-width:none}.personal-preview .personal-intro>p{font-size:16px}.innovation-studio.personal-preview .project,.innovation-studio.personal-preview .lab-section .field-feature{grid-template-columns:1fr;gap:25px;padding:32px 0}.innovation-studio.personal-preview .section-heading h2,.innovation-studio.personal-preview .about-intro h2{font-size:33px}.innovation-studio.personal-preview .project-copy h3{font-size:29px}.innovation-studio.personal-preview .project-thesis{font-size:22px}}
+.innovation-studio.personal-preview .migration-home{background:transparent;border:0;padding:0;border-radius:0;box-shadow:none}
+.innovation-studio.personal-preview .migration-home>div{background:transparent;border:0;border-bottom:1px solid #494743;padding:20px 0;border-radius:0}
+.innovation-studio.personal-preview .migration-home strong{color:#e0d9cc;font-size:22px;font-weight:500}
+.innovation-studio.personal-preview .migration-home span{color:#aaa49a}
