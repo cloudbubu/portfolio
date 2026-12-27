@@ -107,10 +107,10 @@
   function drawer(open){document.body.classList.toggle('nav-open',open);$('#mobile-nav-toggle').setAttribute('aria-expanded',String(open));$('#main').inert=open;if(open)$('#mobile-nav-close').focus();else $('#mobile-nav-toggle').focus();}
   $('#mobile-nav-toggle').onclick=()=>drawer(true);$('#mobile-nav-close').onclick=()=>drawer(false);$('#mobile-nav-backdrop').onclick=()=>drawer(false);
   $('#language').onclick=()=>{lang=lang==='en'?'zh':'en';render();};$('#share-top').onclick=()=>go(4);
-  $('#rgm-home').onclick=()=>location.href='../';$('#collapse-nav').onclick=()=>document.body.classList.toggle('collapsed');
-  $('#nav-spaces').onclick=e=>{e.preventDefault();if(document.body.classList.contains('nav-open'))drawer(false);go(0);};$('#nav-discover').onclick=e=>{e.preventDefault();location.href='index.html';};
+  $('#rgm-home').onclick=()=>location.href=PrototypeLinks.url('../');$('#collapse-nav').onclick=()=>document.body.classList.toggle('collapsed');
+  $('#nav-spaces').onclick=e=>{e.preventDefault();if(document.body.classList.contains('nav-open'))drawer(false);go(0);};$('#nav-discover').onclick=e=>{e.preventDefault();location.href=PrototypeLinks.url('index.html');};
   document.querySelectorAll('.rgm-sidebar a[aria-disabled]').forEach(a=>a.onclick=e=>e.preventDefault());
-  $('.rgm-sidebar [data-name=profile]').onclick=()=>location.href='../#about';$('.rgm-sidebar [data-name=notifications]').onclick=()=>message(['No new notifications.','暂无新通知。']);
+  $('.rgm-sidebar [data-name=profile]').onclick=()=>location.href=PrototypeLinks.url('../#about');$('.rgm-sidebar [data-name=notifications]').onclick=()=>message(['No new notifications.','暂无新通知。']);
   $('#scene-close').onclick=()=>$('#scene-dialog').close();$('#scene-dialog').onclick=e=>{if(e.target===$('#scene-dialog'))$('#scene-dialog').close();};
   $('#datareel-app').addEventListener('click',async e=>{
     const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;

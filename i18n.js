@@ -37,9 +37,11 @@
     document.querySelectorAll('a[href]').forEach(link=>{
       const url=new URL(link.href,location.href);
       if(url.origin!==location.origin)return;
+      if(link.getAttribute('href')?.startsWith('#'))return;
       const fieldPage=/\/fieldframe\/(?:index\.html)?$/.test(url.pathname);
-      const portfolioPage=/(?:^|\/)(?:index|light)\.html$/.test(url.pathname);
-      if(!fieldPage&&!portfolioPage&&url.pathname!==home?.pathname)return;
+      const portfolioPage=/(?:^|\/)(?:index|light|personal-preview)\.html$/.test(url.pathname);
+      const prototypePage=/\/(?:fieldframe|etp-fieldframe-joule-work|insightloop|datareel)\/(?:[^/]+\.html)?$/.test(url.pathname);
+      if(!fieldPage&&!portfolioPage&&!prototypePage&&url.pathname!==home?.pathname)return;
       url.searchParams.set('lang',window.portfolioLanguage);
       link.href=url.href;
     });

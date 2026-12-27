@@ -12,7 +12,7 @@
     baseSceneRender();
     const banner = document.createElement('p');
     banner.id = 'walkthrough-scene-note';
-    banner.textContent = new URLSearchParams(location.search).get('lang') === 'zh' ? '场景预置 · 示例数据 · 无真实系统连接' : 'Preset scene · sample data · no live system connection';
+    banner.textContent = 'Preset scene · sample data · no live system connection';
     banner.style.cssText = 'margin:0 0 12px;font-size:13px;line-height:1.6;color:#52647b';
     main.querySelector('.space-heading')?.after(banner);
   };

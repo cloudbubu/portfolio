@@ -28,7 +28,7 @@ const FIELD_FRAME_ZH = {
   "Replenishment review and receipt": "补货审核与收货确认",
   "Arrival is not yet business completion": "货物到站之后，还要确认系统更新",
   "A local receipt records what arrived. The reviewer checks permitted result fields and the destination before returning progress to the original SAP Joule Work task. SAP acknowledgment remains separate from the local receipt.": "现场收货记录说明实际收到什么。审核者确认允许回传的内容和目标后，再把进度写回原 SAP Joule Work 任务。现场已记录与 SAP 已确认，分别呈现。",
-  "In the film’s illustrative 180-unit plan, one checked tote contributes 10 received units; 170 remain open. The interactive prototype uses a smaller fixture for the same logic. I modeled the handoffs and recovery states without a connected robot, Fleet or SAP system.": "视频的 180 件示例计划中，核验一个料箱后记录已收到 10 件，另有 170 件待完成。交互原型用较小的示例展示同一流程，覆盖交接与异常恢复，目前未连接真实机器人、车队管理系统或 SAP。",
+  "In the film’s illustrative 180-unit plan, one checked tote contributes 10 received units; 170 remain open. The interactive prototype uses the same 180-unit first wave and 10-unit first tote. I modeled the handoffs and recovery states without a connected robot, Fleet or SAP system.": "视频的 180 件示例计划中，核验一个料箱后记录已收到 10 件，另有 170 件待完成。交互原型沿用 180 件首批计划与首箱 10 件的口径，覆盖交接与异常恢复，目前未连接真实机器人、车队管理系统或 SAP。",
   "The next test compares correct transfers, total handling and checking effort, human interruptions and recovery with the current scan-and-task workflow. That evidence should determine whether to extend the automation.": "下一步要与现有扫码作业流程比较：交接是否正确，搬运与核验一共需要多少投入，人员需要介入多少次，以及异常后能否恢复，再判断是否值得扩展自动化。",
   "Back to selected work": "返回作品",
   "Physical AI": "Physical AI 探索",

@@ -100,7 +100,7 @@ a[aria-current="page"].fx-side-nav-item:hover {
 /* Hide scrollbar on message area while keeping scroll functional */
 #conv-messages::-webkit-scrollbar { display: none; }
 </style>
-<script src="../portfolio-embed.js?v=20261204" defer></script><link rel="stylesheet" href="../selection.css?v=20261204-readable">
+<script src="../prototype-links.js?v=20261227-language" defer></script><script src="../prototype-zh.js?v=20261227-language" defer></script><script src="../prototype-i18n.js?v=20261227-language" defer></script><script src="../portfolio-embed.js?v=20261204" defer></script><link rel="stylesheet" href="../selection.css?v=20261204-readable">
 </head>
 <body>
 <div id="root">
@@ -625,7 +625,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
         typeOpeningPrompt();
         return;
       }
-      if (NEXT_PAGE) { location.href = NEXT_PAGE; return; }
+      if (NEXT_PAGE) { location.href = window.PrototypeI18n ? PrototypeI18n.url(NEXT_PAGE) : NEXT_PAGE; return; }
       playbackStarted = true;
       var text = inp.value.trim();
       inp.value = '';
@@ -967,17 +967,19 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
     // the mid-conversation type-to-advance animation) then arms the send button.
     var openingTyped = false;
     function typeOpeningPrompt() {
+      if (!window.PrototypeI18n && document.readyState !== 'complete') { document.addEventListener('DOMContentLoaded', typeOpeningPrompt, {once:true}); return; }
       if (openingTyped || playbackStarted || inp.value.trim()) return;
       openingTyped = true;
+      var localizedPrompt = window.PrototypeI18n ? PrototypeI18n.text(OPENING_PROMPT) : OPENING_PROMPT;
       btn.style.opacity = '0.4';
       btn.disabled = true;
       var i = 0;
       (function tick() {
-        inp.value = OPENING_PROMPT.slice(0, i);
+        inp.value = localizedPrompt.slice(0, i);
         inp.style.height = 'auto';
         inp.style.height = inp.scrollHeight + 'px';
         i++;
-        if (i <= OPENING_PROMPT.length) {
+        if (i <= localizedPrompt.length) {
           setTimeout(tick, 22);
         } else {
           btn.style.opacity = '1';

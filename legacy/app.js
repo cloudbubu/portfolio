@@ -73,7 +73,7 @@ function observeArtifact(){
  artifactObserver?.disconnect();
  const button=$('case-content').querySelector('[data-artifact="field"]');
  if(!button)return;
- const warm=()=>{if(!limitedData())prepareArtifact('field');};
+ const warm=()=>{if(!limitedData()&&!artifactDialog.open)prepareArtifact('field');};
  button.addEventListener('pointerenter',warm,{once:true});
  button.addEventListener('focus',warm,{once:true});
  if('IntersectionObserver' in window){
