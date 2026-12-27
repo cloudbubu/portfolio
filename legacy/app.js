@@ -5,6 +5,10 @@ const artifactDialog=document.createElement('dialog');
 artifactDialog.id='artifact-dialog';artifactDialog.setAttribute('aria-labelledby','artifact-title');
 document.body.append(artifactDialog);
 const artifactCopy={
+ 'field-task':{path:'etp-fieldframe-joule-work/index.html?walkthrough=task',title:['FieldFrame · Task','FieldFrame · 任务']},
+ 'field-capability':{path:'etp-fieldframe-joule-work/index.html?walkthrough=capability',title:['FieldFrame · Capability','FieldFrame · 能力']},
+ 'field-exception':{path:'etp-fieldframe-joule-work/index.html?walkthrough=exception',title:['FieldFrame · Exception','FieldFrame · 异常']},
+ 'field-receipt':{path:'etp-fieldframe-joule-work/index.html?walkthrough=receipt',title:['FieldFrame · Receipt','FieldFrame · 回执']},
  insight:{path:'insightloop/conversations.html',image:'assets/case-insight-review.jpg',title:['Review an explanation','审核一项解释'],caption:['Source inspection belongs in the same workflow as reviewing the explanation.','查看来源与审核解释，放在同一流程中完成。']},
  field:{path:'etp-fieldframe-joule-work/index.html',image:'assets/case-field-space-1280.webp',title:['Follow the replenishment task','查看补货流程'],caption:['The selected SKU and site evidence carry into plan approval, release and receipt.','所选 SKU 与现场证据，贯穿计划审核、任务下达和收货确认。']},
  'datareel-story':{path:'datareel/index.html',image:'assets/case-datareel-story.jpg',title:['Explore the data story','探索数据故事'],caption:['Pause the story to inspect the monthly and regional signal.','暂停故事，检查月度与区域经营信号。']},
@@ -38,7 +42,9 @@ function renderCase(){
  const story='<div class="case-story">'+item.sections.map(([title,body,artifact])=>'<section class="case-section"><h3>'+title+'</h3>'+body+(artifact&&!(activeCase==='insight'&&artifact==='insight')?caseArtifact(artifact,zh):'')+'</section>').join('')+'</div>';
  const opening=activeCase==='j4c'?'migration':activeCase==='insight'?'insight':activeCase==='etp'?'etp-film':null;
  const credits=caseMusicCredits(activeCase,zh);
- $('case-content').innerHTML=top+(opening?caseArtifact(opening,zh):'')+story+credits;
+ const walkthrough=activeCase==='field'&&window.FieldFrameWalkthrough;
+ $('case-content').classList.toggle('case-fieldframe',!!walkthrough);
+ $('case-content').innerHTML=walkthrough?top+walkthrough.render(zh)+'<details class="ff-background"><summary>'+(zh?'项目背景与完整说明':'Project background and full story')+'</summary>'+story+credits+'</details>':top+(opening?caseArtifact(opening,zh):'')+story+credits;
  observeArtifact();
 }
 let artifactURL='', artifactObserver=null;
@@ -80,7 +86,7 @@ document.addEventListener('portfolio-language-change',()=>{const scroll=caseDial
 document.addEventListener('click',event=>{
  const artifact=event.target.closest('[data-artifact]');if(artifact){openArtifact(artifact.dataset.artifact);return;}
  const button=event.target.closest('[data-case]');if(!button)return;
- activeCase=button.dataset.case;renderCase();
+ activeCase=button.dataset.case;if(activeCase==='field')window.FieldFrameWalkthrough?.reset();renderCase();
  document.querySelectorAll('video').forEach(v=>v.pause());
  if(!caseDialog.open)caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');
 });
