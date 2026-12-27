@@ -22,7 +22,7 @@
       t('“The tote weighs 18 kg. I check load, area and service first; Fleet later selects and schedules the robot.”', '“这箱重 18 kg。我先检查载荷、区域和服务是否匹配；具体车辆与路线由 Fleet 决定。”'),
       t('“The task expects T-104, but the operator selected T-108. Arrival cannot establish that the correct goods were delivered.”', '“任务要求 T-104，现场却选中了 T-108。车到了，不能证明正确的货已经交付。”'),
       t('“The operator has received the tote, but SAP has not acknowledged it. I preserve the local fact and retry only the business update.”', '“现场已经收了这箱，但 SAP 尚未确认。我保留收货事实，只重试业务写回。”')
-    ];
+    ].map(text => text.replace(/[“”]/g, ''));
     const task = `<div class="ff-task-visual">
       <div class="ff-request"><span class="ff-small">SAP-REQ-240</span><strong class="ff-big">40 <small>${t('units', '件')}</small></strong><span>${t('Replenishment plan', '补货计划')}</span><div class="ff-tote-dots" aria-label="${t('Four totes of ten units', '四箱，每箱十件')}"><b>10</b><b>10</b><b>10</b><b>10</b></div></div>
       <span class="ff-flow-arrow" aria-hidden="true">→</span>
@@ -39,7 +39,7 @@
     return `<section class="ff-walkthrough" aria-labelledby="ff-walkthrough-title" data-language="${zh ? 'zh' : 'en'}">
       <div class="ff-heading"><h3 id="ff-walkthrough-title">${t('One task, from intent to receipt', '一项任务，从业务到现场')}</h3><span>${t('Interactive concept', '交互概念')}</span></div>
       <div class="ff-tabs" role="tablist" aria-label="${t('FieldFrame walkthrough', 'FieldFrame 四步讲述')}">${steps.map((step, i) => `<button type="button" id="ff-tab-${step}" role="tab" data-ff-step="${i}" aria-selected="${i === current}" aria-controls="ff-panel-${step}" tabindex="${i === current ? 0 : -1}"><span>0${i + 1}</span>${labels[i]}</button>`).join('')}</div>
-      ${steps.map((step, i) => `<div class="ff-panel" id="ff-panel-${step}" role="tabpanel" aria-labelledby="ff-tab-${step}" tabindex="0" ${i === current ? '' : 'hidden'}><h4>${titles[i]}</h4><div class="ff-visual">${visuals[i]}</div><p class="ff-judgment">${judgments[i]}</p><div class="ff-panel-footer"><details class="ff-speaking"><summary>${t('A way to explain it', '讲述提示')}</summary><p>${cues[i]}</p></details><button type="button" class="ff-open-prototype" data-artifact="field-${step}">${t('Open this prototype scene', '查看这一段原型')} <span aria-hidden="true">↗</span></button></div></div>`).join('')}
+      ${steps.map((step, i) => `<div class="ff-panel" id="ff-panel-${step}" role="tabpanel" aria-labelledby="ff-tab-${step}" tabindex="0" ${i === current ? '' : 'hidden'}><h4>${titles[i]}</h4><div class="ff-visual">${visuals[i]}</div><p class="ff-judgment">${judgments[i]}</p><div class="ff-panel-footer"><p class="ff-speaking">${cues[i]}</p><button type="button" class="ff-open-prototype" data-artifact="field-${step}">${t('Open this prototype scene', '查看这一段原型')} <span aria-hidden="true">↗</span></button></div></div>`).join('')}
       <p class="ff-sample-note">${t('Sample data · no live robot, Fleet or SAP connection.', '示例数据 · 尚未连接真实机器人、Fleet 或 SAP。')}</p>
     </section>`;
   };
