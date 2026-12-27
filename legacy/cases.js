@@ -101,7 +101,7 @@ const CASES = {
       ],
       [
         "Close the business loop with verified progress",
-        "<p>A local receipt and a SAP acknowledgment are separate states. One checked tote contributes 10 received units to the film’s 180-unit plan, leaving 170 open. The prototype uses a smaller fixture to explore the same logic. It models these handoffs without a connected robot, Fleet or SAP runtime.</p><p>The next evaluation compares correct transfers, total handling and checking effort, human interruptions and recovery against the existing scan-and-task workflow.</p>"
+        "<p>A local receipt and a SAP acknowledgment are separate states. One checked tote contributes 10 received units to the film’s 180-unit plan, leaving 170 open. The prototype uses the same 180-unit first wave and 10-unit first tote. It models these handoffs without a connected robot, Fleet or SAP runtime.</p><p>The next evaluation compares correct transfers, total handling and checking effort, human interruptions and recovery against the existing scan-and-task workflow.</p>"
       ]
     ]
   },

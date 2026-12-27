@@ -26,7 +26,7 @@
 .ff-request>.ff-big{font-size:44px;line-height:1.1;color:var(--ff-accent);font-weight:600}
 .ff-big small{font-size:16px;font-weight:400}
 .ff-request>span:not(.ff-small){font-size:14px}
-.ff-tote-dots{display:flex;gap:8px;margin-top:5px}
+.ff-tote-dots{display:flex;align-items:center;gap:8px;margin-top:5px}
 .ff-tote-dots b{display:grid;place-items:center;width:36px;height:31px;border:1px solid var(--ff-line);border-radius:5px;font-size:14px;font-weight:500}
 .ff-tote-dots b:first-child{border-color:var(--ff-accent);color:var(--ff-accent)}
 .ff-flow-arrow{text-align:center;font-size:25px;color:var(--ff-muted)}
@@ -63,7 +63,7 @@
 .ff-sap-receipt>strong{font-size:22px;color:var(--ff-warn);line-height:1.4}
 .ff-sap-receipt>span:not(.ff-small){font-size:13px;color:var(--ff-muted)}
 .ff-progress{height:7px;background:var(--ff-line);border-radius:5px;margin-top:6px;overflow:hidden}
-.ff-progress b{display:block;width:25%;height:100%;background:var(--ff-accent)}
+.ff-progress b{display:block;width:calc(100% / 18);height:100%;background:var(--ff-accent)}
 #case-content .ff-sap-receipt p{font-size:15px;color:var(--ff-ink);margin:0;line-height:1.6}
 .ff-sap-receipt p>span{color:var(--ff-muted);font-size:13px}
 #case-content .ff-judgment{margin:20px 0 0;padding-top:17px;border-top:1px solid var(--ff-line);font-size:18px;line-height:1.6;font-weight:500;color:var(--ff-ink)}

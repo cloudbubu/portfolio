@@ -1,7 +1,7 @@
 /** Space patterns adapted from the FX references; local, scripted task fixtures. */
 'use strict';
-const BATCH_TOTES=Number(statusText.toString().match(/1 of (\d+)/)?.[1]||4);
-const PURPOSE={goal:'Store replenishment before 16:00',brand:'Bosideng | Snowflying',sku:'DJ-NAVY-M',category:'Down jacket',quantity:10,batch:BATCH_TOTES*10,totes:BATCH_TOTES};
+const BATCH_TOTES=REPLENISHMENT.approved/REPLENISHMENT.unitsPerTote;
+const PURPOSE={goal:'Store replenishment before 16:00',brand:'Bosideng | Snowflying',sku:'DJ-NAVY-M',category:'Down jacket',quantity:10,batch:REPLENISHMENT.approved,totes:BATCH_TOTES};
 Object.assign(TRANSFER,{businessGoal:PURPOSE.goal,sku:PURPOSE.sku,quantity:10,acceptance:'Independent label, SKU and quantity check; human receipt at P-01'});
 const fieldIcon=name=>icon(({task:'task',attachment:'image',info:'space',analytics:'chart',action:'check',table:'table'})[name]||name);
 function fieldCard(title,body,options={}){
@@ -20,13 +20,13 @@ function roleStartView(role){
 function taskFocus(){
  const owner=state.role;
  if(owner==='Business owner'){
-  if(state.phase===0)return {label:'Approve replenishment',copy:'Review the 40-unit business request and the 16:00 cutoff. Approval sends it to warehouse review.',action:'approve',button:'Approve request',owner};
-  return {label:state.sapReturned?'Review accepted progress':'Track the approved request',copy:state.sapReturned?'SAP accepted 10 of 40 units. The remaining 30 units still need fulfillment.':'Business approval is recorded. Warehouse release and human receipt remain separate decisions.',action:state.sapReturned?'overview':'operations',button:'View progress',owner};
+  if(state.phase===0)return {label:'Approve replenishment',copy:'Review the proposed 180-unit first wave and the 16:00 cutoff; the original request is 240 units, with 60 deferred. Approval sends it to warehouse review.',action:'approve',button:'Approve request',owner};
+  return {label:state.sapReturned?'Review accepted progress':'Track the approved request',copy:state.sapReturned?'SAP accepted 10 of 180 units. The remaining 170 units still need fulfillment.':'Business approval is recorded. Warehouse release and human receipt remain separate decisions.',action:state.sapReturned?'overview':'operations',button:'View progress',owner};
  }
  if(owner==='Warehouse coordinator'){
   if(state.phase===0)return {label:'Await business approval',copy:'Review the service requirements now. Matching and release become available after the business owner approves.',action:'overview',button:'View request',owner};
   if(state.phase===1)return {label:state.matched?'Review warehouse release':'Check service capability',copy:state.matched?'Review the matched service and release WT-4821 when the conditions are ready.':'Match the 18 kg load, Zone A and tote-transfer service before release.',action:state.matched?'operations':'capabilities',button:state.matched?'Review release':'Review capabilities',owner};
-  return {label:state.sapReturned?'Continue the remaining batch':state.phase>=5?'Await the operator’s receipt':'Coordinate Fleet execution',copy:state.sapReturned?'One tote is accepted. Keep the remaining three totes open for follow-up.':state.phase>=5?'Arrival is recorded. The frontline operator must verify T-104 and confirm the receipt.':'Follow the authorized handoff, Fleet assignment and arrival for WT-4821.',action:'operations',button:'View execution',owner};
+  return {label:state.sapReturned?'Continue the remaining batch':state.phase>=5?'Await the operator’s receipt':'Coordinate Fleet execution',copy:state.sapReturned?'One tote is accepted. Keep the remaining 17 totes open for follow-up.':state.phase>=5?'Arrival is recorded. The frontline operator must verify T-104 and confirm the receipt.':'Follow the authorized handoff, Fleet assignment and arrival for WT-4821.',action:'operations',button:'View execution',owner};
  }
  if(state.sapReturned)return {label:'Receipt accepted by SAP',copy:'T-104 is acknowledged. This completes one tote, not the full replenishment plan.',action:'overview',button:'View progress',owner};
  if(state.receipt)return {label:'Return verified receipt',copy:'Review the permitted fields and return CHECK-P01-01 to the original SAP task.',action:'edge',button:'Review return',owner};
