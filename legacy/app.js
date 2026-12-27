@@ -42,9 +42,11 @@ function renderCase(){
  const story='<div class="case-story">'+item.sections.map(([title,body,artifact])=>'<section class="case-section"><h3>'+title+'</h3>'+body+(artifact&&!(activeCase==='insight'&&artifact==='insight')?caseArtifact(artifact,zh):'')+'</section>').join('')+'</div>';
  const opening=activeCase==='j4c'?'migration':activeCase==='insight'?'insight':activeCase==='etp'?'etp-film':null;
  const credits=caseMusicCredits(activeCase,zh);
- const walkthrough=activeCase==='field'&&window.FieldFrameWalkthrough;
- $('case-content').classList.toggle('case-fieldframe',!!walkthrough);
- $('case-content').innerHTML=walkthrough?top+walkthrough.render(zh)+'<details class="ff-background"><summary>'+(zh?'项目背景与完整说明':'Project background and full story')+'</summary>'+story+credits+'</details>':top+(opening?caseArtifact(opening,zh):'')+story+credits;
+ const walkthrough=activeCase==='field'?window.FieldFrameWalkthrough:activeCase==='etp'?window.ETPWalkthrough:null;
+ const fullStory=(opening?caseArtifact(opening,zh):'')+story+credits;
+ $('case-content').classList.toggle('case-fieldframe',activeCase==='field'&&!!walkthrough);
+ $('case-content').classList.toggle('case-presentation',!!walkthrough);
+ $('case-content').innerHTML=walkthrough?top+walkthrough.render(zh)+'<details class="ff-background"><summary>'+(zh?'项目背景与完整说明':'Project background and full story')+'</summary>'+fullStory+'</details>':top+fullStory;
  observeArtifact();
 }
 let artifactURL='', artifactObserver=null;
@@ -86,7 +88,10 @@ document.addEventListener('portfolio-language-change',()=>{const scroll=caseDial
 document.addEventListener('click',event=>{
  const artifact=event.target.closest('[data-artifact]');if(artifact){openArtifact(artifact.dataset.artifact);return;}
  const button=event.target.closest('[data-case]');if(!button)return;
- activeCase=button.dataset.case;if(activeCase==='field')window.FieldFrameWalkthrough?.reset();renderCase();
+ activeCase=button.dataset.case;
+ if(activeCase==='field')window.FieldFrameWalkthrough?.reset();
+ if(activeCase==='etp')window.ETPWalkthrough?.reset();
+ renderCase();
  document.querySelectorAll('video').forEach(v=>v.pause());
  if(!caseDialog.open)caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');
 });
