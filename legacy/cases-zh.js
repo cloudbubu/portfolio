@@ -2,7 +2,7 @@ const CASES_ZH = {
   "etp": {
     "title": "Earn the Price",
     "category": "商业策略",
-    "lead": "面对折扣要求，品牌该如何选择应对策略？",
+    "lead": "帮助渠道品牌经理判断，下一轮钱和资源该往哪里投。",
     "context": "AI 提升品牌价值 · 五人共创团队的项目与 UX 负责人",
     "sections": [
       [

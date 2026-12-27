@@ -2,7 +2,7 @@ const CASES = {
   "etp": {
     "title": "Earn the Price",
     "category": "Commercial strategy",
-    "lead": "What should a brand change before it changes the price?",
+    "lead": "Help a channel brand manager decide where to invest next.",
     "context": "AI Enhances Brand Value · Project and UX lead · Five-person co-innovation team",
     "sections": [
       [
