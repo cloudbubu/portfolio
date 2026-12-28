@@ -1,4 +1,9 @@
 .etp-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#case-content .etp-project-intro{font-size:14px;line-height:1.6;color:var(--ff-muted);margin:0 0 16px}
+.etp-prototype-path strong,.etp-prototype-path small{display:block}
+.etp-prototype-path strong{font-weight:600;color:var(--ff-ink)}
+.etp-prototype-path small{font-size:12px;line-height:1.5;color:var(--ff-muted);margin-top:5px}
+#case-content .etp-scope-result{font-size:15px;line-height:1.6;color:var(--ff-ink);margin:0}
 .etp-work-card{border:1px solid var(--ff-line);border-radius:10px;background:var(--ff-card);padding:18px;min-width:0}
 .etp-work-card>span{font-size:13px;color:var(--ff-muted);display:block;line-height:1.5;margin-bottom:12px}
 .etp-work-card>strong{display:block;font-size:20px;font-weight:600;line-height:1.5;color:var(--ff-accent)}
