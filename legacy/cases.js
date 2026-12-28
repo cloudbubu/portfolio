@@ -2,12 +2,12 @@ const CASES = {
   "etp": {
     "title": "Earn the Price",
     "category": "Commercial strategy",
-    "lead": "Help a channel brand manager decide where to invest next.",
+    "lead": "Does the top seller deserve more investment next season?",
     "context": "AI Enhances Brand Value · Project and UX lead · Five-person co-innovation team",
     "sections": [
       [
         "Frame the decision before building the PoC",
-        "<p>A discount request raises a larger question: what makes the brand worth its price? Based on a real customer case, I led a five-person PM, Engineering and UX team to define the use case, prioritize PoC scope and coordinate the AI demo around evidence, strategy comparison and human review.</p>"
+        "<p>Consider a Snowflying operating decision: Sales recommends investing more in the best-selling item. A customer representative reminded us to review profitability and sell-through at SKU-store level together. Based on a real customer case, I worked with the five-person team to define PoC scope and bring brand value and operating evidence into one review, producing a sourced, conditional plan for human confirmation.</p>"
       ],
       [
         "Make the evidence usable—and its limits visible",
@@ -16,7 +16,7 @@ const CASES = {
       ],
       [
         "Use the prototype to clarify the handoff",
-        "<p>I connected diagnosis, strategy comparison, scenario review and save in an AI-assisted interaction prototype. It helped clarify engineering requirements and where people retain decision control. Sources and assumptions stay beside the alternatives. Engineering owned the tools, calculations and runtime; the PM contributed business and customer framing.</p>"
+        "<p>I connected diagnosis, strategy comparison, scenario review and save in an AI-assisted interaction prototype. It helped clarify engineering requirements and where people retain decision control. Sources and assumptions stay beside the alternatives. Engineering owned the tools, calculations and runtime; the team jointly explored the business and customer framing.</p>"
       ],
       [
         "Refine the proposition with a customer representative",
